@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding this site on Tailwind v4 and shadcn - Dustin Alandzes</title>
+<!-- system A (serif voice), post: back link + lead + mono meta bar + collapsible TOC, 65ch prose, dual-theme code tokens; shared tokens/components with sysa-home-1 and sysa-blog-1; cites: D2-voice, D6-measure, D7-code, R24-header, R14-meta -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS (identical in sysa-home-1, sysa-blog-1, sysa-post-1) ===== */
+:root{color-scheme:light dark;
+/* palette, light */
+--bg:#FFFCF0;--ink:#232220;--dim:#6F6E69;--rule:rgba(35,34,32,.16);--hover-bg:rgba(35,34,32,.045);--code-bg:rgba(35,34,32,.06);
+--accent:#0366d6;--on-accent:#FFFCF0;
+--tok-k:#6F6E69;--tok-s:#7a5a2f;--tok-c:#7d7b73;--tok-f:#232220;--tok-t:#4b5f6b;
+/* fonts: serif is the voice, mono only for dates, tags, code, meta */
+--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--w-text:400;--w-strong:500;
+/* type scale */
+--fs-meta:.8125rem;--fs-small:.9375rem;--fs-body:1.0625rem;--fs-prose:1.125rem;--fs-brand:1.1875rem;--fs-lead:1.3rem;--fs-h3:1.2rem;--fs-h2:1.55rem;--fs-h1:clamp(2rem,5vw,2.7rem);--fs-code:.85rem;
+--lh-body:1.55;--lh-prose:1.7;--lh-snug:1.4;--lh-tight:1.15;--lh-code:1.7;--ls-tight:-.02em;--ls-label:.02em;
+/* spacing scale */
+--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4.5rem;--sp-9:7rem;
+/* layout */
+--measure:40rem;--measure-prose:65ch;--pad:clamp(1.25rem,5vw,3rem);--col-date:8rem;--out-min:3ch;--badge:2rem;--globe-size:5rem;--globe-gap:1.25rem;--globe-dot:.045;--globe-op:.85;--globe-spin:.12;--globe-fade:.6s;
+/* shape */
+--hair:1px;--r-s:3px;--r-pill:999px;--focus-w:2px;--focus-off:3px;--ul-off:.2em;--ul-off-nav:.4em;--shift:.75rem;--dots-lift:-.4em;
+/* motion */
+--ease:cubic-bezier(.2,.6,.2,1);--t-fast:.2s;--t-row:.25s;--t-in:1.1s;--d-step:.1s;--in-shift:.5rem;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#261412;--ink:#F3EEE2;--dim:#B5A9A0;--rule:rgba(243,238,226,.16);--hover-bg:rgba(243,238,226,.07);--code-bg:rgba(243,238,226,.08);
+--accent:#7aceff;--on-accent:#261412;
+--tok-k:#B5A9A0;--tok-s:#d1a96b;--tok-c:#8f8279;--tok-f:#F3EEE2;--tok-t:#8fb0c2;}}
+/* ===== END TOKENS ===== */
+
+/* ===== SHARED CSS (identical in all three pages) ===== */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w-text) var(--fs-body)/var(--lh-body) var(--serif);-webkit-font-smoothing:antialiased}
+ul,ol{margin:0;padding:0}ul{list-style:none}p,h1,h2,h3{margin:0}[hidden]{display:none!important}
+.container{max-width:var(--measure);margin-inline:auto;padding-inline:var(--pad)}
+/* link */
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:var(--hair);text-underline-offset:var(--ul-off);transition:text-decoration-color var(--t-fast),color var(--t-fast)}
+a:hover{text-decoration-color:var(--ink)}
+/* focus + selection (accent is used only here, for .tag active and :target) */
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-off)}
+::selection{background:var(--accent);color:var(--on-accent)}
+.skip{position:absolute;left:var(--sp-2);top:var(--sp-2);transform:translateY(-300%);background:var(--bg);padding:var(--sp-2) var(--sp-3);z-index:1}.skip:focus{transform:none}
+/* header, nav */
+.site-header{padding-block:var(--sp-5) 0}
+.site-header .container{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2) var(--sp-5)}
+.brand{font-size:var(--fs-brand);font-weight:var(--w-strong);letter-spacing:var(--ls-tight);line-height:var(--lh-tight);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-small);color:var(--dim)}
+.nav a{text-decoration:none;line-height:var(--lh-snug)}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:var(--ul-off-nav)}
+/* footer */
+.site-footer{margin-top:var(--sp-9);padding-block:var(--sp-5) var(--sp-7);font-size:var(--fs-small);color:var(--dim)}
+.site-footer .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-5);border-top:var(--hair) solid var(--rule)}
+.foot-links{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}.foot-links a{text-decoration:none}.foot-links a:hover{color:var(--ink)}
+/* section label */
+.label{font-size:var(--fs-meta);font-weight:var(--w-strong);line-height:var(--lh-tight);letter-spacing:var(--ls-label);color:var(--dim);margin-bottom:var(--sp-4)}
+section:target .label{color:var(--accent)}
+/* meta: mono, dates and small facts */
+.meta{font-family:var(--mono);font-size:var(--fs-meta);color:var(--dim);font-variant-numeric:tabular-nums}
+/* row: hairline list item, tint + inset shift + underlined title on hover */
+.rows{border-top:var(--hair) solid var(--rule)}.rows>li{border-bottom:var(--hair) solid var(--rule)}
+.row{position:relative;padding-block:var(--sp-3);text-decoration:none;color:inherit;transition:padding var(--t-row) var(--ease),background var(--t-row)}
+.row:hover{background:var(--hover-bg);padding-inline:var(--shift)}
+.row-title{font-weight:var(--w-strong)}
+.row:hover .row-title{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:var(--ul-off)}
+.row:active .row-title{color:var(--accent)}
+/* tag: mono #tag, active = accent */
+.tag{font:inherit;font-family:var(--mono);font-size:var(--fs-meta);line-height:var(--lh-snug);color:var(--dim);background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+.tag::before{content:"#"}.tag--plain::before{content:none}
+.tag:hover{color:var(--ink)}.tag[aria-pressed=true]{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:0 var(--sp-3)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== END SHARED CSS ===== */
+
+/* ===== PAGE CSS (post only) ===== */
+main{padding-top:var(--sp-5)}
+.back{display:inline-block;font-size:var(--fs-small);color:var(--dim);text-decoration:none;margin-top:var(--sp-5)}.back:hover{color:var(--ink)}
+h1{font-size:var(--fs-h1);font-weight:var(--w-strong);line-height:var(--lh-tight);letter-spacing:var(--ls-tight);margin:var(--sp-4) 0;text-wrap:balance}
+.lead{font-size:var(--fs-lead);line-height:var(--lh-snug);color:var(--dim);margin-bottom:var(--sp-4)}
+.post-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);align-items:baseline;padding-block:var(--sp-3);margin-bottom:var(--sp-5);border-block:var(--hair) solid var(--rule)}
+.toc{margin-bottom:var(--sp-7);font-size:var(--fs-small)}
+.toc summary{cursor:pointer;color:var(--dim);font-size:var(--fs-meta)}
+.toc ol{margin-top:var(--sp-2);padding-left:var(--sp-5);color:var(--dim)}.toc li{margin-block:var(--sp-1)}.toc a{text-decoration:none}.toc a:hover{color:var(--ink)}
+.prose{max-width:var(--measure-prose);font-size:var(--fs-prose);line-height:var(--lh-prose)}
+.prose p{margin-bottom:var(--sp-5)}
+.prose h2{font-size:var(--fs-h2);font-weight:var(--w-strong);line-height:var(--lh-snug);letter-spacing:var(--ls-tight);margin:var(--sp-7) 0 var(--sp-3);scroll-margin-top:var(--sp-6)}
+.prose h3{font-size:var(--fs-h3);font-weight:var(--w-strong);font-style:italic;margin:var(--sp-6) 0 var(--sp-2);scroll-margin-top:var(--sp-6)}
+blockquote{margin:var(--sp-5) 0;padding-left:var(--sp-5);border-left:var(--hair) solid var(--ink);font-style:italic;color:var(--dim)}
+code{font-family:var(--mono)}
+:not(pre)>code{font-size:var(--fs-code);background:var(--code-bg);padding:var(--sp-1) var(--sp-2);border-radius:var(--r-s)}
+pre{margin:var(--sp-5) 0;overflow-x:auto;font:var(--fs-code)/var(--lh-code) var(--mono);background:var(--code-bg);padding:var(--sp-4);border-radius:var(--r-s)}
+pre code{font:inherit}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.c{color:var(--tok-c);font-style:italic}.f{color:var(--tok-f)}.t{color:var(--tok-t)}
+.tbl{overflow-x:auto;margin:var(--sp-5) 0}
+table{border-collapse:collapse;width:100%;font-size:var(--fs-small)}
+th,td{text-align:left;padding:var(--sp-2) var(--sp-4) var(--sp-2) 0;border-bottom:var(--hair) solid var(--rule)}
+th{font-weight:var(--w-text);color:var(--dim)}td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;padding-right:0}
+.demo{margin:var(--sp-6) 0;padding:var(--sp-4);border:var(--hair) solid var(--rule);border-radius:var(--r-s)}
+.demo-label{color:var(--dim);font-size:var(--fs-small);margin-bottom:var(--sp-3)}
+.demo-row{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+.demo button{font:inherit;color:inherit;background:none;border:var(--hair) solid currentColor;padding:var(--sp-1) var(--sp-3);cursor:pointer;border-radius:var(--r-s)}
+.demo button:hover{background:var(--ink);color:var(--bg)}
+.demo output{font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:var(--out-min)}
+.pn{display:flex;justify-content:space-between;gap:var(--sp-5);margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:var(--hair) solid var(--rule)}
+.pn a{max-width:48%}.pn .nx{text-align:right;margin-left:auto}.pn small{display:block;color:var(--dim);font-size:var(--fs-meta)}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container"><a class="brand" href="sysa-home-1.html">Dustin Alandzes</a><nav class="nav" aria-label="Primary"><a href="sysa-home-1.html">Home</a><a href="sysa-blog-1.html" aria-current="page">Blog</a><a href="sysa-home-1.html#work">Work</a><a href="sysa-home-1.html#certs">Certifications</a><a href="sysa-home-1.html#projects">Projects</a><a href="sysa-home-1.html#contact">Contact</a></nav></div></header>
+<main id="main" class="container"><article><header><a class="back" href="sysa-blog-1.html">&larr; All posts</a><h1>Rebuilding this site on Tailwind v4 and shadcn</h1><p class="lead">A short log of how the rebuild is going and what I would do differently.</p><div class="post-meta meta"><time datetime="2026-11-02">2026-11-02</time><span>6 min read</span><span class="tags"><a class="tag" href="sysa-blog-1.html#tag=tailwind">tailwind</a><a class="tag" href="sysa-blog-1.html#tag=design">design</a></span></div><details class="toc" open><summary>On this page</summary><ol><li><a href="#tokens">Start from tokens</a></li><li><a href="#wiring">Wiring posts to the page</a></li><li><a href="#cost">What it costs</a></li></ol></details></header>
+<div class="prose"><p>Last month I decided the old homepage had to go. It worked, but every change meant fighting a stylesheet I no longer understood. This post is a short log of how the rebuild is going and what I would do differently.</p>
+<h2 id="tokens">Start from tokens</h2>
+<p>The first thing I wrote was not a component. It was a list of values: one background, one ink color, one dim color, two font sizes and a reading width. Everything else in the page is built from those, so changing the mood of the site is a five line edit.</p>
+<blockquote>If you cannot describe a page in a dozen variables, it probably has too many ideas.</blockquote>
+<p>That sounds strict, but it removed most of the small decisions that slow me down. When I add a heading, I only pick a size from the scale. I do not pick a color.</p>
+<h3 id="wiring">Wiring posts to the page</h3>
+<p>Each post is a file with frontmatter, so the build reads <code>title</code>, <code>date</code> and <code>tags</code> before it renders anything. The list page, the tag pages and the RSS feed all come from the same loop. Below is the small component I use to test embedding.</p>
+<pre><code><span class="c">// components/Counter.tsx: the embeddable demo</span>
+<span class="k">import</span> { useState } <span class="k">from</span> <span class="s">"react"</span>;
+
+<span class="k">type</span> <span class="t">CounterProps</span> = { start?: <span class="t">number</span>; step?: <span class="t">number</span> };
+
+<span class="k">export function</span> <span class="f">Counter</span>({ start = <span class="s">0</span>, step = <span class="s">1</span> }: <span class="t">CounterProps</span>) {
+  <span class="k">const</span> [n, setN] = <span class="f">useState</span>(start);
+  <span class="k">return</span> (
+    &lt;button onClick={() =&gt; <span class="f">setN</span>(n + step)}&gt;
+      clicked {n} times
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>The component is small on purpose. The point is not the counter. A post can drop a real React component into the middle of a paragraph, and it keeps working after hydration, as the demo below does.</p>
+<div class="demo"><div class="demo-label">Live demo (stands in for a future embedded React component)</div><div class="demo-row"><button type="button" data-demo="+">Add one</button><button type="button" data-demo="0">Reset</button><output>0</output> clicks</div></div>
+<h2 id="cost">What it costs</h2>
+<p>I measured three setups on this machine before settling on one. Numbers are from a cold build of the same ten posts.</p>
+<div class="tbl"><table><thead><tr><th>Setup</th><th class="n">Build</th><th class="n">JS shipped</th></tr></thead><tbody>
+<tr><td>Plain HTML</td><td class="n">0.4 s</td><td class="n">0 kB</td></tr>
+<tr><td>MDX, static export</td><td class="n">3.1 s</td><td class="n">87 kB</td></tr>
+<tr><td>Full client app</td><td class="n">9.8 s</td><td class="n">214 kB</td></tr></tbody></table></div>
+<p>The middle row wins for me. I get components where I want them and no JavaScript on pages that do not use any. I will write up the deploy step next, since that is where the most surprises were.</p></div><nav class="pn" aria-label="Posts"><a href="sysa-post-1.html"><small>Previous</small>Why the blog is MDX</a><a class="nx" href="sysa-post-1.html"><small>Next</small>A palette from a single paper tone</a></nav></article></main>
+<footer class="site-footer"><div class="container"><div class="foot"><span>&copy; 2026 Dustin Alandzes</span><span class="foot-links"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a><a href="rss.xml">RSS</a></span></div></div></footer>
+<script>
+document.querySelectorAll('.demo').forEach(function(d){var o=d.querySelector('output'),n=0;
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=b.dataset.demo==='0'?0:n+1;o.textContent=n})});
+</script></body></html>

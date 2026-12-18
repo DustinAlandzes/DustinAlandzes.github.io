@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- mixes: struct-1 (serif index list, right-aligned dates) + three-1 (paper serif + wireframe 3D) + type-2 (mono small text). new idea: the wireframe is a pure-CSS 3D cube (no three.js, no JS framework) fixed beside the list; hovering or focusing any row turns it to that row's own angle, so the 3D piece is the list's cursor. cites: R09-list, R05-type, R01-palette, R07-motion, R04-rhythm -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FFFCF0;--ink:#282828;--dim:#6F6E69;--line:rgba(40,40,40,.18);--edge:rgba(40,40,40,.7);--edge-in:rgba(40,40,40,.28);
+--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--fs-body:1.1875rem;--fs-row:1.375rem;--fs-meta:.8125rem;--fs-name:clamp(2.4rem,6vw,3.6rem);--lh:1.5;
+--measure:40rem;--pad:clamp(1.25rem,5vw,3rem);--gap:3.75rem;--gap-s:1.25rem;--row-pad:.7rem;--bw:1px;
+--cube:clamp(5rem,9vw,8rem);--half:calc(var(--cube)/2);--persp:60rem;--ry:25deg;--rx:-20deg}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a19;--ink:#e8e5df;--dim:#aaa59e;--line:rgba(232,229,223,.2);--edge:rgba(232,229,223,.75);--edge-in:rgba(232,229,223,.3)}}
+*{box-sizing:border-box}html{color-scheme:light dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh) var(--serif);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:calc(var(--measure) + 2*var(--pad));margin:0 auto;padding:var(--pad) var(--pad) 8rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--gap-s);font:400 var(--fs-meta)/1.4 var(--mono);color:var(--dim)}
+nav .links{display:flex;gap:1.1rem;flex-wrap:wrap}nav a:hover{color:var(--ink)}
+h1{font-weight:500;font-size:var(--fs-name);line-height:1.05;letter-spacing:-.02em;margin:4.5rem 0 .5rem}
+.role{color:var(--dim)}
+.cube{position:fixed;right:max(var(--pad),calc((100vw - var(--measure))/2 - var(--cube) - 3rem));top:6.5rem;width:var(--cube);height:var(--cube);perspective:var(--persp);pointer-events:none}
+.cube i{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transform:rotateX(var(--rx)) rotateY(var(--ry))}
+.cube i b{position:absolute;inset:0;border:var(--bw) solid var(--edge)}
+.cube i b:nth-child(1){transform:translateZ(var(--half))}.cube i b:nth-child(2){transform:rotateY(180deg) translateZ(var(--half))}
+.cube i b:nth-child(3){transform:rotateY(90deg) translateZ(var(--half))}.cube i b:nth-child(4){transform:rotateY(-90deg) translateZ(var(--half))}
+.cube i b:nth-child(5){transform:rotateX(90deg) translateZ(var(--half))}.cube i b:nth-child(6){transform:rotateX(-90deg) translateZ(var(--half))}
+.cube i u{position:absolute;inset:25%;border:var(--bw) solid var(--edge-in);transform:translateZ(0)}
+h2{font:400 var(--fs-meta)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:var(--gap) 0 var(--gap-s)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;align-items:baseline;padding:var(--row-pad) 0;border-top:var(--bw) solid var(--line);transition:padding .25s}
+.row:last-child{border-bottom:var(--bw) solid var(--line)}
+.row:hover,.row:focus-within{padding-left:.6rem}
+.row .t{font-size:var(--fs-row);line-height:1.25}.row .t a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+.row:hover .t a{text-decoration-color:var(--ink)}
+.row .pos{color:var(--dim);font-size:var(--fs-body)}
+.row .when{font:400 var(--fs-meta)/1.4 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.row p{grid-column:1/-1;color:var(--dim);font-size:var(--fs-body);max-width:34rem}
+.contact{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:var(--fs-row)}.contact a{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+@media(max-width:700px){.cube{right:var(--pad);top:8rem;--cube:4.5rem}.row{grid-template-columns:1fr}.row .when{text-align:left;order:-1}h1{margin-top:6rem}}
+@media(prefers-reduced-motion:reduce){.cube i{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="cube" aria-hidden="true"><i><b></b><b></b><b></b><b></b><b></b><b></b><u></u></i></div>
+<div class="wrap"><nav aria-label="Primary"><a href="#top">Dustin Alandzes</a><span class="links"><a href="#work">Work</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#">Blog</a></span></nav>
+<header><h1>Dustin<br>Alandzes</h1><p class="role">Software Applications Engineer at HP</p></header>
+<main><section id="work"><h2>Work</h2><ul><li class="row" data-i="0" tabindex="-1"><span class="t"><a href="https://hp.com/">HP</a> <span class="pos">Software Applications Engineer</span></span><span class="when">Feb 2025 - Present</span><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></li><li class="row" data-i="1" tabindex="-1"><span class="t"><a href="https://drchrono.com/">DrChrono</a> <span class="pos">Software Engineer</span></span><span class="when">Feb 2020 - Nov 2023</span><p>Built features and fixed bugs for an electronic health record.</p></li><li class="row" data-i="2" tabindex="-1"><span class="t"><a href="https://www.legalist.com/">Legalist</a> <span class="pos">Junior Software Developer</span></span><span class="when">Apr 2019 - Sep 2019</span><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></li><li class="row" data-i="3" tabindex="-1"><span class="t">Freelance Web Development <span class="pos">Full-stack Web Developer</span></span><span class="when">Jan 2018 - Mar 2019</span><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></li><li class="row" data-i="4" tabindex="-1"><span class="t">N-Compass TV/Evergreen Digital <span class="pos">System Administrator</span></span><span class="when">Aug 2014 - Dec 2017</span><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></li><li class="row" data-i="5" tabindex="-1"><span class="t">Armando Montelongo <span class="pos">Web Development Intern</span></span><span class="when">May 2014 - Aug 2014</span><p>Added features to an event management platform using JavaScript.</p></li></ul></section>
+<section id="certs"><h2>Certifications</h2><ul><li class="row" data-i="6" tabindex="-1"><span class="t"><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a></span><span class="when">Nov 2021 - Nov 2023</span><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></li><li class="row" data-i="7" tabindex="-1"><span class="t"><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a></span><span class="when">Jan 2025 - Jan 2028</span><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></li><li class="row" data-i="8" tabindex="-1"><span class="t"><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a></span><span class="when">Jun 2026 - Jun 2029</span><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></li></ul></section>
+<section id="projects"><h2>Projects</h2><ul><li class="row" data-i="9" style="grid-template-columns:1fr"><span class="t"><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a></span><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></li><li class="row" data-i="10" style="grid-template-columns:1fr"><span class="t"><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a></span><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></li><li class="row" data-i="11" style="grid-template-columns:1fr"><span class="t"><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a></span><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></li><li class="row" data-i="12" style="grid-template-columns:1fr"><span class="t"><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a></span><p>A recreation of the Super Mario 64 star select screen.</p></li><li class="row" data-i="13" style="grid-template-columns:1fr"><span class="t"><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a></span><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></li></ul></section>
+<section id="contact"><h2>Contact</h2><p class="contact"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></p></section></main></div>
+<script>(function(){var r=document.documentElement.style;function turn(i){r.setProperty('--ry',(25+i*47)+'deg');r.setProperty('--rx',(-20+((i*29)%50)-10)+'deg')}
+document.querySelectorAll('.row').forEach(function(el){var i=+el.dataset.i;['mouseenter','focusin'].forEach(function(ev){el.addEventListener(ev,function(){turn(i)})})})})();</script>
+</body>
+</html>

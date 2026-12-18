@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- mixes: three-1 (paper serif, light) + dark-2 (warm brown-black serif, dark) + struct-1 (index rows) + warm-3 (labels in a left margin column). new idea: one page, two paired themes; first visit follows prefers-color-scheme, the toggle sets data-theme on <html> and remembers it in localStorage (set before paint, no flash); badges sit inline as small marks. cites: R03-dark, R01-theme, R04-dark, R05-type, R07-color -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#FFFCF0;--ink:#282828;--dim:#6F6E69;--line:rgba(40,40,40,.18);--accent:#AF3029;--badge-bg:transparent;
+--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--fs-body:1.125rem;--fs-meta:.8125rem;--fs-name:clamp(2.2rem,5.5vw,3.2rem);--lh:1.6;
+--label-col:9rem;--measure:44rem;--pad:clamp(1.25rem,5vw,3rem);--gap:3.5rem;--gap-s:1.25rem;--badge:2.75rem;--bw:1px;--tg:2rem}
+:root[data-theme=dark]{--bg:#1a1210;--ink:#efe6dc;--dim:#a99c8f;--line:rgba(239,230,220,.2);--accent:#e8a05a;--badge-bg:#efe6dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1210;--ink:#efe6dc;--dim:#a99c8f;--line:rgba(239,230,220,.2);--accent:#e8a05a;--badge-bg:#efe6dc}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh) var(--serif);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+::selection{background:var(--accent);color:var(--bg)}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em;text-decoration-thickness:var(--bw)}a:hover{text-decoration-color:var(--accent);color:var(--accent)}
+.wrap{max-width:calc(var(--measure) + var(--label-col) + 2*var(--pad));margin:0 auto;padding:var(--pad) var(--pad) 8rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:var(--gap-s);flex-wrap:wrap;font:400 var(--fs-meta)/1 var(--mono);color:var(--dim)}
+nav a{text-decoration:none}nav a:hover{color:var(--ink)}nav .links{display:flex;gap:1.1rem;flex-wrap:wrap;align-items:center}
+#theme{font:inherit;color:var(--ink);background:none;border:var(--bw) solid var(--line);border-radius:99px;padding:.35rem .8rem;cursor:pointer;display:inline-flex;gap:.5rem;align-items:center}
+#theme:hover{border-color:var(--accent)}
+#theme i{width:.7rem;height:.7rem;border-radius:50%;background:var(--ink);box-shadow:inset .3rem -.1rem 0 0 var(--bg)}
+header{margin:6rem 0 0 calc(var(--label-col) + var(--tg))}
+h1{font-weight:500;font-size:var(--fs-name);line-height:1.08;letter-spacing:-.02em;margin:0}.role{color:var(--dim);margin-top:.5rem}
+section{display:grid;grid-template-columns:var(--label-col) 1fr;gap:var(--tg);margin-top:var(--gap)}
+h2{font:400 var(--fs-meta)/1.8 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:0;position:sticky;top:var(--pad);align-self:start}
+li{padding:0 0 var(--gap-s);margin-bottom:var(--gap-s);border-bottom:var(--bw) solid var(--line)}li:last-child{border-bottom:0}
+.hd{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.t{font-weight:500}.pos{color:var(--dim)}.pos:before{content:", "}
+.when{font:400 var(--fs-meta)/1.5 var(--mono);color:var(--dim);white-space:nowrap}
+li p{color:var(--dim);margin-top:.2rem}
+.cert{display:flex;gap:1rem;align-items:flex-start}.cert img{width:var(--badge);height:var(--badge);object-fit:contain;flex:none;background:var(--badge-bg);border-radius:50%}
+.cert>div{flex:1}
+.contact{display:flex;gap:1.5rem;flex-wrap:wrap}
+@media(max-width:640px){section{grid-template-columns:1fr;gap:var(--gap-s)}header{margin-left:0;margin-top:4rem}h2{position:static}}
+</style>
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
+</head>
+<body id="top">
+<div class="wrap"><nav aria-label="Primary"><a href="#top">Dustin Alandzes</a><span class="links"><a href="#work">Work</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#">Blog</a><button id="theme" type="button" aria-label="Switch theme"><i></i><span>theme</span></button></span></nav>
+<header><h1>Dustin Alandzes</h1><p class="role">Software Applications Engineer at HP</p></header>
+<main><section id="work"><h2>Work</h2><ul><li><div class="hd"><span><span class="t"><a href="https://hp.com/">HP</a></span><span class="pos">Software Applications Engineer</span></span><span class="when">Feb 2025 - Present</span></div><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></li><li><div class="hd"><span><span class="t"><a href="https://drchrono.com/">DrChrono</a></span><span class="pos">Software Engineer</span></span><span class="when">Feb 2020 - Nov 2023</span></div><p>Built features and fixed bugs for an electronic health record.</p></li><li><div class="hd"><span><span class="t"><a href="https://www.legalist.com/">Legalist</a></span><span class="pos">Junior Software Developer</span></span><span class="when">Apr 2019 - Sep 2019</span></div><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></li><li><div class="hd"><span><span class="t">Freelance Web Development</span><span class="pos">Full-stack Web Developer</span></span><span class="when">Jan 2018 - Mar 2019</span></div><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></li><li><div class="hd"><span><span class="t">N-Compass TV/Evergreen Digital</span><span class="pos">System Administrator</span></span><span class="when">Aug 2014 - Dec 2017</span></div><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></li><li><div class="hd"><span><span class="t">Armando Montelongo</span><span class="pos">Web Development Intern</span></span><span class="when">May 2014 - Aug 2014</span></div><p>Added features to an event management platform using JavaScript.</p></li></ul></section>
+<section id="certs"><h2>Certifications</h2><ul><li class="cert"><img src="../../frontend/public/terraform-associate.png" alt="" width="44" height="44"><div><div class="hd"><span class="t"><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a></span><span class="when">Nov 2021 - Nov 2023</span></div><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></div></li><li class="cert"><img src="../../frontend/public/aws-solutions-architect-professional.png" alt="" width="44" height="44"><div><div class="hd"><span class="t"><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a></span><span class="when">Jan 2025 - Jan 2028</span></div><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li><li class="cert"><img src="../../frontend/public/aws-generative-ai.png" alt="" width="44" height="44"><div><div class="hd"><span class="t"><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a></span><span class="when">Jun 2026 - Jun 2029</span></div><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li></ul></section>
+<section id="projects"><h2>Projects</h2><ul><li><span class="t"><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a></span><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a></span><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a></span><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a></span><p>A recreation of the Super Mario 64 star select screen.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a></span><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></li></ul></section>
+<section id="contact"><h2>Contact</h2><p class="contact"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></p></section></main></div>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme'),m=matchMedia('(prefers-color-scheme: dark)');
+function cur(){return r.dataset.theme||(m.matches?'dark':'light')}
+function label(){b.firstElementChild.nextSibling.textContent=cur()==='dark'?'dark':'light'}
+b.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}label()});label()})();</script>
+</body>
+</html>

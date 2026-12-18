@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog - Dustin Alandzes</title>
+<!-- axis: blog, idea: warm brown-black serif column with one sky-blue accent and sans meta lines, post list as title plus meta, cites: R01-dark, R04-measure, R04-rhythm, R19-type, R10-dark, R09-list -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Public+Sans:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--bg:#261412;--fg:#f3ece0;--dim:#a9a098;--mute:#81706a;--line:#3e2a28;--accent:#7aceff;
+--serif:"Newsreader",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif;
+--fs:20px;--lh:1.6;--fs-s:14px;--fs-h1:clamp(2.6rem,7vw,4.2rem);--measure:60ch;--pad:20px;--sec:5em;--r:6px;--tr:.2s;
+--mono:"JetBrains Mono",ui-monospace,monospace;--fs-code:14px;--bw:1px;--code-bg:#321c19;--tok-k:#d9a47a;--tok-s:#a9c28a;--tok-c:#81706a;--tok-f:#f3ece0;--tok-t:#7aceff;--fs-t-title:1.5rem}
+
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem);margin:0 0 var(--gap-s,1.5rem)}
+.chip{font:inherit;color:inherit;background:none;cursor:pointer}
+code{font-family:var(--mono,inherit)}
+pre{margin:1.5em 0;overflow-x:auto;font:var(--fs-code)/1.7 var(--mono,inherit);background:var(--code-bg);padding:1rem 1.1rem;border-radius:var(--radius,0)}
+pre code{font:inherit}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.c{color:var(--tok-c);font-style:italic}.f{color:var(--tok-f)}.t{color:var(--tok-t)}
+.tbl{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{text-align:left;padding:.45em .9em .45em 0;border-bottom:var(--bw) solid var(--line,var(--rule))}
+th{font-weight:inherit;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.demo{margin:2em 0;padding:1.1rem 1.25rem;border:var(--bw) solid var(--line,var(--rule));border-radius:var(--radius,0)}
+.demo .lbl{color:var(--dim);font-size:.85em;margin-bottom:.6rem}
+.demo .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.demo button{font:inherit;color:inherit;background:none;border:var(--bw) solid currentColor;padding:.3em .9em;cursor:pointer;border-radius:var(--radius,0)}
+.demo output{font-variant-numeric:tabular-nums;min-width:3ch}
+.pn{display:flex;justify-content:space-between;gap:1.5rem;margin-top:3em;padding-top:1.5rem;border-top:var(--bw) solid var(--line,var(--rule))}
+.pn a{max-width:48%}.pn .nx{text-align:right;margin-left:auto}.pn small{display:block;color:var(--dim)}
+.rss{margin-top:2.5em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--fs)/var(--lh) var(--serif);text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration-thickness:var(--bw);text-underline-offset:3px;transition:opacity var(--tr)}a:hover{opacity:.72}
+.wrap{max-width:var(--measure);margin:0 auto;padding:0 var(--pad) 120px}
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:32px 0;font:500 var(--fs-s)/1 var(--sans)}
+header.top nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+header.top span{white-space:nowrap;margin-right:20px}
+header.top a{color:var(--dim);text-decoration:none}header.top a:hover,header.top a[aria-current]{color:var(--fg);opacity:1}
+header.top a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
+h1{font:500 var(--fs-h1)/1.05 var(--serif);letter-spacing:-.02em;margin:80px 0 12px}
+.lede{color:var(--dim);font-style:italic}
+h2{font:600 var(--fs-s)/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin:var(--sec) 0 1.5em}
+h3{font:500 1.25em/1.3 var(--serif);margin:2em 0 .4em}
+.chips{margin-top:3em}
+.chip{font:500 var(--fs-s)/1 var(--sans);border:var(--bw) solid var(--line);border-radius:var(--r);padding:.5em .8em;color:var(--dim)}
+.chip:hover,.chip[aria-pressed=true]{color:var(--fg);border-color:var(--accent)}
+.list li{margin:0 0 1.8em}
+.what a.ttl{font:500 var(--fs-t-title)/1.25 var(--serif);color:var(--fg);text-decoration:none;display:block}.what a.ttl:hover{color:var(--accent);opacity:1}
+.when{font:400 var(--fs-s)/1.5 var(--sans);color:var(--mute)}
+.what p{color:var(--dim);margin-top:.2em}
+.tags{font:400 var(--fs-s)/1.5 var(--sans);color:var(--mute)}.tags a{color:var(--mute);text-decoration:none}.tags a:hover{color:var(--accent);opacity:1}.tags a:before{content:"#"}
+.meta{font:400 var(--fs-s)/1.5 var(--sans);color:var(--mute);display:flex;gap:4px 16px;flex-wrap:wrap;margin-bottom:48px}
+.prose p{margin:0 0 1.2em}
+blockquote{margin:1.6em 0;padding-left:20px;border-left:2px solid var(--accent);font-style:italic;color:var(--dim)}
+:not(pre)>code{font-size:.8em;background:var(--code-bg);padding:.15em .4em;border-radius:var(--r)}
+pre{border-radius:var(--r)}.demo{border-radius:var(--r);background:var(--code-bg);border-color:var(--line)}.demo button{border-radius:var(--r);color:var(--accent)}.demo button:hover{background:var(--accent);color:var(--bg)}
+.pn{border-color:var(--line)}
+th,td{border-color:var(--line)}
+@media (max-width:520px){:root{--fs:18px}h1{margin-top:56px}header.top{flex-direction:column;gap:12px;align-items:flex-start}header.top nav{justify-content:flex-start}header.top span{display:none}}
+</style></head><body>
+<div class="wrap"><header class="top"><span><a href="dark-2.html">D. Alandzes</a></span><nav><a href="dark-2.html#work">Work</a><a href="dark-2.html#certs">Certifications</a><a href="dark-2.html#projects">Projects</a><a href="dark-2.html#contact">Contact</a><a href="blog-4.html" aria-current="page">Blog</a></nav></header><main><h1>Blog</h1><p class="lede">Notes on building this site and the tools around it.</p><div class="chips" role="group" aria-label="Filter by tag"><button class="chip" type="button" aria-pressed="true">all</button><button class="chip" type="button" data-t="design" aria-pressed="false">design</button><button class="chip" type="button" data-t="mdx" aria-pressed="false">mdx</button><button class="chip" type="button" data-t="meta" aria-pressed="false">meta</button><button class="chip" type="button" data-t="tailwind" aria-pressed="false">tailwind</button><button class="chip" type="button" data-t="tooling" aria-pressed="false">tooling</button></div><ul class="list"><li data-tags="tailwind design"><span class="when">2026-11-02</span><div class="what"><a class="ttl" href="blogpost-4.html">Rebuilding this site on Tailwind v4 and shadcn</a><p>Why I threw out the old stylesheet and started from design tokens.</p><div class="tags"><a href="#" data-t="tailwind">tailwind</a> <a href="#" data-t="design">design</a></div></div></li>
+<li data-tags="mdx tooling"><span class="when">2026-10-19</span><div class="what"><a class="ttl" href="blogpost-4.html">Why the blog is MDX</a><p>Markdown for the words, React for the parts that need to move.</p><div class="tags"><a href="#" data-t="mdx">mdx</a> <a href="#" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="tooling design"><span class="when">2026-10-05</span><div class="what"><a class="ttl" href="blogpost-4.html">Syntax highlighting without a framework</a><p>A small theme with five colors does most of the job.</p><div class="tags"><a href="#" data-t="tooling">tooling</a> <a href="#" data-t="design">design</a></div></div></li>
+<li data-tags="meta tooling"><span class="when">2026-09-21</span><div class="what"><a class="ttl" href="blogpost-4.html">Shipping a static export to GitHub Pages</a><p>What breaks when a Next.js app has to live under a plain file host.</p><div class="tags"><a href="#" data-t="meta">meta</a> <a href="#" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="design meta"><span class="when">2026-09-08</span><div class="what"><a class="ttl" href="blogpost-4.html">A palette from a single paper tone</a><p>Pick one warm background and let everything else follow from it.</p><div class="tags"><a href="#" data-t="design">design</a> <a href="#" data-t="meta">meta</a></div></div></li></ul><p class="rss"><a href="rss.xml">RSS feed</a></p></main></div><script>
+(function(){var chips=[].slice.call(document.querySelectorAll('.chip')),items=[].slice.call(document.querySelectorAll('.list li'));
+function apply(t){chips.forEach(function(c){c.setAttribute('aria-pressed',String((c.dataset.t||'all')===t))});
+items.forEach(function(li){li.hidden=!(t==='all'||li.dataset.tags.split(' ').indexOf(t)>-1)})}
+chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.t||'all')})});
+document.querySelectorAll('.tags a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();apply(a.dataset.t)})});})();
+</script>
+</body></html>

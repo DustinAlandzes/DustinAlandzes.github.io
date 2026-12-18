@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- mixes: dark-2 (warm dark serif column) + struct-1 (serif index list) + struct-4 (command/keyboard feel: words are buttons) + type-2 (mono dates). new idea: the home is one sentence (wondering.app style); its underlined words open the lists beneath it in place, each as a quiet disclosure, work open by default; with JS off every list shows. cites: R06-home, R06-type, R05-measure, R07-motion, R04-rhythm -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#1c1613;--ink:#f0e8de;--dim:#a89b8d;--line:rgba(240,232,222,.2);--accent:#f2a65a;
+--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--fs-sentence:clamp(1.55rem,4.2vw,2.15rem);--fs-body:1.0625rem;--fs-meta:.8125rem;--lh-sentence:1.4;--lh:1.6;
+--measure:36rem;--pad:clamp(1.25rem,5vw,3rem);--gap:2.5rem;--gap-s:1rem;--bw:1px;--dur:.45s}
+@media (prefers-color-scheme:light){:root{--bg:#FFFCF0;--ink:#282828;--dim:#6F6E69;--line:rgba(40,40,40,.22);--accent:#AF3029}}
+*{box-sizing:border-box}html{color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/var(--lh) var(--serif);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+::selection{background:var(--accent);color:var(--bg)}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em;text-decoration-thickness:var(--bw)}a:hover{text-decoration-color:var(--accent)}
+.wrap{width:100%;max-width:calc(var(--measure) + 2*var(--pad));margin:0 auto;padding:var(--pad);padding-top:clamp(3rem,16vh,9rem);padding-bottom:6rem;flex:1}
+.name{font:400 var(--fs-meta)/1 var(--mono);letter-spacing:.06em;color:var(--dim);margin-bottom:var(--gap-s)}
+h1{font:500 var(--fs-sentence)/var(--lh-sentence) var(--serif);letter-spacing:-.01em;margin:0}
+h1 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-bottom:var(--bw) solid var(--dim);padding:0;cursor:pointer;transition:border-color .2s,color .2s}
+h1 button:hover,h1 button[aria-expanded=true]{color:var(--accent);border-color:var(--accent)}
+h1 button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur) ease,opacity var(--dur) ease;opacity:0}
+.panel.open{grid-template-rows:1fr;opacity:1}
+.panel>div{overflow:hidden;visibility:hidden;transition:visibility 0s var(--dur)}.panel.open>div{visibility:visible;transition:none}
+.panel h2{font:400 var(--fs-meta)/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:var(--gap) 0 var(--gap-s)}
+li{display:grid;grid-template-columns:1fr auto;gap:0 var(--gap-s);padding:.75rem 0;border-top:var(--bw) solid var(--line)}
+.t{font-weight:500}.pos{color:var(--dim)}.pos:before{content:", "}
+.when{font:400 var(--fs-meta)/1.9 var(--mono);color:var(--dim);white-space:nowrap}
+li p{grid-column:1/-1;color:var(--dim)}
+.contact{display:flex;gap:1.5rem;flex-wrap:wrap}
+footer{margin-top:var(--gap);font:400 var(--fs-meta)/1 var(--mono);color:var(--dim);display:flex;gap:1.2rem}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+noscript style{display:none}
+@media(max-width:560px){li{grid-template-columns:1fr}.when{order:-1}}
+@media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="wrap"><p class="name">Dustin Alandzes</p>
+<h1>Software applications engineer at HP, with earlier <button type="button" aria-expanded="true" aria-controls="work">work</button> behind it, <button type="button" aria-expanded="false" aria-controls="certs">certifications</button> in AWS and Terraform, a few <button type="button" aria-expanded="false" aria-controls="projects">projects</button> on the side, and a ready <button type="button" aria-expanded="false" aria-controls="contact">inbox</button>.</h1>
+<main><section id="work" class="panel open" aria-label="Work"><div><h2>Work</h2><ul><li><span class="t"><a href="https://hp.com/">HP</a><span class=pos>Software Applications Engineer</span></span><span class="when">Feb 2025 - Present</span><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></li><li><span class="t"><a href="https://drchrono.com/">DrChrono</a><span class=pos>Software Engineer</span></span><span class="when">Feb 2020 - Nov 2023</span><p>Built features and fixed bugs for an electronic health record.</p></li><li><span class="t"><a href="https://www.legalist.com/">Legalist</a><span class=pos>Junior Software Developer</span></span><span class="when">Apr 2019 - Sep 2019</span><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></li><li><span class="t">Freelance Web Development<span class=pos>Full-stack Web Developer</span></span><span class="when">Jan 2018 - Mar 2019</span><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></li><li><span class="t">N-Compass TV/Evergreen Digital<span class=pos>System Administrator</span></span><span class="when">Aug 2014 - Dec 2017</span><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></li><li><span class="t">Armando Montelongo<span class=pos>Web Development Intern</span></span><span class="when">May 2014 - Aug 2014</span><p>Added features to an event management platform using JavaScript.</p></li></ul></div></section><section id="certs" class="panel" aria-label="Certifications"><div><h2>Certifications</h2><ul><li><span class="t"><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a></span><span class="when">Nov 2021 - Nov 2023</span><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></li><li><span class="t"><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a></span><span class="when">Jan 2025 - Jan 2028</span><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></li><li><span class="t"><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a></span><span class="when">Jun 2026 - Jun 2029</span><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></li></ul></div></section><section id="projects" class="panel" aria-label="Projects"><div><h2>Projects</h2><ul><li><span class="t"><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a></span><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a></span><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a></span><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a></span><p>A recreation of the Super Mario 64 star select screen.</p></li><li><span class="t"><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a></span><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></li></ul></div></section><section id="contact" class="panel" aria-label="Contact"><div><h2>Contact</h2><p class="contact"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></p></div></section></main>
+<footer><a href="#">Blog</a><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></footer></div>
+<noscript><style>.panel{grid-template-rows:1fr;opacity:1}</style></noscript>
+<script>(function(){document.querySelectorAll('h1 button').forEach(function(b){var p=document.getElementById(b.getAttribute('aria-controls'));p.hidden=false;b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);p.classList.toggle('open',o);if(o)setTimeout(function(){p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})},120)})});
+var h=location.hash.slice(1),b=h&&document.querySelector('h1 button[aria-controls="'+h+'"]');if(b)b.click()})();</script>
+</body>
+</html>

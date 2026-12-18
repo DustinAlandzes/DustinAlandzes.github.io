@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><title>Rebuilding this site on Tailwind v4 and shadcn - Dustin Alandzes</title>
+<!-- system: B (mono chrome, serif only for prose). page: post. idea: back link, mono title, serif lead, hairline meta bar and inline TOC from final-post-3; github-light/dark-style code tokens; cites: R24-header, R14-meta, R05-measure, R31-theme, D6, D7 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+/* palette (light; dark overrides follow) */
+--bg:#FFFCF0;--ink:#100F0F;--dim:#6F6E69;--rule:rgba(16,15,15,.14);--hover-bg:rgba(16,15,15,.045);--code-bg:rgba(16,15,15,.06);--accent:#0366d6;--on-accent:#FFFCF0;
+--tok-k:#6F6E69;--tok-s:#7a5a2f;--tok-c:#75736d;--tok-f:#100F0F;--tok-t:#4b5f6b;
+/* font families: mono is the chrome, serif is long prose only */
+--font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--font-serif:"Newsreader",Georgia,"Times New Roman",serif;
+/* type scale */
+--fs-xs:.75rem;--fs-s:.8125rem;--fs-m:.875rem;--fs-l:1rem;--fs-prose:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.75rem;
+--lh-tight:1.2;--lh-ui:1.6;--lh-prose:1.7;--lh-code:1.7;--w-reg:400;--w-bold:700;--ls-tight:-.01em;
+/* spacing scale */
+--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2.5rem;--sp-7:4rem;--sp-8:6rem;
+--pad-x:clamp(1.25rem,5vw,3rem);--pad-top:clamp(2rem,6vw,4rem);--pad-bottom:var(--sp-8);--col-date:11ch;--col-num:3ch;--dots-lift:-.4em;--shift:.75rem;--badge:2rem;--globe-size:4.5rem;
+/* measure */
+--measure-page:48rem;--measure-prose:65ch;
+/* radii, hairline, focus */
+--r-0:0;--r-s:.1875rem;--hairline:1px;--focus-w:2px;--focus-off:3px;--ul-off:.2em;--ul-w:1px;
+/* motion */
+--ease:cubic-bezier(.2,.6,.2,1);--dur-fast:.15s;--dur:.25s;--dur-slow:.6s;
+/* home-only globe */
+--globe-op:.85;--globe-dot:.045;--globe-spin:.12;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#261412;--ink:#FFFCF0;--dim:#b0a79d;--rule:rgba(255,252,240,.16);--hover-bg:rgba(255,252,240,.07);--code-bg:rgba(255,252,240,.08);--accent:#7aceff;--on-accent:#261412;
+--tok-k:#b0a79d;--tok-s:#d1a96b;--tok-c:#8f857b;--tok-f:#FFFCF0;--tok-t:#8fb0c2;}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#261412;--ink:#FFFCF0;--dim:#b0a79d;--rule:rgba(255,252,240,.16);--hover-bg:rgba(255,252,240,.07);--code-bg:rgba(255,252,240,.08);--accent:#7aceff;--on-accent:#261412;
+--tok-k:#b0a79d;--tok-s:#d1a96b;--tok-c:#8f857b;--tok-f:#FFFCF0;--tok-t:#8fb0c2;}
+/* ===== SHARED (identical in sysb-home-1, sysb-blog-1, sysb-post-1) ===== */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w-reg) var(--fs-m)/var(--lh-ui) var(--font-mono);-webkit-font-smoothing:antialiased}
+.page{max-width:calc(var(--measure-page) + 2*var(--pad-x));margin:0 auto;padding:var(--pad-top) var(--pad-x) var(--pad-bottom)}
+p,ul,ol,h1,h2,h3,figure{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-off)}
+::selection{background:var(--accent);color:var(--on-accent)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:var(--hairline);height:var(--hairline);overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit;text-decoration:none}
+.link{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-decoration-color:var(--dim);text-underline-offset:var(--ul-off);transition:text-decoration-color var(--dur-fast)}
+.link:hover{text-decoration-color:var(--ink)}
+.dim{color:var(--dim)}
+.when{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* headings: mono, markdown-style prefix */
+h1{font:var(--w-bold) var(--fs-2xl)/var(--lh-tight) var(--font-mono);letter-spacing:var(--ls-tight);text-wrap:balance}h1::before{content:"# ";color:var(--dim)}
+h2{font:var(--w-bold) var(--fs-xl)/var(--lh-tight) var(--font-mono)}h2::before{content:"## ";color:var(--dim)}
+h3{font:var(--w-bold) var(--fs-l)/var(--lh-tight) var(--font-mono)}h3::before{content:"### ";color:var(--dim)}
+/* long prose only: serif */
+.prose,.desc{font-family:var(--font-serif)}
+.desc{color:var(--dim);font-size:var(--fs-l);line-height:var(--lh-ui)}
+.prose{font-size:var(--fs-prose);line-height:var(--lh-prose);max-width:var(--measure-prose)}
+/* header / nav / theme toggle */
+.site-head{display:grid;grid-template-columns:1fr auto;gap:var(--sp-4) var(--sp-4);align-items:start;margin-bottom:var(--sp-7)}
+.site-id{display:flex;align-items:center;gap:var(--sp-4)}
+.name{display:block;font-weight:var(--w-bold);font-size:var(--fs-l);line-height:var(--lh-tight)}.role{display:block;color:var(--dim);margin-top:var(--sp-1)}
+.site-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);font-size:var(--fs-s);color:var(--dim)}
+.site-nav a{padding:var(--sp-1) 0;border-bottom:var(--ul-w) solid transparent;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.site-nav a:hover{color:var(--ink)}.site-nav a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.theme{font:inherit;font-size:var(--fs-s);color:var(--dim);background:none;border:var(--hairline) solid var(--rule);border-radius:var(--r-s);padding:var(--sp-1) var(--sp-2);cursor:pointer;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.theme:hover{color:var(--ink);border-color:var(--ink)}
+/* footer */
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:var(--hairline) solid var(--rule);font-size:var(--fs-s);color:var(--dim)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}.site-foot a:hover{color:var(--ink)}
+/* row list: hairline rules, tint + shift + underlined title on hover */
+.rows{border-top:var(--hairline) solid var(--rule)}.rows>li{border-bottom:var(--hairline) solid var(--rule)}
+.row{display:grid;position:relative;padding:var(--sp-3) 0;transition:padding var(--dur) var(--ease),background var(--dur)}
+.row:hover{background:var(--hover-bg);padding-inline:var(--shift)}
+.row:hover .ttl{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-underline-offset:var(--ul-off)}
+.row:active .ttl{color:var(--accent)}
+.ttl{font-weight:var(--w-bold)}
+/* tags and filter chips */
+.tags{display:flex;flex-wrap:wrap;gap:0 var(--sp-3);color:var(--dim)}
+.tag{color:var(--dim);transition:color var(--dur-fast)}.tag::before{content:"#"}.tag:hover{color:var(--ink);text-decoration:underline;text-underline-offset:var(--ul-off)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
+.chip{font:inherit;color:var(--dim);background:none;border:0;padding:0;cursor:pointer}.chip::before{content:"["}.chip::after{content:"]"}
+.chip:hover{color:var(--ink)}.chip[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:var(--ul-off)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* breakpoint 40rem is the one literal: media queries cannot read custom properties */
+@media(max-width:40rem){.site-head{margin-bottom:var(--sp-6)}}
+/* ===== END SHARED ===== */
+/* ===== PAGE-SPECIFIC ===== */
+.back{display:inline-block;color:var(--dim);font-size:var(--fs-s)}.back:hover{color:var(--ink)}
+.hd h1{margin:var(--sp-5) 0 var(--sp-4)}
+.hd .lead{font:var(--w-reg) var(--fs-xl)/1.45 var(--font-serif);color:var(--dim);max-width:var(--measure-prose);margin-bottom:var(--sp-5)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);color:var(--dim);font-size:var(--fs-s);padding:var(--sp-3) 0;border-top:var(--hairline) solid var(--rule);border-bottom:var(--hairline) solid var(--rule);margin-bottom:var(--sp-5)}
+.toc{margin-bottom:var(--sp-7);font-size:var(--fs-s)}.toc summary{cursor:pointer;color:var(--dim)}
+.toc ol{margin-top:var(--sp-2);padding-left:var(--sp-5);list-style:decimal;color:var(--dim)}.toc li{margin:var(--sp-1) 0}.toc a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:var(--ul-off)}
+.prose h2,.prose h3{margin:var(--sp-6) 0 var(--sp-3);scroll-margin-top:var(--sp-5)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.prose p{margin:0 0 var(--sp-4)}
+.prose a:not(.tag){text-decoration:underline;text-decoration-thickness:var(--ul-w);text-decoration-color:var(--dim);text-underline-offset:var(--ul-off)}
+blockquote{margin:var(--sp-5) 0;padding-left:var(--sp-5);border-left:var(--hairline) solid var(--ink);font-style:italic;color:var(--dim)}
+code{font-family:var(--font-mono)}
+:not(pre)>code{font-size:var(--fs-m);background:var(--code-bg);padding:0 var(--sp-1);border-radius:var(--r-s)}
+pre{margin:var(--sp-5) 0;overflow-x:auto;font:var(--w-reg) var(--fs-s)/var(--lh-code) var(--font-mono);background:var(--code-bg);padding:var(--sp-4);border-radius:var(--r-s);max-width:100%}
+pre code{font:inherit;background:none;padding:0}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.c{color:var(--tok-c);font-style:italic}.f{color:var(--tok-f)}.t{color:var(--tok-t)}
+.tbl{overflow-x:auto;margin:var(--sp-5) 0;font-family:var(--font-mono);font-size:var(--fs-m)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:var(--sp-2) var(--sp-4) var(--sp-2) 0;border-bottom:var(--hairline) solid var(--rule)}
+th{font-weight:var(--w-reg);color:var(--dim)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.demo{margin:var(--sp-5) 0;padding:var(--sp-4);border:var(--hairline) solid var(--rule);border-radius:var(--r-s);font:var(--w-reg) var(--fs-m)/var(--lh-ui) var(--font-mono)}
+.demo .lbl{font-size:var(--fs-s);margin-bottom:var(--sp-2)}
+.demo .row{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap;padding:0}.demo .row:hover{background:none;padding:0}
+.demo button{font:inherit;color:inherit;background:none;border:var(--hairline) solid var(--ink);padding:var(--sp-1) var(--sp-3);cursor:pointer;border-radius:var(--r-s)}
+.demo button:hover{background:var(--ink);color:var(--bg)}.demo output{min-width:var(--col-num);font-variant-numeric:tabular-nums}
+.pn{display:flex;justify-content:space-between;gap:var(--sp-5);margin-top:var(--sp-7);padding-top:var(--sp-5);border-top:var(--hairline) solid var(--rule)}
+.pn a{max-width:48%}.pn .nx{text-align:right;margin-left:auto}.pn small{display:block;color:var(--dim);font-size:var(--fs-s)}.pn a:hover span{text-decoration:underline;text-underline-offset:var(--ul-off)}
+</style></head><body>
+<div class="page">
+<header class="site-head"><div class="site-id"><div><a class="name" href="sysb-home-1.html">Dustin Alandzes</a><span class="role">Software Applications Engineer at HP</span></div></div><button class="theme" type="button" aria-label="Color theme">theme: auto</button><nav class="site-nav" aria-label="Primary"><a href="sysb-home-1.html">Home</a><a href="sysb-home-1.html#work">Work</a><a href="sysb-home-1.html#certs">Certifications</a><a href="sysb-home-1.html#projects">Projects</a><a href="sysb-home-1.html#contact">Contact</a><a href="sysb-blog-1.html" aria-current="page">Blog</a></nav></header>
+<main><article><header class="hd"><a class="back" href="sysb-blog-1.html">&larr; All posts</a><h1>Rebuilding this site on Tailwind v4 and shadcn</h1><p class="lead">A short log of how the rebuild is going and what I would do differently.</p><div class="meta"><time datetime="2026-11-02">2026-11-02</time><span>6 min read</span><span class="tags"><a class="tag" href="sysb-blog-1.html#tag=tailwind">tailwind</a><a class="tag" href="sysb-blog-1.html#tag=design">design</a></span></div><details class="toc" open><summary>On this page</summary><ol><li><a href="#tokens">Start from tokens</a></li><li><a href="#wiring">Wiring posts to the page</a></li><li><a href="#cost">What it costs</a></li></ol></details></header><div class="prose"><p>Last month I decided the old homepage had to go. It worked, but every change meant fighting a stylesheet I no longer understood. This post is a short log of how the rebuild is going and what I would do differently.</p>
+<h2 id="tokens">Start from tokens</h2>
+<p>The first thing I wrote was not a component. It was a list of values: one background, one ink color, one dim color, two font sizes and a reading width. Everything else in the page is built from those, so changing the mood of the site is a five line edit.</p>
+<blockquote>If you cannot describe a page in a dozen variables, it probably has too many ideas.</blockquote>
+<p>That sounds strict, but it removed most of the small decisions that slow me down. When I add a heading, I only pick a size from the scale. I do not pick a color.</p>
+<h3 id="wiring">Wiring posts to the page</h3>
+<p>Each post is a file with frontmatter, so the build reads <code>title</code>, <code>date</code> and <code>tags</code> before it renders anything. The list page, the tag pages and the RSS feed all come from the same loop. Below is the small component I use to test embedding.</p>
+<pre><code><span class="c">// components/Counter.tsx: the embeddable demo</span>
+<span class="k">import</span> { useState } <span class="k">from</span> <span class="s">"react"</span>;
+
+<span class="k">type</span> <span class="t">CounterProps</span> = { start?: <span class="t">number</span>; step?: <span class="t">number</span> };
+
+<span class="k">export function</span> <span class="f">Counter</span>({ start = <span class="s">0</span>, step = <span class="s">1</span> }: <span class="t">CounterProps</span>) {
+  <span class="k">const</span> [n, setN] = <span class="f">useState</span>(start);
+  <span class="k">return</span> (
+    &lt;button onClick={() =&gt; <span class="f">setN</span>(n + step)}&gt;
+      clicked {n} times
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>The component is small on purpose. The point is not the counter. A post can drop a real React component into the middle of a paragraph, and it keeps working after hydration, as the demo below does.</p>
+<div class="demo"><div class="lbl dim">Live demo (stands in for a future embedded React component)</div><div class="row"><button type="button" data-demo="+">Add one</button><button type="button" data-demo="0">Reset</button><output>0</output> clicks</div></div>
+<h2 id="cost">What it costs</h2>
+<p>I measured three setups on this machine before settling on one. Numbers are from a cold build of the same ten posts.</p>
+<div class="tbl"><table><thead><tr><th>Setup</th><th class="n">Build</th><th class="n">JS shipped</th></tr></thead><tbody>
+<tr><td>Plain HTML</td><td class="n">0.4 s</td><td class="n">0 kB</td></tr>
+<tr><td>MDX, static export</td><td class="n">3.1 s</td><td class="n">87 kB</td></tr>
+<tr><td>Full client app</td><td class="n">9.8 s</td><td class="n">214 kB</td></tr></tbody></table></div>
+<p>The middle row wins for me. I get components where I want them and no JavaScript on pages that do not use any. I will write up the deploy step next, since that is where the most surprises were.</p></div><nav class="pn" aria-label="Posts"><a href="sysb-post-1.html"><small>Previous</small><span>Why the blog is MDX</span></a><a class="nx" href="sysb-post-1.html"><small>Next</small><span>A palette from a single paper tone</span></a></nav></article></main>
+<footer class="site-foot"><span>&copy; 2026 Dustin Alandzes</span><nav aria-label="Elsewhere"><a class="link" href="mailto:dustin@alandzes.com">Email</a><a class="link" href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a class="link" href="https://github.com/DustinAlandzes">GitHub</a><a class="link" href="rss.xml">RSS</a></nav></footer>
+</div>
+<script>
+(function(){var b=document.querySelector('.theme'),r=document.documentElement,o=['auto','light','dark'];
+function cur(){var t=r.dataset.theme;return t==='light'||t==='dark'?t:'auto'}
+function show(){b.textContent='theme: '+cur()}
+b.addEventListener('click',function(){var n=o[(o.indexOf(cur())+1)%3];
+if(n==='auto'){delete r.dataset.theme;try{localStorage.removeItem('theme')}catch(e){}}else{r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}show()});show()})();
+</script>
+<script>
+document.querySelectorAll('.demo').forEach(function(d){var o=d.querySelector('output'),n=0;
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=b.dataset.demo==='0'?0:n+1;o.textContent=n})});
+</script>
+</body></html>
