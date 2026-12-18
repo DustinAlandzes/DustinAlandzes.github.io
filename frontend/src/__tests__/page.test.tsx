@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import React from "react";
 import { Jobs } from "@/app/data";
 import Home from "@/app/page"
@@ -7,13 +7,9 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Globe from "@/components/Globe";
 
 describe('Home', () => {
-  it('renders the intro, nav and every section', () => {
+  it('renders the intro and every section', () => {
     render(<Home />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Software Applications Engineer at HP")
-    const nav = screen.getByRole('navigation', { name: 'Primary' })
-    for (const name of ["Home", "Work", "Contact"]) {
-      expect(within(nav).getByRole('link', { name })).toBeInTheDocument()
-    }
     for (const label of ["Work", "Contact"]) {
       expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
     }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Newsreader } from "next/font/google";
+import { Footer, Header } from "@/components/SiteChrome";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -34,7 +35,12 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className={"skip"} href={"#main"}>{"Skip to content"}</a>
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -2,14 +2,11 @@ import React from "react";
 
 import { Jobs } from "@/app/data";
 import Globe from "@/components/Globe";
-import { Footer, Header } from "@/components/SiteChrome";
 import { ContactSection, WorkSection } from "@/components/Sections";
 
 export default function Home(): React.JSX.Element {
     const current = Jobs[0];
     return <>
-        <a className={"skip"} href={"#main"}>{"Skip to content"}</a>
-        <Header />
         <main id={"main"} className={"container-measure"}>
             <div className={"intro"}>
                 <Globe />
@@ -21,6 +18,5 @@ export default function Home(): React.JSX.Element {
             <WorkSection jobs={Jobs} />
             <ContactSection />
         </main>
-        <Footer />
     </>
 }

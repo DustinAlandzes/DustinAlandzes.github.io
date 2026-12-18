@@ -202,4 +202,10 @@ const config: Config = {
   // watchman: true,
 };
 
-export default createJestConfig(config);
+// github-slugger is ESM-only. next/jest puts its own "/node_modules/" ignore first, so replace it after it resolves.
+const jestConfig = async () => {
+  const resolved = await createJestConfig(config)();
+  return { ...resolved, transformIgnorePatterns: ["/node_modules/(?!github-slugger)", "^.+\\.module\\.(css|sass|scss)$"] };
+};
+
+export default jestConfig;
