@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import GithubSlugger from "github-slugger";
+import yaml from "js-yaml";
 
 export interface Post {
     slug: string;
@@ -15,7 +15,10 @@ export interface Post {
 }
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
-const TAG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** Tags and slugs: lowercase words joined by single hyphens. */
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+/** CORE_SCHEMA has no timestamp type, so an unquoted 2026-02-30 stays a string and gets checked, instead of YAML turning it into 2026-03-02. */
+const FRONTMATTER = { engines: { yaml: (s: string) => yaml.load(s, { schema: yaml.CORE_SCHEMA }) as object } };
 
 function fail(file: string, field: string, why: string): never {
     throw new Error(`${file}: invalid frontmatter "${field}": ${why}`);
@@ -26,9 +29,7 @@ function text(file: string, field: string, value: unknown): string {
     return value.trim();
 }
 
-function isoDate(file: string, value: unknown): string {
-    // YAML turns an unquoted 2026-03-04 into a Date.
-    const s = value instanceof Date && !isNaN(value.getTime()) ? value.toISOString().slice(0, 10) : value;
+function isoDate(file: string, s: unknown): string {
     if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) fail(file, "date", "must be YYYY-MM-DD");
     const d = new Date(`${s}T00:00:00Z`);
     if (isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== s) fail(file, "date", "is not a real date");
@@ -37,14 +38,17 @@ function isoDate(file: string, value: unknown): string {
 
 /** Parse one post file. Throws, naming the file and field, on bad frontmatter. */
 export function parsePost(file: string, raw: string): Post {
-    const { data, content } = matter(raw);
+    const { data, content } = matter(raw, FRONTMATTER);
+    const slug = file.replace(/\.mdx?$/, "");
+    if (!SLUG.test(slug)) fail(file, "file name", "must be lowercase words joined by hyphens, like \"my-post.mdx\"");
     const tags: unknown = data.tags;
-    if (!Array.isArray(tags) || !tags.every(t => typeof t === "string" && TAG.test(t))) {
+    if (!Array.isArray(tags) || !tags.every(t => typeof t === "string" && SLUG.test(t))) {
         fail(file, "tags", "must be a list of lowercase slugs like \"design\" or \"static-export\"");
     }
+    if (new Set(tags).size !== tags.length) fail(file, "tags", "must not repeat a tag");
     if (data.draft !== undefined && typeof data.draft !== "boolean") fail(file, "draft", "must be true or false");
     return {
-        slug: file.replace(/\.mdx?$/, ""),
+        slug,
         title: text(file, "title", data.title),
         description: text(file, "description", data.description),
         date: isoDate(file, data.date),
@@ -80,15 +84,4 @@ export function adjacentPosts(posts: Post[], slug: string): { newer?: Post; olde
 export const readingMinutes = (content: string): number =>
     Math.max(1, Math.ceil(content.split(/\s+/).filter(Boolean).length / 200));
 
-/** h2 headings of an MDX body, with the ids rehype-slug gives them. Lines inside code fences are skipped. */
-export function headingsOf(content: string): { id: string; text: string }[] {
-    const slugger = new GithubSlugger();
-    let fenced = false;
-    const out: { id: string; text: string }[] = [];
-    for (const line of content.split("\n")) {
-        if (/^\s*```/.test(line)) fenced = !fenced;
-        const m = !fenced && /^##\s+(.+?)\s*#*\s*$/.exec(line);
-        if (m) out.push({ id: slugger.slug(m[1]), text: m[1] });
-    }
-    return out;
-}
+export const postCount = (n: number): string => `${n} post${n === 1 ? "" : "s"}`;

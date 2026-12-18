@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TagLinks } from "@/components/Blog";
 import { renderMdx } from "@/lib/mdx";
-import { adjacentPosts, headingsOf, loadPosts, readingMinutes } from "@/lib/posts";
+import { adjacentPosts, loadPosts, readingMinutes } from "@/lib/posts";
 
 export const dynamicParams = false;
 
@@ -15,7 +15,16 @@ export function generateStaticParams(): { slug: string }[] {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = loadPosts().find(p => p.slug === slug);
-    return post ? { title: `${post.title} | Dustin Alandzes`, description: post.description } : {};
+    if (!post) return {};
+    const title = `${post.title} | Dustin Alandzes`;
+    return {
+        title,
+        description: post.description,
+        alternates: { canonical: `/blog/${post.slug}`, types: { "application/rss+xml": "/rss.xml" } },
+        // A page's openGraph replaces the layout's, so repeat the fields that must stay.
+        openGraph: { type: "article", siteName: "Dustin Alandzes", title, description: post.description, url: `/blog/${post.slug}`, publishedTime: post.date, tags: post.tags, authors: ["Dustin Alandzes"] },
+        twitter: { card: "summary", title, description: post.description },
+    };
 }
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }): Promise<React.JSX.Element> {
@@ -23,8 +32,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
     const posts = loadPosts();
     const post = posts.find(p => p.slug === slug);
     if (!post) notFound();
-    const body = await renderMdx(post.content);
-    const toc = headingsOf(post.content);
+    const { body, headings: toc } = await renderMdx(post.content);
     const { newer, older } = adjacentPosts(posts, slug);
     return <main id={"main"} className={"container-measure post"}>
         <article>

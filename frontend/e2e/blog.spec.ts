@@ -37,6 +37,13 @@ test.describe('Blog', () => {
         expect(width).toBeLessThanOrEqual(ch + 1);
 
         await expect(page.locator('details.toc a')).toHaveCount(6);
+        // Every table-of-contents link points at a heading that exists, with the same text.
+        const links = await page.locator('details.toc a').evaluateAll(as => as.map(a => [a.getAttribute('href'), a.textContent]));
+        for (const [href, text] of links) {
+            await expect(page.locator(`.prose h2${href}`)).toHaveText(text ?? '');
+        }
+        await expect(page.locator('.prose pre').first()).toHaveAttribute('aria-label', 'css code');
+        await expect(page.getByRole('region', { name: 'css code' })).toBeVisible();
         await expect(page.locator('.prose h2#tailwind-v4-and-shadcn')).toBeVisible();
         await expect(page.locator('.prose pre code')).toBeVisible();
         await expect(page.locator('.prose table')).toBeVisible();
@@ -63,6 +70,8 @@ test.describe('Blog', () => {
         await page.goto('/blog/tags/design', { waitUntil: 'domcontentloaded' });
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tag: design');
         await expect(page.getByRole('link', { name: 'Rebuilding this site' })).toBeVisible();
+        await expect(page.getByText('1 post tagged design.')).toBeVisible();
+        await expect(page).toHaveTitle('Tag: design | Dustin Alandzes');
         await expect(page.getByRole('navigation', { name: 'Filter by tag' }).locator('[aria-current="page"]')).toHaveText('design');
         const res = await page.goto('/blog/tags/nothing-here', { waitUntil: 'domcontentloaded' });
         expect(res?.status()).toBe(404);
@@ -82,5 +91,27 @@ test.describe('Blog', () => {
         await page.goto(SLUG, { waitUntil: 'domcontentloaded' });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    test('post head has canonical, Open Graph, Twitter and feed-discovery tags', async ({ page }) => {
+        await page.goto(SLUG, { waitUntil: 'domcontentloaded' });
+        const content = (sel: string) => page.locator(sel).first().getAttribute('content');
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/blog\/rebuilding-this-site$/);
+        expect(await content('meta[property="og:type"]')).toBe('article');
+        expect(await content('meta[property="og:title"]')).toBe('Rebuilding this site | Dustin Alandzes');
+        expect(await content('meta[property="og:url"]')).toMatch(/^https?:\/\/.+\/blog\/rebuilding-this-site$/);
+        expect(await content('meta[property="article:published_time"]')).toContain('2026-12-18');
+        expect(await content('meta[name="twitter:card"]')).toBe('summary');
+        await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', /^https?:\/\/.+\/rss\.xml$/);
+    });
+
+    test('sitemap.xml and robots.txt list the blog', async ({ request }) => {
+        const sitemap = await request.get('/sitemap.xml');
+        expect(sitemap.ok()).toBe(true);
+        const xml = await sitemap.text();
+        for (const path of ['/blog</loc>', '/blog/rebuilding-this-site</loc>', '/blog/tags/design</loc>']) expect(xml).toContain(path);
+        const robots = await request.get('/robots.txt');
+        expect(robots.ok()).toBe(true);
+        expect(await robots.text()).toMatch(/Sitemap: .+\/sitemap\.xml/);
     });
 });

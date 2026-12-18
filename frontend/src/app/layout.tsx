@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Newsreader } from "next/font/google";
 import { Footer, Header } from "@/components/SiteChrome";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -16,8 +17,12 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Dustin Alandzes",
   description: "Dustin Alandzes",
+  alternates: { canonical: "/", types: { "application/rss+xml": "/rss.xml" } },
+  openGraph: { type: "website", siteName: "Dustin Alandzes", title: "Dustin Alandzes", description: "Dustin Alandzes", url: "/" },
+  twitter: { card: "summary", title: "Dustin Alandzes", description: "Dustin Alandzes" },
   authors: { name: "Dustin Alandzes" },
   keywords: ["Dustin", "Alandzes", "AWS", "Terraform", "Python", "React"]
 };

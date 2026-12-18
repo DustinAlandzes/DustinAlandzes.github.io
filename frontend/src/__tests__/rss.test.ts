@@ -25,6 +25,13 @@ describe("buildRss", () => {
     expect(xml).toContain("<pubDate>Tue, 03 Feb 2026 00:00:00 GMT</pubDate>");
   });
 
+  it("drops characters XML 1.0 forbids, and keeps tab and newline", () => {
+    const out = buildRss([post({ title: "A\u0001B\u000bC\u001fD\tE", description: "x\ny" })], "https://example.com");
+    expect(out).toContain("<title>ABCD\tE</title>");
+    expect(out).toContain("x\ny");
+    expect(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/.test(out)).toBe(false);
+  });
+
   it("strips a trailing slash from the site url", () => {
     expect(buildRss([post({})], "https://example.com/")).toContain("<link>https://example.com/blog/a</link>");
   });

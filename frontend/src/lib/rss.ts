@@ -1,9 +1,10 @@
 import type { Post } from "@/lib/posts";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://dustinalandzes.github.io").replace(/\/$/, "");
+import { SITE_URL } from "@/lib/site";
 
+/** Characters XML 1.0 forbids (everything below U+0020 except tab, newline and carriage return) are dropped. */
 const escapeXml = (s: string) =>
-    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+    s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 
 /** `posts` must already exclude drafts (loadPosts does). */
 export function buildRss(posts: Post[], siteUrl: string = SITE_URL): string {
