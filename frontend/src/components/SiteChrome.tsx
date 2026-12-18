@@ -11,8 +11,8 @@ export function Header(): React.JSX.Element {
                 <Link href={"/"} aria-current={"page"}>{"Home"}</Link>
                 <a href={"#work"}>{"Work"}</a>
                 <a href={"#contact"}>{"Contact"}</a>
-                <ThemeToggle />
             </nav>
+            <ThemeToggle />
         </div>
     </header>
 }

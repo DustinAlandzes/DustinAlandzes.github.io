@@ -29,6 +29,24 @@ test.describe('Home page', () => {
         await expect(html).toHaveAttribute('data-theme', 'dark');
     });
 
+    test('toggle reports its state with aria-pressed', async ({ page }) => {
+        await page.emulateMedia({ colorScheme: 'light' });
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const toggle = page.getByRole('button', { name: /theme/i });
+        await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+        await toggle.click();
+        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    test('toggle is hidden and page still renders without JavaScript', async ({ browser }) => {
+        const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
+        const page = await context.newPage();
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.locator('.theme-toggle')).toBeHidden();
+        await context.close();
+    });
+
     test('defaults to the system dark scheme', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'dark' });
         await page.goto('/', { waitUntil: 'domcontentloaded' });

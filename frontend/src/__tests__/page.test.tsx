@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import React from "react";
 import { Jobs } from "@/app/data";
 import Home from "@/app/page"
@@ -59,16 +59,26 @@ describe('ThemeToggle', () => {
     delete document.documentElement.dataset.theme
   })
 
-  it('switches light to dark and back, and stores the choice', () => {
+  it('switches light to dark and back, and stores the choice', async () => {
     document.documentElement.dataset.theme = "light"
     render(<ThemeToggle />)
     const button = screen.getByRole('button', { name: /theme/i })
+    expect(button).toHaveAttribute('aria-pressed', 'false')
     fireEvent.click(button)
     expect(document.documentElement.dataset.theme).toBe("dark")
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'true'))
     expect(localStorage.getItem("theme")).toBe("dark")
     fireEvent.click(button)
     expect(document.documentElement.dataset.theme).toBe("light")
     expect(localStorage.getItem("theme")).toBe("light")
+    await waitFor(() => expect(button).toHaveAttribute('aria-pressed', 'false'))
+  });
+
+  it('reflects a theme set outside the button (system change) in aria-pressed', async () => {
+    document.documentElement.dataset.theme = "light"
+    render(<ThemeToggle />)
+    document.documentElement.dataset.theme = "dark"
+    await waitFor(() => expect(screen.getByRole('button', { name: /theme/i })).toHaveAttribute('aria-pressed', 'true'))
   });
 })
 
