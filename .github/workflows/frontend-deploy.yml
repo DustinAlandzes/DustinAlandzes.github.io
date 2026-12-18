@@ -62,7 +62,9 @@ jobs:
       - name: Build with Next.js
         run: npm run build
         env:
-          NEXT_PUBLIC_CONTACT_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_CONTACT_FORM_ENDPOINT }}
+          # Origin used for the RSS feed, sitemap, robots.txt and canonical/OpenGraph URLs.
+          # Change this if the site moves to a custom domain.
+          NEXT_PUBLIC_SITE_URL: https://dustinalandzes.github.io
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

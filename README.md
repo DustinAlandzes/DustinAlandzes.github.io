@@ -1,29 +1,22 @@
 # dustinalandzes.github.io
 
-## Description
+My personal website. Next.js static export in `frontend/`, Tailwind CSS v4 + shadcn/ui, hosted on GitHub Pages.
 
-My personal website.
+Content lives in `frontend/src/app/data.ts`. Set `hidden: true` on a certification to keep it in the data but not show it.
+
+## Develop
+
+```bash
+cd frontend
+npm ci
+npm run dev        # http://localhost:3000
+npm test           # Jest
+npm run test:e2e   # Playwright
+npm run build      # static export to frontend/out
+```
 
 ## Resources
-https://react.dev/
-
-https://nextjs.org/docs
-
-https://nextjs.org/docs/app/building-your-application/testing/jest
-
-https://jestjs.io/docs/getting-started
-
-https://pages.github.com/
-
-https://threejs.org/
-
-https://docs.pmnd.rs/react-three-fiber/getting-started/introduction
-
-
-## Models
-
-https://market.pmnd.rs/model/macbook
-
-## Fonts
-
-https://www.jetbrains.com/lp/mono/
+- https://nextjs.org/docs
+- https://tailwindcss.com/docs
+- https://ui.shadcn.com/
+- https://threejs.org/

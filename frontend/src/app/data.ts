@@ -1,5 +1,6 @@
 import AWSGenerativeAIDeveloperProfessionalBadge from '../../public/aws-generative-ai.png'
 import AWSSolutionsArchitectProfessionalBadge from '../../public/aws-solutions-architect-professional.png'
+import CKABadge from '../../public/cka.png'
 import TerraformAssociateBadge from '../../public/terraform-associate.png'
 import DrChronoLogoCharcoal from '../../public/drchrono_logo_charcoal.png'
 import LegalistLogoDark from '../../public/legalist_dark.png'
@@ -75,6 +76,8 @@ export interface Certification {
     url: URL;
     startDate: Date;
     expireDate: Date;
+    /** Kept in the data but not rendered (e.g. expired). */
+    hidden?: boolean;
 }
 
 export const certifications: Certification[] = [
@@ -84,7 +87,8 @@ export const certifications: Certification[] = [
         url: new URL("https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url"),
         description: "Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform. ",
         startDate: new Date(2021, 10, 1),
-        expireDate: new Date(2023, 10, 1)
+        expireDate: new Date(2023, 10, 1),
+        hidden: true,
     },
     {
         name: "AWS Certified Solutions Architect – Professional",
@@ -101,6 +105,15 @@ export const certifications: Certification[] = [
         description: "Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.",
         startDate: new Date(2026, 5, 21),
         expireDate: new Date(2029, 5, 21),
+    },
+    {
+        name: "CKA: Certified Kubernetes Administrator",
+        image: CKABadge,
+        url: new URL("https://www.credly.com/badges/fd331e7b-9085-4ba0-aa2d-e5692897ffb7/public_url"),
+        description: "Earners of this designation demonstrated the skills, knowledge and competencies to perform the responsibilities of a Kubernetes Administrator. Earners demonstrated proficiency in Application Lifecycle Management, Installation, Configuration & Validation, Core Concepts, Networking, Scheduling, Security, Cluster Maintenance, Logging / Monitoring, Storage, and Troubleshooting.",
+        // GUESSED: the Credly page does not expose dates without JS. Verify against the badge.
+        startDate: new Date(2026, 11, 1),
+        expireDate: new Date(2028, 11, 1),
     },
 ];
 
