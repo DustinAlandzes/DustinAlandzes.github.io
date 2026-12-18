@@ -1,8 +1,18 @@
 import type { Metadata } from "next";
-import { Secular_One } from "next/font/google";
+import { JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const secularOne = Secular_One({ subsets: ["latin"], weight: ['400'] });
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-jetbrains-mono",
+});
 
 export const metadata: Metadata = {
   title: "Dustin Alandzes",
@@ -11,14 +21,20 @@ export const metadata: Metadata = {
   keywords: ["Dustin", "Alandzes", "AWS", "Terraform", "Python", "React"]
 };
 
+// Runs before first paint: stored choice, else the system scheme (and follows it until a choice is stored).
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function a(){var s=localStorage.getItem('theme');d.dataset.theme=s==='light'||s==='dark'?s:(m.matches?'dark':'light')}a();m.addEventListener('change',a)}catch(e){}})()`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={secularOne.className}>{children}</body>
+    <html lang="en" className={`${newsreader.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }
