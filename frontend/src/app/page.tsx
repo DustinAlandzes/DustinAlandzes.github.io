@@ -1,9 +1,9 @@
 import React from "react";
 
-import { certifications, Jobs, projects } from "@/app/data";
+import { Jobs } from "@/app/data";
 import Globe from "@/components/Globe";
 import { Footer, Header } from "@/components/SiteChrome";
-import { CertificationsSection, ContactSection, ProjectsSection, WorkSection } from "@/components/Sections";
+import { ContactSection, WorkSection } from "@/components/Sections";
 
 export default function Home(): React.JSX.Element {
     const current = Jobs[0];
@@ -19,8 +19,6 @@ export default function Home(): React.JSX.Element {
                 </div>
             </div>
             <WorkSection jobs={Jobs} />
-            <CertificationsSection certifications={certifications} />
-            <ProjectsSection projects={projects} />
             <ContactSection />
         </main>
         <Footer />

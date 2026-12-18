@@ -4,11 +4,10 @@ test.describe('Home page', () => {
     test('shows the intro, sections and contact links, and no form', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         await expect(page.getByRole('heading', { level: 1 })).toContainText('Software Applications Engineer');
-        for (const name of ['Work', 'Certifications', 'Projects', 'Contact']) {
+        for (const name of ['Work', 'Contact']) {
             await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
         }
-        await expect(page.getByText('CKA: Certified Kubernetes Administrator')).toBeVisible();
-        await expect(page.getByText(/Terraform Associate/)).toHaveCount(0);
+        await expect(page.getByRole('heading', { level: 2, name: /Certifications|Projects/ })).toHaveCount(0);
         await expect(page.locator('main').getByRole('link', { name: 'dustin@alandzes.com' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
         await expect(page.locator('form')).toHaveCount(0);
     });

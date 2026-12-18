@@ -10,8 +10,6 @@ export function Header(): React.JSX.Element {
             <nav className={"nav"} aria-label={"Primary"}>
                 <Link href={"/"} aria-current={"page"}>{"Home"}</Link>
                 <a href={"#work"}>{"Work"}</a>
-                <a href={"#certs"}>{"Certifications"}</a>
-                <a href={"#projects"}>{"Projects"}</a>
                 <a href={"#contact"}>{"Contact"}</a>
                 <ThemeToggle />
             </nav>

@@ -1,16 +1,14 @@
 import React from "react";
-import Image, { StaticImageData } from "next/image";
 
 interface RowProps {
     title: string;
     description: string;
     href?: string;
     when?: string;
-    badge?: StaticImageData;
 }
 
 /** One hairline list item. Linked rows get the hover tint; unlinked rows are plain. */
-export default function Row({ title, description, href, when, badge }: RowProps): React.JSX.Element {
+export default function Row({ title, description, href, when }: RowProps): React.JSX.Element {
     const inner = <>
         <span className={"row-title"}>{title}</span>
         {when && <>
@@ -18,7 +16,6 @@ export default function Row({ title, description, href, when, badge }: RowProps)
             <span className={"meta when"}>{when}</span>
         </>}
         <span className={"desc"}>
-            {badge && <Image src={badge} alt={""} className={"badge"} />}
             {description}
         </span>
     </>
