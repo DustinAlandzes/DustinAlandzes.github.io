@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- axis: swiss, idea: serif on an asymmetric 12-col grid with a sans label rail and hairline sections, cites: R10-color, R10-type, R04-rhythm, R05-type, R15-home, R17-grid -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5f1;--ink:#282828;--dim:#73706d;--rule:#282828;--hair:#d3d3d1;--accent:#960462;
+--serif:'Newsreader',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--font:var(--serif);--fs-body:18px;--lh:1.55;--fs-name:clamp(44px,7vw,104px);--fs-h3:24px;--fs-label:12px;
+--gap:24px;--max:1200px;--pad:32px;--sp-l:56px;--sp-xl:120px}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1b18;--ink:#e8e5df;--dim:#a09c95;--rule:#e8e5df;--hair:#3a3835;--accent:#ff7ac4}}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh) var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:no-preference){.in{animation:in .6s both cubic-bezier(.2,.6,.2,1);animation-delay:calc(var(--i,0)*60ms)}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+header .g{padding-top:24px;font:500 var(--fs-label)/1 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+header .l{grid-column:1/4}header nav{grid-column:4/13;display:flex;gap:28px;flex-wrap:wrap}
+a{text-decoration-color:var(--hair);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+header a{text-decoration:none}
+.hero{padding:var(--sp-xl) 0}
+.hero h1{grid-column:4/13;font-weight:400;font-size:var(--fs-name);line-height:.95;letter-spacing:-.03em}
+.hero h1 em{color:var(--accent)}
+.hero .k{grid-column:1/4;font:500 var(--fs-label)/1.4 var(--sans);text-transform:uppercase;letter-spacing:.1em;padding-top:14px}
+.hero .p{grid-column:4/10;margin-top:28px;font-size:22px;line-height:1.4;color:var(--dim)}
+section{border-top:1px solid var(--rule);padding-top:20px;margin-bottom:var(--sp-xl)}
+section>.g>h2{grid-column:1/4;font:500 var(--fs-label)/1.4 var(--sans);text-transform:uppercase;letter-spacing:.1em}
+section>.g>h2 span{display:block;color:var(--accent);margin-bottom:4px}
+.list{grid-column:4/13}
+.item{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));column-gap:var(--gap);padding:0 0 var(--sp-l)}
+.item:last-child{padding-bottom:0}
+.meta{grid-column:1/3;font:400 13px/1.7 var(--sans);color:var(--dim);font-variant-numeric:tabular-nums;padding-top:7px}
+.item>div:last-child{grid-column:3/10}
+h3{font-weight:400;font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em}
+.role2{font:500 13px/1.4 var(--sans);margin:6px 0 10px;text-transform:uppercase;letter-spacing:.06em}
+p{color:var(--dim);max-width:60ch;text-wrap:pretty}h3+p{margin-top:8px}
+.cert{display:flex;gap:16px}.cert img{width:56px;height:56px;object-fit:contain;flex:none;margin-top:4px}
+footer{border-top:1px solid var(--hair)}footer .wrap{padding-top:20px;padding-bottom:40px;font:400 12px var(--sans);color:var(--dim)}
+@media(max-width:800px){:root{--pad:20px;--fs-body:17px;--sp-xl:64px;--sp-l:36px;--fs-h3:21px}
+header .l{display:none}header nav{grid-column:1/13;gap:8px 18px}
+.hero .k,.hero h1,.hero .p{grid-column:1/13}.hero .k{padding:0 0 16px}.hero .p{font-size:19px}
+section>.g>h2{grid-column:1/13;margin-bottom:24px;display:flex;gap:12px}section>.g>h2 span{margin:0}
+.list{grid-column:1/13}.item{grid-template-columns:minmax(0,1fr)}.meta,.item>div:last-child{grid-column:1/2}.meta{padding:0 0 4px}}
+
+</style></head><body>
+<header><div class="wrap g"><span class="l">D. Alandzes</span><nav><a href="#work">Work</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#">Blog</a></nav></div></header>
+<main class="wrap">
+<div class="hero g"><div class="k in">Portfolio<br>Software engineering</div><h1 class="in" style="--i:1">Dustin Alandzes<em>.</em></h1><p class="p in" style="--i:2">Software Applications Engineer at HP.</p></div>
+<section id="work"><div class="g"><h2><span>01</span>Work experience</h2><div class="list"><div class="item in" style="--i:0"><div class="meta">Feb 2025 - Present</div><div><h3><a href="https://hp.com/">HP</a></h3><div class="role2">Software Applications Engineer</div><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></div></div><div class="item in" style="--i:1"><div class="meta">Feb 2020 - Nov 2023</div><div><h3><a href="https://drchrono.com/">DrChrono</a></h3><div class="role2">Software Engineer</div><p>Built features and fixed bugs for an electronic health record.</p></div></div><div class="item in" style="--i:2"><div class="meta">Apr 2019 - Sep 2019</div><div><h3><a href="https://www.legalist.com/">Legalist</a></h3><div class="role2">Junior Software Developer</div><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></div></div><div class="item in" style="--i:3"><div class="meta">Jan 2018 - Mar 2019</div><div><h3>Freelance Web Development</h3><div class="role2">Full-stack Web Developer</div><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></div></div><div class="item in" style="--i:4"><div class="meta">Aug 2014 - Dec 2017</div><div><h3>N-Compass TV/Evergreen Digital</h3><div class="role2">System Administrator</div><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></div></div><div class="item in" style="--i:5"><div class="meta">May 2014 - Aug 2014</div><div><h3>Armando Montelongo</h3><div class="role2">Web Development Intern</div><p>Added features to an event management platform using JavaScript.</p></div></div></div></div></section>
+<section id="certs"><div class="g"><h2><span>02</span>Certifications</h2><div class="list"><div class="item"><div class="meta">Nov 2021 - Nov 2023</div><div class="cert"><img src="../../frontend/public/terraform-associate.png" alt="" width="56" height="56"><div><h3><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a></h3><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></div></div></div><div class="item"><div class="meta">Jan 2025 - Jan 2028</div><div class="cert"><img src="../../frontend/public/aws-solutions-architect-professional.png" alt="" width="56" height="56"><div><h3><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a></h3><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></div></div><div class="item"><div class="meta">Jun 2026 - Jun 2029</div><div class="cert"><img src="../../frontend/public/aws-generative-ai.png" alt="" width="56" height="56"><div><h3><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a></h3><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></div></div></div></div></section>
+<section id="projects"><div class="g"><h2><span>03</span>Projects</h2><div class="list"><div class="item"><div class="meta">01</div><div><h3><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a></h3><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></div></div><div class="item"><div class="meta">02</div><div><h3><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a></h3><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></div></div><div class="item"><div class="meta">03</div><div><h3><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a></h3><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></div></div><div class="item"><div class="meta">04</div><div><h3><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a></h3><p>A recreation of the Super Mario 64 star select screen.</p></div></div><div class="item"><div class="meta">05</div><div><h3><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a></h3><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></div></div></div></div></section>
+<section id="contact"><div class="g"><h2><span>04</span>Contact</h2><div class="list"><div class="item"><div class="meta">Email</div><div><h3><a href="mailto:dustin@alandzes.com">dustin@alandzes.com</a></h3></div></div><div class="item"><div class="meta">LinkedIn</div><div><h3><a href="https://linkedin.com/in/dustinalandzes">linkedin.com/in/dustinalandzes</a></h3></div></div><div class="item"><div class="meta">GitHub</div><div><h3><a href="https://github.com/DustinAlandzes">github.com/DustinAlandzes</a></h3></div></div></div></div></section>
+</main><footer><div class="wrap">© Dustin Alandzes</div></footer>
+</body></html>

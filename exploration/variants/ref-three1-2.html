@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- axis: ref-three1, ONE VARIABLE CHANGED vs three-1: serif typeface (Newsreader -> Source Serif 4); idea: same page set in a sturdier, lower-contrast serif, cites: R05-type, R04-rhythm, R01-palette, R15-home, R05-link, R07-motion -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+:root{
+--bg:#FFFCF0;--ink:#282828;--dim:#6F6E69;--line:rgba(40,40,40,.22);--gl:#282828;
+--font:"Source Serif 4",Georgia,serif;--fs-body:1.125rem;--fs-small:.875rem;--fs-name:clamp(2.4rem,6vw,3.4rem);--lh:1.6;
+--measure:36rem;--pad:clamp(1.25rem,5vw,3rem);--gap:5rem;--gap-s:1.5rem;--obj:clamp(150px,22vw,230px)}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a19;--ink:#e8e5df;--dim:#aaa59e;--line:rgba(232,229,223,.25);--gl:#e8e5df}}
+.wrap{max-width:calc(var(--measure) + 2*var(--pad));margin:0 auto;padding:var(--pad);padding-bottom:10rem}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:var(--fs-small);padding-bottom:var(--gap-s)}
+.nav .brand{text-decoration:none}.nav .links{display:flex;gap:1.1rem;flex-wrap:wrap;color:var(--dim)}
+.nav .links a{text-decoration:none}.nav .links a:hover{color:var(--ink)}
+.hero{position:relative;padding-top:4rem;min-height:15rem}
+#gl{position:absolute;right:calc(-1*var(--obj)*.15);top:0;width:var(--obj);height:var(--obj);pointer-events:none;opacity:.9}
+h1{font-weight:500;font-size:var(--fs-name);line-height:1.08;letter-spacing:-.02em;margin:0;position:relative}
+.role{color:var(--dim);margin-top:.6rem}
+h2{font-size:var(--fs-small);font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:var(--gap) 0 var(--gap-s)}
+li{margin-bottom:1.6rem;display:grid;grid-template-columns:9.2rem 1fr;gap:1rem}
+.what a{font-weight:500}.pos:before{content:", "}
+#projects li{display:block;grid-template-columns:none}
+@media(max-width:560px){li{grid-template-columns:1fr;gap:.1rem}.when{order:-1}.hero{padding-top:7rem}#gl{right:0}}
+.contact{display:flex;gap:1.4rem;flex-wrap:wrap}
+
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:light dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh) var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:var(--ink)}
+canvas{display:block}
+.when{color:var(--dim);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.what p{color:var(--dim)}
+.pos{color:var(--dim)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:enter .6s both;animation-delay:calc(var(--i,0)*.1s)}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body id="top">
+<div class="wrap"><nav class="nav" aria-label="Primary"><a class="brand" href="#top">Dustin Alandzes</a><span class="links"><a href="#work">Work</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#">Blog</a></span></nav>
+<header class="hero"><canvas id="gl" aria-hidden="true"></canvas><h1 class="rise">Dustin<br>Alandzes</h1><p class="role rise" style="--i:1">Software Applications Engineer at HP</p></header>
+<main>
+<section id="work"><h2>Work</h2><ul><li><span class="when">Feb 2025 - Present</span><div class="what"><a href="https://hp.com/">HP</a><span class="pos">Software Applications Engineer</span><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></div></li>
+<li><span class="when">Feb 2020 - Nov 2023</span><div class="what"><a href="https://drchrono.com/">DrChrono</a><span class="pos">Software Engineer</span><p>Built features and fixed bugs for an electronic health record.</p></div></li>
+<li><span class="when">Apr 2019 - Sep 2019</span><div class="what"><a href="https://www.legalist.com/">Legalist</a><span class="pos">Junior Software Developer</span><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></div></li>
+<li><span class="when">Jan 2018 - Mar 2019</span><div class="what"><span class="nm">Freelance Web Development</span><span class="pos">Full-stack Web Developer</span><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></div></li>
+<li><span class="when">Aug 2014 - Dec 2017</span><div class="what"><span class="nm">N-Compass TV/Evergreen Digital</span><span class="pos">System Administrator</span><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></div></li>
+<li><span class="when">May 2014 - Aug 2014</span><div class="what"><span class="nm">Armando Montelongo</span><span class="pos">Web Development Intern</span><p>Added features to an event management platform using JavaScript.</p></div></li>
+</ul></section>
+<section id="certs"><h2>Certifications</h2><ul><li><span class="when">Nov 2021 - Nov 2023</span><div class="what"><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></div></li>
+<li><span class="when">Jan 2025 - Jan 2028</span><div class="what"><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li>
+<li><span class="when">Jun 2026 - Jun 2029</span><div class="what"><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li>
+</ul></section>
+<section id="projects"><h2>Projects</h2><ul><li><div class="what"><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a><p>A recreation of the Super Mario 64 star select screen.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></div></li>
+</ul></section>
+<section id="contact"><h2>Contact</h2><p class="contact"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></p></section>
+</main></div>
+<script type="module">
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl');
+let THREE;
+try{THREE=await import('three');}catch(err){cv&&cv.remove();}
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setup(){
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));return r;}
+function loop(render){
+  let on=true;const f=t=>{if(on)render(t/1000);requestAnimationFrame(f)};
+  document.addEventListener('visibilitychange',()=>{on=!document.hidden});
+  if(reduce){render(2);return}
+  requestAnimationFrame(f);}
+
+if(THREE&&cv){try{
+const r=setup(),s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=5;
+const col=new THREE.Color(cssv('--gl'));
+const m=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.5,1)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55}));
+const inner=new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(.75,0)),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.9}));
+s.add(m,inner);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(()=>{const c=new THREE.Color(cssv('--gl'));m.material.color=c;inner.material.color=c},50)});
+loop(t=>{m.rotation.y=t*.12+mx*.6;m.rotation.x=t*.05+my*.4;inner.rotation.y=-t*.2;inner.rotation.z=t*.08;r.render(s,cam)});
+}catch(err){cv.remove()}}
+</script>
+</body>
+</html>

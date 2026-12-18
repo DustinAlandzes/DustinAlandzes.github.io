@@ -1,0 +1,104 @@
+{
+  "Jobs": [
+    {
+      "company": "HP",
+      "position": "Software Applications Engineer",
+      "startDate": "2025-02-27T00:00:00.000Z",
+      "endDate": null,
+      "description": "Full-stack developer building microservices using Python, TypeScript, React/Next.js.",
+      "url": "https://hp.com/"
+    },
+    {
+      "company": "DrChrono",
+      "position": "Software Engineer",
+      "startDate": "2020-02-01T00:00:00.000Z",
+      "endDate": "2023-11-01T00:00:00.000Z",
+      "description": "Built features and fixed bugs for an electronic health record.",
+      "image": "DrChronoLogoCharcoal",
+      "url": "https://drchrono.com/"
+    },
+    {
+      "company": "Legalist",
+      "position": "Junior Software Developer",
+      "startDate": "2019-04-01T00:00:00.000Z",
+      "endDate": "2019-09-01T00:00:00.000Z",
+      "description": "Built and monitored web scrapers that gathered lawsuits from major US counties.",
+      "image": "LegalistLogoDark",
+      "url": "https://www.legalist.com/"
+    },
+    {
+      "company": "Freelance Web Development",
+      "position": "Full-stack Web Developer",
+      "startDate": "2018-01-01T00:00:00.000Z",
+      "endDate": "2019-03-01T00:00:00.000Z",
+      "description": "Took customer requirements and used Python, Django and React to implement them for a social media website."
+    },
+    {
+      "company": "N-Compass TV/Evergreen Digital",
+      "position": "System Administrator",
+      "startDate": "2014-08-01T00:00:00.000Z",
+      "endDate": "2017-12-01T00:00:00.000Z",
+      "description": "Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses."
+    },
+    {
+      "company": "Armando Montelongo",
+      "position": "Web Development Intern",
+      "startDate": "2014-05-01T00:00:00.000Z",
+      "endDate": "2014-08-01T00:00:00.000Z",
+      "description": "Added features to an event management platform using JavaScript."
+    }
+  ],
+  "certifications": [
+    {
+      "name": "HashiCorp Certified: Terraform Associate (002)\n",
+      "image": "TerraformAssociateBadge",
+      "url": "https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url",
+      "description": "Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform. ",
+      "startDate": "2021-11-01T00:00:00.000Z",
+      "expireDate": "2023-11-01T00:00:00.000Z"
+    },
+    {
+      "name": "AWS Certified Solutions Architect – Professional",
+      "image": "AWSSolutionsArchitectProfessionalBadge",
+      "url": "https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url",
+      "description": "Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.",
+      "startDate": "2025-01-11T00:00:00.000Z",
+      "expireDate": "2028-01-11T00:00:00.000Z"
+    },
+    {
+      "name": "AWS Certified Generative AI Developer - Professional",
+      "image": "AWSGenerativeAIDeveloperProfessionalBadge",
+      "url": "https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url",
+      "description": "Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.",
+      "startDate": "2026-06-21T00:00:00.000Z",
+      "expireDate": "2029-06-21T00:00:00.000Z"
+    }
+  ],
+  "projects": [
+    {
+      "name": "terraform-aws-github-pages-lambda",
+      "description": "A Terraform module to quickly start a new project using Github Pages and AWS Lambda.",
+      "url": "https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest"
+    },
+    {
+      "name": "joplin-s3-bucket",
+      "url": "https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket",
+      "description": "A Terraform module for creating an S3 bucket to store notes from Joplin."
+    },
+    {
+      "name": "Web Scraper for DuoLingo",
+      "url": "https://github.com/DustinAlandzes/scrape-duolingo-audio",
+      "description": "A project to scrape DuoLingo courses and turn them into Anki decks."
+    },
+    {
+      "name": "Super Mario 64 Star Select",
+      "url": "https://github.com/DustinAlandzes/super-mario-64-star-select",
+      "description": "A recreation of the Super Mario 64 star select screen."
+    },
+    {
+      "name": "Super Smash Bros. Melee models and animations in the browser",
+      "url": "https://github.com/DustinAlandzes/react-three-fiber-ssbm",
+      "description": "Use React Three Fiber to render Super Smash Brothers Melee models and animations."
+    }
+  ]
+}

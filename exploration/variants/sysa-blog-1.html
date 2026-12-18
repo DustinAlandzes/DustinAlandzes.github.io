@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog - Dustin Alandzes</title>
+<!-- system A (serif voice), blog index: date-left row layout, mono #tags, tag filter; shared tokens/components with sysa-home-1 and sysa-post-1; cites: D2-voice, D8-tags, R12-structure, R27-row -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ===== TOKENS (identical in sysa-home-1, sysa-blog-1, sysa-post-1) ===== */
+:root{color-scheme:light dark;
+/* palette, light */
+--bg:#FFFCF0;--ink:#232220;--dim:#6F6E69;--rule:rgba(35,34,32,.16);--hover-bg:rgba(35,34,32,.045);--code-bg:rgba(35,34,32,.06);
+--accent:#0366d6;--on-accent:#FFFCF0;
+--tok-k:#6F6E69;--tok-s:#7a5a2f;--tok-c:#7d7b73;--tok-f:#232220;--tok-t:#4b5f6b;
+/* fonts: serif is the voice, mono only for dates, tags, code, meta */
+--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+--w-text:400;--w-strong:500;
+/* type scale */
+--fs-meta:.8125rem;--fs-small:.9375rem;--fs-body:1.0625rem;--fs-prose:1.125rem;--fs-brand:1.1875rem;--fs-lead:1.3rem;--fs-h3:1.2rem;--fs-h2:1.55rem;--fs-h1:clamp(2rem,5vw,2.7rem);--fs-code:.85rem;
+--lh-body:1.55;--lh-prose:1.7;--lh-snug:1.4;--lh-tight:1.15;--lh-code:1.7;--ls-tight:-.02em;--ls-label:.02em;
+/* spacing scale */
+--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2rem;--sp-7:3rem;--sp-8:4.5rem;--sp-9:7rem;
+/* layout */
+--measure:40rem;--measure-prose:65ch;--pad:clamp(1.25rem,5vw,3rem);--col-date:8rem;--out-min:3ch;--badge:2rem;--globe-size:5rem;--globe-gap:1.25rem;--globe-dot:.045;--globe-op:.85;--globe-spin:.12;--globe-fade:.6s;
+/* shape */
+--hair:1px;--r-s:3px;--r-pill:999px;--focus-w:2px;--focus-off:3px;--ul-off:.2em;--ul-off-nav:.4em;--shift:.75rem;--dots-lift:-.4em;
+/* motion */
+--ease:cubic-bezier(.2,.6,.2,1);--t-fast:.2s;--t-row:.25s;--t-in:1.1s;--d-step:.1s;--in-shift:.5rem;}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;
+--bg:#261412;--ink:#F3EEE2;--dim:#B5A9A0;--rule:rgba(243,238,226,.16);--hover-bg:rgba(243,238,226,.07);--code-bg:rgba(243,238,226,.08);
+--accent:#7aceff;--on-accent:#261412;
+--tok-k:#B5A9A0;--tok-s:#d1a96b;--tok-c:#8f8279;--tok-f:#F3EEE2;--tok-t:#8fb0c2;}}
+/* ===== END TOKENS ===== */
+
+/* ===== SHARED CSS (identical in all three pages) ===== */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w-text) var(--fs-body)/var(--lh-body) var(--serif);-webkit-font-smoothing:antialiased}
+ul,ol{margin:0;padding:0}ul{list-style:none}p,h1,h2,h3{margin:0}[hidden]{display:none!important}
+.container{max-width:var(--measure);margin-inline:auto;padding-inline:var(--pad)}
+/* link */
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--rule);text-decoration-thickness:var(--hair);text-underline-offset:var(--ul-off);transition:text-decoration-color var(--t-fast),color var(--t-fast)}
+a:hover{text-decoration-color:var(--ink)}
+/* focus + selection (accent is used only here, for .tag active and :target) */
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-off)}
+::selection{background:var(--accent);color:var(--on-accent)}
+.skip{position:absolute;left:var(--sp-2);top:var(--sp-2);transform:translateY(-300%);background:var(--bg);padding:var(--sp-2) var(--sp-3);z-index:1}.skip:focus{transform:none}
+/* header, nav */
+.site-header{padding-block:var(--sp-5) 0}
+.site-header .container{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2) var(--sp-5)}
+.brand{font-size:var(--fs-brand);font-weight:var(--w-strong);letter-spacing:var(--ls-tight);line-height:var(--lh-tight);text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-4);font-size:var(--fs-small);color:var(--dim)}
+.nav a{text-decoration:none;line-height:var(--lh-snug)}.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:var(--ul-off-nav)}
+/* footer */
+.site-footer{margin-top:var(--sp-9);padding-block:var(--sp-5) var(--sp-7);font-size:var(--fs-small);color:var(--dim)}
+.site-footer .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--sp-2) var(--sp-5);padding-top:var(--sp-5);border-top:var(--hair) solid var(--rule)}
+.foot-links{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}.foot-links a{text-decoration:none}.foot-links a:hover{color:var(--ink)}
+/* section label */
+.label{font-size:var(--fs-meta);font-weight:var(--w-strong);line-height:var(--lh-tight);letter-spacing:var(--ls-label);color:var(--dim);margin-bottom:var(--sp-4)}
+section:target .label{color:var(--accent)}
+/* meta: mono, dates and small facts */
+.meta{font-family:var(--mono);font-size:var(--fs-meta);color:var(--dim);font-variant-numeric:tabular-nums}
+/* row: hairline list item, tint + inset shift + underlined title on hover */
+.rows{border-top:var(--hair) solid var(--rule)}.rows>li{border-bottom:var(--hair) solid var(--rule)}
+.row{position:relative;padding-block:var(--sp-3);text-decoration:none;color:inherit;transition:padding var(--t-row) var(--ease),background var(--t-row)}
+.row:hover{background:var(--hover-bg);padding-inline:var(--shift)}
+.row-title{font-weight:var(--w-strong)}
+.row:hover .row-title{text-decoration:underline;text-decoration-color:currentColor;text-underline-offset:var(--ul-off)}
+.row:active .row-title{color:var(--accent)}
+/* tag: mono #tag, active = accent */
+.tag{font:inherit;font-family:var(--mono);font-size:var(--fs-meta);line-height:var(--lh-snug);color:var(--dim);background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+.tag::before{content:"#"}.tag--plain::before{content:none}
+.tag:hover{color:var(--ink)}.tag[aria-pressed=true]{color:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:0 var(--sp-3)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== END SHARED CSS ===== */
+
+/* ===== PAGE CSS (blog only) ===== */
+main{padding-top:var(--sp-8)}
+h1{font-size:var(--fs-h1);font-weight:var(--w-strong);line-height:var(--lh-tight);letter-spacing:var(--ls-tight)}
+.lede{color:var(--dim);margin-top:var(--sp-2)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin:var(--sp-5) 0 var(--sp-6)}
+.row{display:grid;grid-template-columns:var(--col-date) 1fr;column-gap:var(--sp-4);padding-block:var(--sp-4)}
+.when{padding-top:var(--sp-1)}
+.dek{color:var(--dim);margin-top:var(--sp-1)}
+.tags{margin-top:var(--sp-2)}
+.rss{margin-top:var(--sp-6);font-size:var(--fs-small)}
+@media(max-width:36rem){.row{grid-template-columns:1fr}.when{order:-1;padding-top:0}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="container"><a class="brand" href="sysa-home-1.html">Dustin Alandzes</a><nav class="nav" aria-label="Primary"><a href="sysa-home-1.html">Home</a><a href="sysa-blog-1.html" aria-current="page">Blog</a><a href="sysa-home-1.html#work">Work</a><a href="sysa-home-1.html#certs">Certifications</a><a href="sysa-home-1.html#projects">Projects</a><a href="sysa-home-1.html#contact">Contact</a></nav></div></header>
+<main id="main" class="container"><h1>Blog</h1><p class="lede">Notes on building this site and the tools around it.</p><div class="chips chip-row" role="group" aria-label="Filter by tag"><button class="tag tag--plain" type="button" data-t="all" aria-pressed="true">all</button><button class="tag" type="button" data-t="design" aria-pressed="false">design</button><button class="tag" type="button" data-t="mdx" aria-pressed="false">mdx</button><button class="tag" type="button" data-t="meta" aria-pressed="false">meta</button><button class="tag" type="button" data-t="tailwind" aria-pressed="false">tailwind</button><button class="tag" type="button" data-t="tooling" aria-pressed="false">tooling</button></div><ul class="rows">
+<li data-tags="tailwind design"><div class="row"><time class="meta when" datetime="2026-11-02">2026-11-02</time><div class="what"><a class="row-title" href="sysa-post-1.html">Rebuilding this site on Tailwind v4 and shadcn</a><p class="dek">Why I threw out the old stylesheet and started from design tokens.</p><div class="tags"><a class="tag" href="#tag=tailwind" data-t="tailwind">tailwind</a> <a class="tag" href="#tag=design" data-t="design">design</a></div></div></div></li>
+<li data-tags="mdx tooling"><div class="row"><time class="meta when" datetime="2026-10-19">2026-10-19</time><div class="what"><a class="row-title" href="sysa-post-1.html">Why the blog is MDX</a><p class="dek">Markdown for the words, React for the parts that need to move.</p><div class="tags"><a class="tag" href="#tag=mdx" data-t="mdx">mdx</a> <a class="tag" href="#tag=tooling" data-t="tooling">tooling</a></div></div></div></li>
+<li data-tags="tooling design"><div class="row"><time class="meta when" datetime="2026-10-05">2026-10-05</time><div class="what"><a class="row-title" href="sysa-post-1.html">Syntax highlighting without a framework</a><p class="dek">A small theme with five colors does most of the job.</p><div class="tags"><a class="tag" href="#tag=tooling" data-t="tooling">tooling</a> <a class="tag" href="#tag=design" data-t="design">design</a></div></div></div></li>
+<li data-tags="meta tooling"><div class="row"><time class="meta when" datetime="2026-09-21">2026-09-21</time><div class="what"><a class="row-title" href="sysa-post-1.html">Shipping a static export to GitHub Pages</a><p class="dek">What breaks when a Next.js app has to live under a plain file host.</p><div class="tags"><a class="tag" href="#tag=meta" data-t="meta">meta</a> <a class="tag" href="#tag=tooling" data-t="tooling">tooling</a></div></div></div></li>
+<li data-tags="design meta"><div class="row"><time class="meta when" datetime="2026-09-08">2026-09-08</time><div class="what"><a class="row-title" href="sysa-post-1.html">A palette from a single paper tone</a><p class="dek">Pick one warm background and let everything else follow from it.</p><div class="tags"><a class="tag" href="#tag=design" data-t="design">design</a> <a class="tag" href="#tag=meta" data-t="meta">meta</a></div></div></div></li>
+</ul><p class="rss"><a href="rss.xml">RSS feed</a></p></main>
+<footer class="site-footer"><div class="container"><div class="foot"><span>&copy; 2026 Dustin Alandzes</span><span class="foot-links"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a><a href="rss.xml">RSS</a></span></div></div></footer>
+<script>
+(function(){var chips=[].slice.call(document.querySelectorAll('.chip-row .tag')),items=[].slice.call(document.querySelectorAll('.rows>li')),h1=document.querySelector('h1');
+function apply(t){chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.t===t))});
+items.forEach(function(li){li.hidden=!(t==='all'||li.dataset.tags.split(' ').indexOf(t)>-1)});
+h1.textContent=t==='all'?'Blog':'Tag: '+t;
+if(history.replaceState)history.replaceState(null,'',t==='all'?location.pathname+location.search:'#tag='+t)}
+function fromHash(){var m=/tag=([\w-]+)/.exec(location.hash);apply(m?m[1]:'all')}
+chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.t)})});
+[].forEach.call(document.querySelectorAll('.rows .tag'),function(a){a.addEventListener('click',function(e){e.preventDefault();apply(a.dataset.t)})});
+window.addEventListener('hashchange',fromHash);fromHash()})();
+</script></body></html>

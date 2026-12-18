@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- axis: three, idea: mono sticky-sidebar layout under a shader-drawn contour-line field fading out, cites: R13-layout, R18-color, R12-structure, R17-nav, R10-motion, R03-color -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<style>
+:root{
+--bg:#F8F8F8;--ink:#444;--dim:#8a8a86;--line:rgba(0,0,0,.14);--accent:#c2410c;--c2:#444444;
+--font:"JetBrains Mono",ui-monospace,monospace;--fs-body:.875rem;--fs-small:.75rem;--lh:1.7;
+--measure:38rem;--side:15rem;--pad:clamp(1.25rem,4vw,3rem);--gap:3.5rem}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--ink:#d8d8d4;--dim:#7d7d78;--line:rgba(255,255,255,.12);--accent:#ff9a5c;--c2:#d8d8d4}}
+#gl{position:absolute;left:0;top:0;width:100%;height:min(60vh,520px);z-index:0;pointer-events:none;
+-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.page{position:relative;z-index:1;display:grid;grid-template-columns:var(--side) minmax(0,var(--measure));gap:var(--pad);max-width:80rem;margin:0 auto;padding:var(--pad)}
+.nav{position:sticky;top:var(--pad);align-self:start;display:flex;flex-direction:column;gap:2.2rem;height:calc(100vh - 2*var(--pad));justify-content:space-between}
+.nav .brand{text-decoration:none;font-weight:700;color:var(--ink)}
+.nav .links{display:flex;flex-direction:column;gap:.3rem;margin-top:1.4rem}.nav .links a{text-decoration:none;color:var(--dim)}.nav .links a:hover{color:var(--accent)}
+.side-contact{display:flex;flex-direction:column;gap:.2rem;color:var(--dim)}
+.hero{padding:22vh 0 5rem}
+h1{font-weight:700;font-size:clamp(1.9rem,4.4vw,2.6rem);letter-spacing:-.04em;line-height:1.05;margin:0}
+.role{color:var(--dim);margin-top:1rem}
+h2{font-size:var(--fs-small);font-weight:400;color:var(--accent);margin:var(--gap) 0 1.2rem}
+h2:before{content:"// "}
+li{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.what a{font-weight:700;color:var(--ink)}.pos{display:block}.what p{margin-top:.2rem}
+#projects li{display:block}
+.foot{padding-bottom:8rem}.contact{display:flex;gap:1.2rem;flex-wrap:wrap}
+@media(max-width:820px){.page{grid-template-columns:1fr}.nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap;justify-content:space-between;gap:.6rem}
+.nav .links{flex-direction:row;flex-wrap:wrap;gap:.9rem;margin-top:.6rem}.side-contact{display:none}.hero{padding-top:16vh}li{grid-template-columns:1fr;gap:0}.when{order:-1}}
+
+
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;color-scheme:light dark;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh) var(--font);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:var(--ink)}
+canvas{display:block}
+.when{color:var(--dim);font-size:var(--fs-small);font-variant-numeric:tabular-nums}
+.what p{color:var(--dim)}
+.pos{color:var(--dim)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:enter .6s both;animation-delay:calc(var(--i,0)*.1s)}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body id="top">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="page"><nav class="nav" aria-label="Primary"><div><a class="brand" href="#top">dustin_alandzes</a><div class="links"><a href="#work">work</a><a href="#certs">certifications</a><a href="#projects">projects</a><a href="#contact">contact</a><a href="#">blog</a></div></div><div class="side-contact"><a href="mailto:dustin@alandzes.com">email</a><a href="https://linkedin.com/in/dustinalandzes">linkedin</a><a href="https://github.com/DustinAlandzes">github</a></div></nav>
+<div><header class="hero"><h1 class="rise">Dustin Alandzes</h1><p class="role rise" style="--i:1">Software Applications Engineer at HP</p></header>
+<main>
+<section id="work"><h2>work</h2><ul><li><span class="when">Feb 2025 - Present</span><div class="what"><a href="https://hp.com/">HP</a><span class="pos">Software Applications Engineer</span><p>Full-stack developer building microservices using Python, TypeScript, React/Next.js.</p></div></li>
+<li><span class="when">Feb 2020 - Nov 2023</span><div class="what"><a href="https://drchrono.com/">DrChrono</a><span class="pos">Software Engineer</span><p>Built features and fixed bugs for an electronic health record.</p></div></li>
+<li><span class="when">Apr 2019 - Sep 2019</span><div class="what"><a href="https://www.legalist.com/">Legalist</a><span class="pos">Junior Software Developer</span><p>Built and monitored web scrapers that gathered lawsuits from major US counties.</p></div></li>
+<li><span class="when">Jan 2018 - Mar 2019</span><div class="what"><span class="nm">Freelance Web Development</span><span class="pos">Full-stack Web Developer</span><p>Took customer requirements and used Python, Django and React to implement them for a social media website.</p></div></li>
+<li><span class="when">Aug 2014 - Dec 2017</span><div class="what"><span class="nm">N-Compass TV/Evergreen Digital</span><span class="pos">System Administrator</span><p>Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</p></div></li>
+<li><span class="when">May 2014 - Aug 2014</span><div class="what"><span class="nm">Armando Montelongo</span><span class="pos">Web Development Intern</span><p>Added features to an event management platform using JavaScript.</p></div></li>
+</ul></section>
+<section id="certs"><h2>certifications</h2><ul><li><span class="when">Nov 2021 - Nov 2023</span><div class="what"><a href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">HashiCorp Certified: Terraform Associate (002)</a><p>Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</p></div></li>
+<li><span class="when">Jan 2025 - Jan 2028</span><div class="what"><a href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">AWS Certified Solutions Architect – Professional</a><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li>
+<li><span class="when">Jun 2026 - Jun 2029</span><div class="what"><a href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">AWS Certified Generative AI Developer - Professional</a><p>Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</p></div></li>
+</ul></section>
+<section id="projects"><h2>projects</h2><ul><li><div class="what"><a href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">terraform-aws-github-pages-lambda</a><p>A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">joplin-s3-bucket</a><p>A Terraform module for creating an S3 bucket to store notes from Joplin.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/scrape-duolingo-audio">Web Scraper for DuoLingo</a><p>A project to scrape DuoLingo courses and turn them into Anki decks.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/super-mario-64-star-select">Super Mario 64 Star Select</a><p>A recreation of the Super Mario 64 star select screen.</p></div></li>
+<li><div class="what"><a href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">Super Smash Bros. Melee models and animations in the browser</a><p>Use React Three Fiber to render Super Smash Brothers Melee models and animations.</p></div></li>
+</ul></section>
+<section id="contact" class="foot"><h2>contact</h2><p class="contact"><a href="mailto:dustin@alandzes.com">Email</a><a href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a href="https://github.com/DustinAlandzes">GitHub</a></p></section>
+</main></div></div>
+<script type="module">
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl');
+let THREE;
+try{THREE=await import('three');}catch(err){cv&&cv.remove();}
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function setup(){
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  r.setPixelRatio(Math.min(devicePixelRatio,2));return r;}
+function loop(render){
+  let on=true;const f=t=>{if(on)render(t/1000);requestAnimationFrame(f)};
+  document.addEventListener('visibilitychange',()=>{on=!document.hidden});
+  if(reduce){render(2);return}
+  requestAnimationFrame(f);}
+
+if(THREE&&cv){try{
+const r=setup(),s=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const u={t:{value:0},b:{value:new THREE.Color(cssv('--c2'))},m:{value:new THREE.Vector2(.5,.5)},ar:{value:1}};
+const mat=new THREE.ShaderMaterial({uniforms:u,transparent:true,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+fragmentShader:`precision mediump float;varying vec2 v;uniform float t,ar;uniform vec3 b;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){vec2 p=vec2(v.x*ar,v.y)*3.;float z=n(p+vec2(t*.05,0.))*.6+n(p*2.1-t*.04)*.3+.25*exp(-8.*distance(v*vec2(ar,1.),m*vec2(ar,1.)));
+float l=abs(fract(z*9.)-.5);float line=1.-smoothstep(.0,.035,l);gl_FragColor=vec4(b,line*.35);}`});
+s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat));
+addEventListener('pointermove',e=>{u.m.value.set(e.clientX/innerWidth,1-e.clientY/Math.max(cv.clientHeight,1))},{passive:true});
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.setSize(w,h,false);u.ar.value=w/h}
+size();addEventListener('resize',size);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{setTimeout(()=>{u.b.value=new THREE.Color(cssv('--c2'))},50)});
+loop(t=>{u.t.value=t;r.render(s,cam)});
+}catch(err){cv.remove()}}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog - Dustin Alandzes</title>
+<!-- axis: final-blog, ONE VARIABLE CHANGED vs blog-2: row anatomy (stacked date column + title/summary/tags -> three columns: date, title + summary, tags pushed right); idea: tags leave the text block so the title column scans clean; cites: R12-structure, R12-type, R03-link, R13-rhythm, R09-list, R27-row -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--font:"JetBrains Mono",ui-monospace,monospace;--bg:#fff;--fg:#111;--dim:#6b6b6b;--rule:#e4e4e4;--hover-bg:rgba(17,17,17,.045);--size:.875rem;--size-name:1rem;--size-s:.8125rem;--lead:1.65;--col-date:11ch;--measure:92ch;--gap:1rem;--gap-s:.5rem;--gap-section:3rem;--pad:1.25rem;--row:.9em;--bw:1px;--radius:0;--ease:cubic-bezier(.2,.6,.2,1);--dur:.2s;--shift:0rem;--row-pad:0rem;--chip-pad:0 .6ch;--bp:640px;--col-tags:16ch}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d0d;--fg:#e8e8e8;--dim:#9a9a9a;--rule:#2a2a2a;--hover-bg:rgba(232,232,232,.07)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+ul{list-style:none;margin:0;padding:0}p{margin:0}h1,h2{font:inherit;margin:0}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--size)/var(--lead) var(--font)}
+main{max-width:var(--measure);margin-inline:auto;padding:var(--gap-section) var(--pad)}
+a{color:var(--fg);text-decoration:none;border-bottom:var(--bw) solid var(--dim)}a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.name{font-size:var(--size-name);font-weight:700}.dim,.lede{color:var(--dim)}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--gap);margin-bottom:var(--gap-section)}
+.nav{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:flex-start}.nav a{border:0;color:var(--dim)}.nav a:hover{color:var(--bg)}
+.nav a[aria-current]{color:var(--fg);border-bottom:var(--bw) solid var(--fg)}
+h1{font-weight:700}h1::before{content:"# "}
+.list{margin-top:var(--gap-section)}
+.when{color:var(--dim)}.what b{font-weight:700}.what p{color:var(--dim)}
+.tags{display:flex;flex-wrap:wrap;gap:0 var(--gap-s);color:var(--dim)}.tags a{border:0;color:var(--dim)}.tags a::before{content:"#"}.tags a:hover{color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap-s);margin:var(--gap) 0 0}
+.chip{font:inherit;color:var(--dim);background:none;cursor:pointer;border:0;padding:var(--chip-pad)}.chip::before{content:"["}.chip::after{content:"]"}
+.chip:hover,.chip[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.rss{margin-top:var(--gap-section)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.list li{display:grid;grid-template-columns:var(--col-date) 1fr auto;column-gap:var(--gap);margin:0 0 var(--row);align-items:baseline}
+.what{display:contents}.when{grid-area:w}.ttl{grid-area:t;justify-self:start}.what p{grid-area:s}.tags{grid-area:g;justify-content:flex-end;text-align:right}
+.list li{grid-template-areas:"w t g" "w s s"}
+@media(max-width:640px){.list li{grid-template-columns:1fr;grid-template-areas:"w" "t" "s" "g";gap:0}.tags{justify-content:flex-start}}
+</style></head><body>
+<main><div class="top"><header><div class="name">Dustin Alandzes</div><div class="dim">Software Applications Engineer at HP</div></header><nav class="nav"><a href="type-2.html#work">Work</a><a href="type-2.html#certs">Certifications</a><a href="type-2.html#projects">Projects</a><a href="type-2.html#contact">Contact</a><a href="blog-2.html" aria-current="page">Blog</a></nav></div><h1>Blog</h1><p class="lede">Notes on building this site and the tools around it.</p><div class="chips" role="group" aria-label="Filter by tag"><button class="chip" type="button" data-t="all" aria-pressed="true">all</button><button class="chip" type="button" data-t="design" aria-pressed="false">design</button><button class="chip" type="button" data-t="mdx" aria-pressed="false">mdx</button><button class="chip" type="button" data-t="meta" aria-pressed="false">meta</button><button class="chip" type="button" data-t="tailwind" aria-pressed="false">tailwind</button><button class="chip" type="button" data-t="tooling" aria-pressed="false">tooling</button></div><ul class="list">
+<li data-tags="tailwind design"><span class="when">2026-11-02</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Rebuilding this site on Tailwind v4 and shadcn</b></a><p>Why I threw out the old stylesheet and started from design tokens.</p><div class="tags"><a href="#tag=tailwind" data-t="tailwind">tailwind</a> <a href="#tag=design" data-t="design">design</a></div></div></li>
+<li data-tags="mdx tooling"><span class="when">2026-10-19</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Why the blog is MDX</b></a><p>Markdown for the words, React for the parts that need to move.</p><div class="tags"><a href="#tag=mdx" data-t="mdx">mdx</a> <a href="#tag=tooling" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="tooling design"><span class="when">2026-10-05</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Syntax highlighting without a framework</b></a><p>A small theme with five colors does most of the job.</p><div class="tags"><a href="#tag=tooling" data-t="tooling">tooling</a> <a href="#tag=design" data-t="design">design</a></div></div></li>
+<li data-tags="meta tooling"><span class="when">2026-09-21</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Shipping a static export to GitHub Pages</b></a><p>What breaks when a Next.js app has to live under a plain file host.</p><div class="tags"><a href="#tag=meta" data-t="meta">meta</a> <a href="#tag=tooling" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="design meta"><span class="when">2026-09-08</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>A palette from a single paper tone</b></a><p>Pick one warm background and let everything else follow from it.</p><div class="tags"><a href="#tag=design" data-t="design">design</a> <a href="#tag=meta" data-t="meta">meta</a></div></div></li></ul><p class="rss"><a href="rss.xml">RSS feed</a></p></main><script>
+(function(){var chips=[].slice.call(document.querySelectorAll('.chip')),items=[].slice.call(document.querySelectorAll('.list li')),h=document.getElementById('state');
+function apply(t){chips.forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.t===t))});var n=0;
+items.forEach(function(li){var ok=t==='all'||li.dataset.tags.split(' ').indexOf(t)>-1;li.hidden=!ok;if(ok)n++});
+if(h){h.hidden=t==='all';h.textContent=n+(n===1?' post':' posts')+' tagged '+t}
+document.querySelector('h1').firstChild.nodeValue=t==='all'?'Blog':'Tag: '+t;
+if(history.replaceState)history.replaceState(null,'',t==='all'?location.pathname+location.search:'#tag='+t)}
+function fromHash(){var m=/tag=([\w-]+)/.exec(location.hash);apply(m?m[1]:'all')}
+chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.t)})});
+[].forEach.call(document.querySelectorAll('.tags a'),function(a){a.addEventListener('click',function(e){e.preventDefault();apply(a.dataset.t)})});
+window.addEventListener('hashchange',fromHash);fromHash()})();
+</script>
+</body></html>

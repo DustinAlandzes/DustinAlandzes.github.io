@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dustin Alandzes</title>
+<!-- axis: swiss, idea: red-on-white Inter with a visible 12-column grid and numbered sections as table rows, cites: R07-layout, R16-home, R17-grid, R12-lesson, R04-rhythm -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--dim:rgba(17,17,17,.55);--rule:rgba(17,17,17,.9);--hair:rgba(17,17,17,.12);--accent:#e30613;
+--font:'Inter',Helvetica,Arial,sans-serif;--fs-body:15px;--lh:1.5;--fs-small:12px;--fs-mega:clamp(56px,11vw,168px);
+--gutter:24px;--margin:32px;--max:1440px;--sp-m:16px;--sp-l:48px;--sp-xl:96px}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--ink:#f3f3f1;--dim:rgba(243,243,241,.55);--rule:rgba(243,243,241,.9);--hair:rgba(243,243,241,.14);--accent:#ff4b3e}}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light dark;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh) var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:no-preference){.in{animation:in .6s both cubic-bezier(.2,.6,.2,1);animation-delay:calc(var(--i,0)*60ms)}@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--margin);position:relative}
+.gridlines{position:fixed;inset:0;pointer-events:none;z-index:0}
+.gridlines .wrap{height:100%;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter)}
+.gridlines i{border-left:1px solid var(--hair);border-right:1px solid var(--hair)}
+main,header,footer{position:relative;z-index:1}
+header{border-bottom:2px solid var(--rule)}
+header .wrap{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding-top:var(--sp-m);padding-bottom:var(--sp-m);font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+header .logo{grid-column:1/4}header nav{grid-column:7/13;display:flex;justify-content:space-between}
+a{text-decoration:none}nav a:hover,.c-l:hover,.c-t:hover{color:var(--accent)}
+.hero{padding:var(--sp-xl) 0 var(--sp-l)}
+.hero h1{font-size:var(--fs-mega);line-height:.88;letter-spacing:-.05em;font-weight:700}
+.hero .sub{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);margin-top:var(--sp-l);align-items:start}
+.hero .sub p{grid-column:1/4;font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600}
+.hero .sub p+p{grid-column:4/9;text-transform:none;font-size:22px;letter-spacing:-.01em;color:var(--ink);line-height:1.25;font-weight:400}
+section{border-top:2px solid var(--rule);padding:var(--sp-m) 0 var(--sp-xl);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter)}
+section>h2{grid-column:1/4;font-size:var(--fs-small);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+section>h2 span{color:var(--accent);margin-right:12px;font-variant-numeric:tabular-nums}
+section>ul{grid-column:1/13;list-style:none;padding:0;margin-top:var(--sp-l)}
+.row{display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gutter);padding:14px 0;border-top:1px solid var(--hair);list-style:none}
+.c-d{grid-column:1/4;font-variant-numeric:tabular-nums;color:var(--dim);font-size:13px}
+.c-t{grid-column:4/8}.c-x{grid-column:8/12;color:var(--dim)}.c-l{grid-column:12/13;text-align:right}
+.c-t b{font-weight:600}
+footer .wrap{padding-bottom:var(--sp-l);font-size:var(--fs-small);color:var(--dim)}
+@media(max-width:800px){:root{--margin:20px;--gutter:12px;--fs-mega:clamp(44px,17vw,100px)}
+.gridlines i:nth-child(n+5){display:none}.gridlines .wrap{grid-template-columns:repeat(4,1fr)}
+header .logo{display:none}header nav{grid-column:1/13;flex-wrap:wrap;gap:8px 16px;justify-content:flex-start}
+.hero{padding-top:var(--sp-l)}.hero .sub p,.hero .sub p+p{grid-column:1/13}.hero .sub p+p{font-size:18px;margin-top:8px}
+section>h2{grid-column:1/13}section{padding-bottom:var(--sp-l)}
+.row{grid-template-columns:1fr auto;row-gap:4px}.c-d,.c-t,.c-x{grid-column:1/2}.c-l{grid-column:2/3;grid-row:1/2}}
+
+</style></head><body>
+<div class="gridlines" aria-hidden="true"><div class="wrap"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<header><div class="wrap"><span class="logo">D. Alandzes</span><nav><a href="#work">Work</a><a href="#certs">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a><a href="#">Blog</a></nav></div></header>
+<main><div class="wrap">
+<div class="hero"><h1 class="in">Dustin<br>Alandzes</h1><div class="sub"><p>Index / 2026</p><p class="in" style="--i:2">Software Applications Engineer at HP. Full-stack, microservices, cloud infrastructure.</p></div></div>
+<section id="work"><h2><span>01</span>Work experience</h2><ul><li class="row in" style="--i:0"><span class="c-d">Feb 2025 - Present</span><span class="c-t"><b>HP</b><br>Software Applications Engineer</span><span class="c-x">Full-stack developer building microservices using Python, TypeScript, React/Next.js.</span><a class="c-l" href="https://hp.com/">↗</a></li><li class="row in" style="--i:1"><span class="c-d">Feb 2020 - Nov 2023</span><span class="c-t"><b>DrChrono</b><br>Software Engineer</span><span class="c-x">Built features and fixed bugs for an electronic health record.</span><a class="c-l" href="https://drchrono.com/">↗</a></li><li class="row in" style="--i:2"><span class="c-d">Apr 2019 - Sep 2019</span><span class="c-t"><b>Legalist</b><br>Junior Software Developer</span><span class="c-x">Built and monitored web scrapers that gathered lawsuits from major US counties.</span><a class="c-l" href="https://www.legalist.com/">↗</a></li><li class="row in" style="--i:3"><span class="c-d">Jan 2018 - Mar 2019</span><span class="c-t"><b>Freelance Web Development</b><br>Full-stack Web Developer</span><span class="c-x">Took customer requirements and used Python, Django and React to implement them for a social media website.</span><span class="c-l"></span></li><li class="row in" style="--i:4"><span class="c-d">Aug 2014 - Dec 2017</span><span class="c-t"><b>N-Compass TV/Evergreen Digital</b><br>System Administrator</span><span class="c-x">Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</span><span class="c-l"></span></li><li class="row in" style="--i:5"><span class="c-d">May 2014 - Aug 2014</span><span class="c-t"><b>Armando Montelongo</b><br>Web Development Intern</span><span class="c-x">Added features to an event management platform using JavaScript.</span><span class="c-l"></span></li></ul></section>
+<section id="certs"><h2><span>02</span>Certifications</h2><ul><li class="row"><span class="c-d">Nov 2021 - Nov 2023</span><span class="c-t"><b>HashiCorp Certified: Terraform Associate (002)</b></span><span class="c-x">Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</span><a class="c-l" href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url">↗</a></li><li class="row"><span class="c-d">Jan 2025 - Jan 2028</span><span class="c-t"><b>AWS Certified Solutions Architect – Professional</b></span><span class="c-x">Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</span><a class="c-l" href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url">↗</a></li><li class="row"><span class="c-d">Jun 2026 - Jun 2029</span><span class="c-t"><b>AWS Certified Generative AI Developer - Professional</b></span><span class="c-x">Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</span><a class="c-l" href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url">↗</a></li></ul></section>
+<section id="projects"><h2><span>03</span>Projects</h2><ul><li class="row"><span class="c-d">01</span><span class="c-t"><b>terraform-aws-github-pages-lambda</b></span><span class="c-x">A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</span><a class="c-l" href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest">↗</a></li><li class="row"><span class="c-d">02</span><span class="c-t"><b>joplin-s3-bucket</b></span><span class="c-x">A Terraform module for creating an S3 bucket to store notes from Joplin.</span><a class="c-l" href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket">↗</a></li><li class="row"><span class="c-d">03</span><span class="c-t"><b>Web Scraper for DuoLingo</b></span><span class="c-x">A project to scrape DuoLingo courses and turn them into Anki decks.</span><a class="c-l" href="https://github.com/DustinAlandzes/scrape-duolingo-audio">↗</a></li><li class="row"><span class="c-d">04</span><span class="c-t"><b>Super Mario 64 Star Select</b></span><span class="c-x">A recreation of the Super Mario 64 star select screen.</span><a class="c-l" href="https://github.com/DustinAlandzes/super-mario-64-star-select">↗</a></li><li class="row"><span class="c-d">05</span><span class="c-t"><b>Super Smash Bros. Melee models and animations in the browser</b></span><span class="c-x">Use React Three Fiber to render Super Smash Brothers Melee models and animations.</span><a class="c-l" href="https://github.com/DustinAlandzes/react-three-fiber-ssbm">↗</a></li></ul></section>
+<section id="contact"><h2><span>04</span>Contact</h2><ul><li class="row"><span class="c-d">Email</span><a class="c-t" href="mailto:dustin@alandzes.com"><b>dustin@alandzes.com</b></a></li><li class="row"><span class="c-d">LinkedIn</span><a class="c-t" href="https://linkedin.com/in/dustinalandzes"><b>linkedin.com/in/dustinalandzes</b></a></li><li class="row"><span class="c-d">GitHub</span><a class="c-t" href="https://github.com/DustinAlandzes"><b>github.com/DustinAlandzes</b></a></li></ul></section>
+</div></main>
+<footer><div class="wrap">© Dustin Alandzes</div></footer>
+</body></html>

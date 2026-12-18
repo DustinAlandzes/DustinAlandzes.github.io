@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rebuilding this site on Tailwind v4 and shadcn - Dustin Alandzes</title>
+<!-- final-post-2. ONE variable changed vs blogpost-1: code block theme: github-light token pair (github-dark-dimmed in dark mode), filename caption, copy button. Baseline axis: blog, idea: paper-serif blog index and post in the three-1 style, quiet date-left list and 36rem reading column, cites: R31-theme, R31-options, R26-code, R05-type, R05-measure, R05-home, R05-link, R04-rhythm, R01-palette -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFCF0;--ink:#282828;--dim:#6F6E69;--line:rgba(40,40,40,.22);--gl:#282828;
+--font:"Newsreader",Georgia,serif;--fs-body:1.125rem;--fs-small:.875rem;--fs-name:clamp(2.4rem,6vw,3.4rem);--lh:1.6;
+--measure:36rem;--pad:clamp(1.25rem,5vw,3rem);--gap:5rem;--gap-s:1.5rem;--obj:clamp(150px,22vw,230px);
+--mono:"JetBrains Mono",ui-monospace,monospace;--fs-h1:clamp(2rem,5vw,2.7rem);--fs-h2:1.55rem;--fs-h3:1.2rem;--fs-code:.82rem;--gap-m:2.5rem;--gap-xs:.5rem;--bw:1px;--radius:3px;--accent:#282828;--tok-k:#cf222e;--tok-s:#0a3069;--tok-c:#6e7781;--tok-f:#8250df;--tok-t:#953800;--code-bg:#f6f8fa;--code-ink:#24292f;--code-line:#d0d7de;--fs-cap:.78rem;--w-head:500;--when-col:9.2rem}
+@media (prefers-color-scheme:dark){:root{--bg:#1b1a19;--ink:#e8e5df;--dim:#aaa59e;--line:rgba(232,229,223,.25);--gl:#e8e5df;--code-bg:#22272e;--code-ink:#adbac7;--code-line:#444c56;--tok-k:#f47067;--tok-s:#96d0ff;--tok-c:#768390;--tok-f:#dcbdfb;--tok-t:#f69d50;--accent:#e8e5df}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem);margin:0 0 var(--gap-s,1.5rem)}
+.chip{font:inherit;color:inherit;background:none;cursor:pointer}
+code{font-family:var(--mono,inherit)}
+pre{margin:1.5em 0;overflow-x:auto;font:var(--fs-code)/1.7 var(--mono,inherit);background:var(--code-bg);padding:1rem 1.1rem;border-radius:var(--radius,0)}
+pre code{font:inherit;color:var(--code-ink)}
+pre{background:var(--code-bg);border:var(--bw) solid var(--code-line);margin:0;border-radius:0 0 var(--radius) var(--radius);border-top:0}
+.cb{margin:1.5em 0}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:1rem;font:var(--fs-cap)/1 var(--mono);color:var(--dim);background:var(--code-bg);border:var(--bw) solid var(--code-line);border-radius:var(--radius) var(--radius) 0 0;padding:.55rem .9rem}
+.cp{font:inherit;color:var(--dim);background:none;border:var(--bw) solid var(--code-line);border-radius:var(--radius);padding:.3em .7em;cursor:pointer}
+.cp:hover,.cp:focus-visible{color:var(--ink);border-color:var(--ink)}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.c{color:var(--tok-c);font-style:italic}.f{color:var(--tok-f)}.t{color:var(--tok-t)}
+.tbl{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{text-align:left;padding:.45em .9em .45em 0;border-bottom:var(--bw) solid var(--line,var(--rule))}
+th{font-weight:inherit;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.demo{margin:2em 0;padding:1.1rem 1.25rem;border:var(--bw) solid var(--line,var(--rule));border-radius:var(--radius,0)}
+.demo .lbl{color:var(--dim);font-size:.85em;margin-bottom:.6rem}
+.demo .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.demo button{font:inherit;color:inherit;background:none;border:var(--bw) solid currentColor;padding:.3em .9em;cursor:pointer;border-radius:var(--radius,0)}
+.demo output{font-variant-numeric:tabular-nums;min-width:3ch}
+.pn{display:flex;justify-content:space-between;gap:1.5rem;margin-top:3em;padding-top:1.5rem;border-top:var(--bw) solid var(--line,var(--rule))}
+.pn a{max-width:48%}.pn .nx{text-align:right;margin-left:auto}.pn small{display:block;color:var(--dim)}
+.rss{margin-top:2.5em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/var(--lh) var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:var(--bw);transition:text-decoration-color .2s,color .2s}
+a:hover{text-decoration-color:var(--ink)}
+.wrap{max-width:calc(var(--measure) + 2*var(--pad));margin:0 auto;padding:var(--pad);padding-bottom:10rem}
+.nav{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:var(--fs-small);padding-bottom:var(--gap-s)}
+.nav a{text-decoration:none}.nav .links{display:flex;gap:1.1rem;flex-wrap:wrap;color:var(--dim)}.nav .links a:hover,.nav .links a[aria-current]{color:var(--ink)}
+.nav a[aria-current]{text-decoration:underline;text-decoration-color:var(--ink);text-underline-offset:6px}
+h1{font-weight:var(--w-head);font-size:var(--fs-h1);line-height:1.12;letter-spacing:-.02em;margin:4rem 0 .6rem}
+.lede{color:var(--dim)}
+h2{font-weight:var(--w-head);font-size:var(--fs-h2);line-height:1.25;margin:2.6em 0 .6em;letter-spacing:-.01em}
+h3{font-weight:var(--w-head);font-size:var(--fs-h3);margin:2em 0 .4em;font-style:italic}
+.chips{margin-top:var(--gap-m)}
+.chip{font-size:var(--fs-small);border:var(--bw) solid var(--line);border-radius:999px;padding:.1em .8em;color:var(--dim)}
+.chip:hover,.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.list li{margin-bottom:1.8rem;display:grid;grid-template-columns:var(--when-col) 1fr;gap:1rem}
+.when{color:var(--dim);font-size:var(--fs-small);font-variant-numeric:tabular-nums;padding-top:.2em}
+.what a.ttl{font-weight:var(--w-head)}.what p{color:var(--dim)}
+.tags{font-size:var(--fs-small);color:var(--dim)}.tags a{text-decoration:none}.tags a:before{content:"#"}
+.meta{color:var(--dim);font-size:var(--fs-small);display:flex;gap:.4rem 1.2rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.prose p{margin:0 0 1.2em}
+blockquote{margin:1.6em 0;padding-left:1.3rem;border-left:var(--bw) solid var(--ink);font-style:italic;color:var(--dim)}
+:not(pre)>code{font-size:.85em;background:var(--code-bg);padding:.1em .35em;border-radius:var(--radius)}
+.demo button:hover{background:var(--ink);color:var(--bg)}
+@media(max-width:560px){.list li{grid-template-columns:1fr;gap:.1rem}.when{order:-1}}
+</style></head><body>
+<div class="wrap"><nav class="nav" aria-label="Primary"><a class="brand" href="three-1.html">Dustin Alandzes</a><span class="links"><a href="three-1.html#work">Work</a><a href="three-1.html#certs">Certifications</a><a href="three-1.html#projects">Projects</a><a href="three-1.html#contact">Contact</a><a href="blog-1.html" aria-current="page">Blog</a></span></nav><main><article><h1>Rebuilding this site on Tailwind v4 and shadcn</h1><div class="meta"><time datetime="2026-11-02">2026-11-02</time><span>6 min read</span><span class="tags"><a href="blog-1.html">tailwind</a> <a href="blog-1.html">design</a></span></div><div class="prose"><p>Last month I decided the old homepage had to go. It worked, but every change meant fighting a stylesheet I no longer understood. This post is a short log of how the rebuild is going and what I would do differently.</p>
+<h2>Start from tokens</h2>
+<p>The first thing I wrote was not a component. It was a list of values: one background, one ink color, one dim color, two font sizes and a reading width. Everything else in the page is built from those, so changing the mood of the site is a five line edit.</p>
+<blockquote>If you cannot describe a page in a dozen variables, it probably has too many ideas.</blockquote>
+<p>That sounds strict, but it removed most of the small decisions that slow me down. When I add a heading, I only pick a size from the scale. I do not pick a color.</p>
+<h3>Wiring posts to the page</h3>
+<p>Each post is a file with frontmatter, so the build reads <code>title</code>, <code>date</code> and <code>tags</code> before it renders anything. The list page, the tag pages and the RSS feed all come from the same loop. Below is the small component I use to test embedding.</p>
+<div class="cb"><div class="cap"><span>components/Counter.tsx</span><button class="cp" type="button" aria-label="Copy code">Copy</button></div><pre><code><span class="c">// components/Counter.tsx: the embeddable demo</span>
+<span class="k">import</span> { useState } <span class="k">from</span> <span class="s">"react"</span>;
+
+<span class="k">type</span> <span class="t">CounterProps</span> = { start?: <span class="t">number</span>; step?: <span class="t">number</span> };
+
+<span class="k">export function</span> <span class="f">Counter</span>({ start = <span class="s">0</span>, step = <span class="s">1</span> }: <span class="t">CounterProps</span>) {
+  <span class="k">const</span> [n, setN] = <span class="f">useState</span>(start);
+  <span class="k">return</span> (
+    &lt;button onClick={() =&gt; <span class="f">setN</span>(n + step)}&gt;
+      clicked {n} times
+    &lt;/button&gt;
+  );
+}</code></pre></div>
+<p>The component is small on purpose. The point is not the counter. A post can drop a real React component into the middle of a paragraph, and it keeps working after hydration, as the demo below does.</p>
+<div class="demo"><div class="lbl">Live demo (stands in for a future embedded React component)</div><div class="row"><button type="button" data-demo="+">Add one</button><button type="button" data-demo="0">Reset</button><output>0</output> clicks</div></div>
+<h2>What it costs</h2>
+<p>I measured three setups on this machine before settling on one. Numbers are from a cold build of the same ten posts.</p>
+<div class="tbl"><table><thead><tr><th>Setup</th><th class="n">Build</th><th class="n">JS shipped</th></tr></thead><tbody>
+<tr><td>Plain HTML</td><td class="n">0.4 s</td><td class="n">0 kB</td></tr>
+<tr><td>MDX, static export</td><td class="n">3.1 s</td><td class="n">87 kB</td></tr>
+<tr><td>Full client app</td><td class="n">9.8 s</td><td class="n">214 kB</td></tr></tbody></table></div>
+<p>The middle row wins for me. I get components where I want them and no JavaScript on pages that do not use any. I will write up the deploy step next, since that is where the most surprises were.</p></div><nav class="pn" aria-label="Posts"><a href="blogpost-1.html"><small>Previous</small>Why the blog is MDX</a><a class="nx" href="blogpost-1.html"><small>Next</small>A palette from a single paper tone</a></nav></article></main></div><script>
+document.querySelectorAll('.demo').forEach(function(d){var o=d.querySelector('output'),n=0;
+d.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;n=b.dataset.demo==='0'?0:n+1;o.textContent=n})});
+document.querySelectorAll('.cp').forEach(function(c){c.addEventListener('click',function(){var t=c.closest('.cb').querySelector('code').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(function(){}).then(function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy'},1500)})})});
+</script>
+</body></html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><title>Dustin Alandzes</title>
+<!-- system: B (mono chrome, serif only for prose). page: home. idea: index list with row-tint hover plus the home-only globe, from final-home-3; cites: R16-home, R23-type, R27-theme, R25-dark, digest2 D1-D5 -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+/* palette (light; dark overrides follow) */
+--bg:#FFFCF0;--ink:#100F0F;--dim:#6F6E69;--rule:rgba(16,15,15,.14);--hover-bg:rgba(16,15,15,.045);--code-bg:rgba(16,15,15,.06);--accent:#0366d6;--on-accent:#FFFCF0;
+--tok-k:#6F6E69;--tok-s:#7a5a2f;--tok-c:#75736d;--tok-f:#100F0F;--tok-t:#4b5f6b;
+/* font families: mono is the chrome, serif is long prose only */
+--font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--font-serif:"Newsreader",Georgia,"Times New Roman",serif;
+/* type scale */
+--fs-xs:.75rem;--fs-s:.8125rem;--fs-m:.875rem;--fs-l:1rem;--fs-prose:1.125rem;--fs-xl:1.25rem;--fs-2xl:1.75rem;
+--lh-tight:1.2;--lh-ui:1.6;--lh-prose:1.7;--lh-code:1.7;--w-reg:400;--w-bold:700;--ls-tight:-.01em;
+/* spacing scale */
+--sp-1:.25rem;--sp-2:.5rem;--sp-3:.75rem;--sp-4:1rem;--sp-5:1.5rem;--sp-6:2.5rem;--sp-7:4rem;--sp-8:6rem;
+--pad-x:clamp(1.25rem,5vw,3rem);--pad-top:clamp(2rem,6vw,4rem);--pad-bottom:var(--sp-8);--col-date:11ch;--col-num:3ch;--dots-lift:-.4em;--shift:.75rem;--badge:2rem;--globe-size:4.5rem;
+/* measure */
+--measure-page:48rem;--measure-prose:65ch;
+/* radii, hairline, focus */
+--r-0:0;--r-s:.1875rem;--hairline:1px;--focus-w:2px;--focus-off:3px;--ul-off:.2em;--ul-w:1px;
+/* motion */
+--ease:cubic-bezier(.2,.6,.2,1);--dur-fast:.15s;--dur:.25s;--dur-slow:.6s;
+/* home-only globe */
+--globe-op:.85;--globe-dot:.045;--globe-spin:.12;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#261412;--ink:#FFFCF0;--dim:#b0a79d;--rule:rgba(255,252,240,.16);--hover-bg:rgba(255,252,240,.07);--code-bg:rgba(255,252,240,.08);--accent:#7aceff;--on-accent:#261412;
+--tok-k:#b0a79d;--tok-s:#d1a96b;--tok-c:#8f857b;--tok-f:#FFFCF0;--tok-t:#8fb0c2;}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#261412;--ink:#FFFCF0;--dim:#b0a79d;--rule:rgba(255,252,240,.16);--hover-bg:rgba(255,252,240,.07);--code-bg:rgba(255,252,240,.08);--accent:#7aceff;--on-accent:#261412;
+--tok-k:#b0a79d;--tok-s:#d1a96b;--tok-c:#8f857b;--tok-f:#FFFCF0;--tok-t:#8fb0c2;}
+/* ===== SHARED (identical in sysb-home-1, sysb-blog-1, sysb-post-1) ===== */
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--w-reg) var(--fs-m)/var(--lh-ui) var(--font-mono);-webkit-font-smoothing:antialiased}
+.page{max-width:calc(var(--measure-page) + 2*var(--pad-x));margin:0 auto;padding:var(--pad-top) var(--pad-x) var(--pad-bottom)}
+p,ul,ol,h1,h2,h3,figure{margin:0}ul,ol{padding:0;list-style:none}
+:focus-visible{outline:var(--focus-w) solid var(--accent);outline-offset:var(--focus-off)}
+::selection{background:var(--accent);color:var(--on-accent)}
+[hidden]{display:none!important}
+.sr{position:absolute;width:var(--hairline);height:var(--hairline);overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a{color:inherit;text-decoration:none}
+.link{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-decoration-color:var(--dim);text-underline-offset:var(--ul-off);transition:text-decoration-color var(--dur-fast)}
+.link:hover{text-decoration-color:var(--ink)}
+.dim{color:var(--dim)}
+.when{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* headings: mono, markdown-style prefix */
+h1{font:var(--w-bold) var(--fs-2xl)/var(--lh-tight) var(--font-mono);letter-spacing:var(--ls-tight);text-wrap:balance}h1::before{content:"# ";color:var(--dim)}
+h2{font:var(--w-bold) var(--fs-xl)/var(--lh-tight) var(--font-mono)}h2::before{content:"## ";color:var(--dim)}
+h3{font:var(--w-bold) var(--fs-l)/var(--lh-tight) var(--font-mono)}h3::before{content:"### ";color:var(--dim)}
+/* long prose only: serif */
+.prose,.desc{font-family:var(--font-serif)}
+.desc{color:var(--dim);font-size:var(--fs-l);line-height:var(--lh-ui)}
+.prose{font-size:var(--fs-prose);line-height:var(--lh-prose);max-width:var(--measure-prose)}
+/* header / nav / theme toggle */
+.site-head{display:grid;grid-template-columns:1fr auto;gap:var(--sp-4) var(--sp-4);align-items:start;margin-bottom:var(--sp-7)}
+.site-id{display:flex;align-items:center;gap:var(--sp-4)}
+.name{display:block;font-weight:var(--w-bold);font-size:var(--fs-l);line-height:var(--lh-tight)}.role{display:block;color:var(--dim);margin-top:var(--sp-1)}
+.site-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-5);font-size:var(--fs-s);color:var(--dim)}
+.site-nav a{padding:var(--sp-1) 0;border-bottom:var(--ul-w) solid transparent;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.site-nav a:hover{color:var(--ink)}.site-nav a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
+.theme{font:inherit;font-size:var(--fs-s);color:var(--dim);background:none;border:var(--hairline) solid var(--rule);border-radius:var(--r-s);padding:var(--sp-1) var(--sp-2);cursor:pointer;transition:color var(--dur-fast),border-color var(--dur-fast)}
+.theme:hover{color:var(--ink);border-color:var(--ink)}
+/* footer */
+.site-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5);margin-top:var(--sp-8);padding-top:var(--sp-4);border-top:var(--hairline) solid var(--rule);font-size:var(--fs-s);color:var(--dim)}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-4)}.site-foot a:hover{color:var(--ink)}
+/* row list: hairline rules, tint + shift + underlined title on hover */
+.rows{border-top:var(--hairline) solid var(--rule)}.rows>li{border-bottom:var(--hairline) solid var(--rule)}
+.row{display:grid;position:relative;padding:var(--sp-3) 0;transition:padding var(--dur) var(--ease),background var(--dur)}
+.row:hover{background:var(--hover-bg);padding-inline:var(--shift)}
+.row:hover .ttl{text-decoration:underline;text-decoration-thickness:var(--ul-w);text-underline-offset:var(--ul-off)}
+.row:active .ttl{color:var(--accent)}
+.ttl{font-weight:var(--w-bold)}
+/* tags and filter chips */
+.tags{display:flex;flex-wrap:wrap;gap:0 var(--sp-3);color:var(--dim)}
+.tag{color:var(--dim);transition:color var(--dur-fast)}.tag::before{content:"#"}.tag:hover{color:var(--ink);text-decoration:underline;text-underline-offset:var(--ul-off)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
+.chip{font:inherit;color:var(--dim);background:none;border:0;padding:0;cursor:pointer}.chip::before{content:"["}.chip::after{content:"]"}
+.chip:hover{color:var(--ink)}.chip[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:var(--ul-off)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* breakpoint 40rem is the one literal: media queries cannot read custom properties */
+@media(max-width:40rem){.site-head{margin-bottom:var(--sp-6)}}
+/* ===== END SHARED ===== */
+/* ===== PAGE-SPECIFIC ===== */
+.globe{position:relative;flex:none;display:block;width:var(--globe-size);height:var(--globe-size);color:var(--ink);opacity:var(--globe-op)}
+.globe svg,.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.globe canvas{opacity:0;transition:opacity var(--dur-slow)}.globe.live canvas{opacity:1}.globe.live svg{opacity:0}
+section{margin-top:var(--sp-7)}section:first-of-type{margin-top:0}section:target h2::before{color:var(--accent)}
+h2{margin-bottom:var(--sp-4)}
+.row-idx{grid-template-columns:auto 1fr auto;column-gap:var(--sp-3)}
+.dots{border-bottom:var(--hairline) dotted var(--rule);transform:translateY(var(--dots-lift))}
+.row-idx .when{font-size:var(--fs-s);line-height:var(--lh-ui)}
+.row-idx .desc{grid-column:1/-1;margin-top:var(--sp-1);display:flex;gap:var(--sp-3);align-items:flex-start}
+.badge{width:var(--badge);height:var(--badge);object-fit:contain;flex:none;margin-top:var(--sp-1)}
+.contact{display:flex;flex-wrap:wrap;gap:var(--sp-2) var(--sp-5)}
+@media(max-width:40rem){.row-idx{grid-template-columns:1fr auto}.dots{display:none}.row-idx .desc{display:block}.badge{display:none}}
+</style></head><body>
+<div class="page">
+<header class="site-head"><div class="site-id"><span class="globe" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="50" cy="50" r="36" stroke-width="2.2" stroke-dasharray="0.1 3.4"/><ellipse cx="50" cy="50" rx="46" ry="14" stroke-width="0.8" transform="rotate(-18 50 50)"/></svg></span><div><a class="name" href="sysb-home-1.html">Dustin Alandzes</a><span class="role">Software Applications Engineer at HP</span></div></div><button class="theme" type="button" aria-label="Color theme">theme: auto</button><nav class="site-nav" aria-label="Primary"><a href="sysb-home-1.html" aria-current="page">Home</a><a href="sysb-home-1.html#work">Work</a><a href="sysb-home-1.html#certs">Certifications</a><a href="sysb-home-1.html#projects">Projects</a><a href="sysb-home-1.html#contact">Contact</a><a href="sysb-blog-1.html">Blog</a></nav></header>
+<main><h1 class="sr">Dustin Alandzes, Software Applications Engineer at HP</h1>
+<section id="work"><h2>Work</h2><ul class="rows"><li><a class="row row-idx" href="https://hp.com/"><span class="ttl">HP</span><span class="dots"></span><span class="when">Feb 2025 - Present</span><span class="desc">Software Applications Engineer · Full-stack developer building microservices using Python, TypeScript, React/Next.js.</span></a></li><li><a class="row row-idx" href="https://drchrono.com/"><span class="ttl">DrChrono</span><span class="dots"></span><span class="when">Feb 2020 - Nov 2023</span><span class="desc">Software Engineer · Built features and fixed bugs for an electronic health record.</span></a></li><li><a class="row row-idx" href="https://www.legalist.com/"><span class="ttl">Legalist</span><span class="dots"></span><span class="when">Apr 2019 - Sep 2019</span><span class="desc">Junior Software Developer · Built and monitored web scrapers that gathered lawsuits from major US counties.</span></a></li><li><a class="row row-idx" href="#"><span class="ttl">Freelance Web Development</span><span class="dots"></span><span class="when">Jan 2018 - Mar 2019</span><span class="desc">Full-stack Web Developer · Took customer requirements and used Python, Django and React to implement them for a social media website.</span></a></li><li><a class="row row-idx" href="#"><span class="ttl">N-Compass TV/Evergreen Digital</span><span class="dots"></span><span class="when">Aug 2014 - Dec 2017</span><span class="desc">System Administrator · Built a web app hosted on AWS using Python and JavaScript for displaying information on screens in businesses.</span></a></li><li><a class="row row-idx" href="#"><span class="ttl">Armando Montelongo</span><span class="dots"></span><span class="when">May 2014 - Aug 2014</span><span class="desc">Web Development Intern · Added features to an event management platform using JavaScript.</span></a></li></ul></section>
+<section id="certs"><h2>Certifications</h2><ul class="rows"><li><a class="row row-idx" href="https://www.credly.com/badges/d4012af6-1c9f-4ca8-aa2a-931c2c3c8e5b/public_url"><span class="ttl">HashiCorp Certified: Terraform Associate (002)</span><span class="dots"></span><span class="when">Nov 2021 - Nov 2023</span><span class="desc"><img src="../../frontend/public/terraform-associate.png" alt="" class="badge">Earners of the HashiCorp Certified: Terraform Associate certification know the basic concepts, skills, and use cases associated with open source HashiCorp Terraform.</span></a></li><li><a class="row row-idx" href="https://www.credly.com/badges/acd8e396-c679-443b-baaf-5135dc0934d8/public_url"><span class="ttl">AWS Certified Solutions Architect – Professional</span><span class="dots"></span><span class="when">Jan 2025 - Jan 2028</span><span class="desc"><img src="../../frontend/public/aws-solutions-architect-professional.png" alt="" class="badge">Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</span></a></li><li><a class="row row-idx" href="https://www.credly.com/badges/04cac11c-a0a8-4114-be6a-fc18bc4dafeb/public_url"><span class="ttl">AWS Certified Generative AI Developer - Professional</span><span class="dots"></span><span class="when">Jun 2026 - Jun 2029</span><span class="desc"><img src="../../frontend/public/aws-generative-ai.png" alt="" class="badge">Earners of this certification have an extensive understanding of designing technical strategies to accomplish specific business goals. They demonstrated the ability to balance best practices and trade-offs based on business context. Badge owners are able to design solutions across multiple platforms and providers.</span></a></li></ul></section>
+<section id="projects"><h2>Projects</h2><ul class="rows"><li><a class="row row-idx" href="https://registry.terraform.io/modules/DustinAlandzes/github-pages-lambda/aws/latest"><span class="ttl">terraform-aws-github-pages-lambda</span><span class="desc">A Terraform module to quickly start a new project using Github Pages and AWS Lambda.</span></a></li><li><a class="row row-idx" href="https://github.com/DustinAlandzes/terraform-aws-joplin-s3-bucket"><span class="ttl">joplin-s3-bucket</span><span class="desc">A Terraform module for creating an S3 bucket to store notes from Joplin.</span></a></li><li><a class="row row-idx" href="https://github.com/DustinAlandzes/scrape-duolingo-audio"><span class="ttl">Web Scraper for DuoLingo</span><span class="desc">A project to scrape DuoLingo courses and turn them into Anki decks.</span></a></li><li><a class="row row-idx" href="https://github.com/DustinAlandzes/super-mario-64-star-select"><span class="ttl">Super Mario 64 Star Select</span><span class="desc">A recreation of the Super Mario 64 star select screen.</span></a></li><li><a class="row row-idx" href="https://github.com/DustinAlandzes/react-three-fiber-ssbm"><span class="ttl">Super Smash Bros. Melee models and animations in the browser</span><span class="desc">Use React Three Fiber to render Super Smash Brothers Melee models and animations.</span></a></li></ul></section>
+<section id="contact"><h2>Contact</h2><div class="contact"><a class="link" href="mailto:dustin@alandzes.com">dustin@alandzes.com</a><a class="link" href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a class="link" href="https://github.com/DustinAlandzes">GitHub</a></div></section></main>
+<footer class="site-foot"><span>&copy; 2026 Dustin Alandzes</span><nav aria-label="Elsewhere"><a class="link" href="mailto:dustin@alandzes.com">Email</a><a class="link" href="https://linkedin.com/in/dustinalandzes">LinkedIn</a><a class="link" href="https://github.com/DustinAlandzes">GitHub</a><a class="link" href="rss.xml">RSS</a></nav></footer>
+</div>
+<script>
+(function(){var b=document.querySelector('.theme'),r=document.documentElement,o=['auto','light','dark'];
+function cur(){var t=r.dataset.theme;return t==='light'||t==='dark'?t:'auto'}
+function show(){b.textContent='theme: '+cur()}
+b.addEventListener('click',function(){var n=o[(o.indexOf(cur())+1)%3];
+if(n==='auto'){delete r.dataset.theme;try{localStorage.removeItem('theme')}catch(e){}}else{r.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}}show()});show()})();
+</script>
+<script type="module">
+// lazy: only when the globe is near the viewport; never under reduced motion (the SVG still stays)
+const box=document.querySelector('.globe');
+if(box&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();start()}});io.observe(box);
+async function start(){try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const cv=document.createElement('canvas');box.appendChild(cv);
+const root=document.documentElement,css=n=>getComputedStyle(box).getPropertyValue(n).trim(),num=n=>parseFloat(getComputedStyle(root).getPropertyValue(n));
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});r.setPixelRatio(Math.min(devicePixelRatio,2));
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,50);cam.position.z=5;
+const col=new THREE.Color(css('color'));
+const N=420,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,q=Math.sqrt(1-y*y),a=i*2.399963;pos.set([Math.cos(a)*q*1.2,y*1.2,Math.sin(a)*q*1.2],i*3)}
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const m=new THREE.Points(pg,new THREE.PointsMaterial({color:col,size:num('--globe-dot'),transparent:true,opacity:.8}));
+const ring=[];for(let i=0;i<=96;i++){const a=i/96*Math.PI*2;ring.push(new THREE.Vector3(Math.cos(a)*1.5,0,Math.sin(a)*1.5))}
+const inner=new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55}));
+s.add(m,inner);
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};size();addEventListener('resize',size);
+const recolor=()=>setTimeout(()=>{const c=new THREE.Color(css('color'));m.material.color=c;inner.material.color=c},60);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',recolor);new MutationObserver(recolor).observe(root,{attributes:true,attributeFilter:['data-theme']});
+const spin=num('--globe-spin');let on=true;document.addEventListener('visibilitychange',()=>{on=!document.hidden});
+const f=t=>{if(on){t/=1000;m.rotation.y=t*spin;m.rotation.x=t*spin*.4;inner.rotation.x=.5;inner.rotation.z=t*.1;r.render(s,cam)}requestAnimationFrame(f)};
+f(0);box.classList.add('live');
+}catch(e){/* WebGL or CDN unavailable: the SVG still stays */}}}
+</script>
+</body></html>

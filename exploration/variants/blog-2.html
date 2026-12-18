@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blog - Dustin Alandzes</title>
+<!-- axis: blog, idea: all-mono blog as a plain text index with ## headings, date column and boxed code, cites: R12-structure, R12-type, R03-link, R13-rhythm, R09-list, R05-measure -->
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="application/rss+xml" title="Dustin Alandzes" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--font:"JetBrains Mono",ui-monospace,monospace;--bg:#fff;--fg:#111;--dim:#8a8a8a;--rule:#e4e4e4;
+--size:.875rem;--size-name:1rem;--lead:1.65;--col-date:23ch;--measure:92ch;--gap:1rem;--gap-section:3rem;--pad:1.25rem;--row:.9em;
+--read:76ch;--fs-code:.8125rem;--bw:1px;--radius:0;--code-bg:#f4f4f4;--tok-k:#111;--tok-s:#5c7a3a;--tok-c:#9a9a9a;--tok-f:#111;--tok-t:#8a4b2a;--col-date-s:11ch}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0d0d;--fg:#e8e8e8;--dim:#7a7a7a;--rule:#2a2a2a;--code-bg:#181818;--tok-k:#e8e8e8;--tok-s:#9cc07a;--tok-c:#666;--tok-f:#e8e8e8;--tok-t:#d99a73}}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+ul{list-style:none;margin:0;padding:0}p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--gap-xs,.5rem);margin:0 0 var(--gap-s,1.5rem)}
+.chip{font:inherit;color:inherit;background:none;cursor:pointer}
+code{font-family:var(--mono,inherit)}
+pre{margin:1.5em 0;overflow-x:auto;font:var(--fs-code)/1.7 var(--mono,inherit);background:var(--code-bg);padding:1rem 1.1rem;border-radius:var(--radius,0)}
+pre code{font:inherit}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.c{color:var(--tok-c);font-style:italic}.f{color:var(--tok-f)}.t{color:var(--tok-t)}
+.tbl{overflow-x:auto;margin:1.5em 0}
+table{border-collapse:collapse;width:100%;font-size:.92em}
+th,td{text-align:left;padding:.45em .9em .45em 0;border-bottom:var(--bw) solid var(--line,var(--rule))}
+th{font-weight:inherit;color:var(--dim)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.demo{margin:2em 0;padding:1.1rem 1.25rem;border:var(--bw) solid var(--line,var(--rule));border-radius:var(--radius,0)}
+.demo .lbl{color:var(--dim);font-size:.85em;margin-bottom:.6rem}
+.demo .row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.demo button{font:inherit;color:inherit;background:none;border:var(--bw) solid currentColor;padding:.3em .9em;cursor:pointer;border-radius:var(--radius,0)}
+.demo output{font-variant-numeric:tabular-nums;min-width:3ch}
+.pn{display:flex;justify-content:space-between;gap:1.5rem;margin-top:3em;padding-top:1.5rem;border-top:var(--bw) solid var(--line,var(--rule))}
+.pn a{max-width:48%}.pn .nx{text-align:right;margin-left:auto}.pn small{display:block;color:var(--dim)}
+.rss{margin-top:2.5em}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--size)/var(--lead) var(--font)}
+main{max-width:var(--measure);margin-inline:auto;padding:var(--gap-section) var(--pad)}
+a{color:var(--fg);text-decoration:none;border-bottom:var(--bw) solid var(--dim)}a:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+h1,h2,h3{font:inherit;margin:0}.name{font-size:var(--size-name);font-weight:700}
+.dim{color:var(--dim)}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--gap);margin-bottom:var(--gap-section)}
+.nav{display:flex;flex-wrap:wrap;gap:var(--gap);align-items:flex-start}.nav a{border:0;color:var(--dim)}.nav a:hover{color:var(--bg)}
+.nav a[aria-current]{color:var(--fg);border-bottom:var(--bw) solid var(--fg)}
+h1{font-weight:700}h1::before{content:"# "}
+h2{margin:var(--gap-section) 0 var(--gap);color:var(--dim);font-weight:400}
+h2::before{content:"## "}h3{margin:calc(var(--gap)*2) 0 var(--gap);color:var(--dim)}h3::before{content:"### "}
+.chips{margin-top:var(--gap)}
+.chip{border:0;padding:0 .6ch;color:var(--dim)}.chip::before{content:"["}.chip::after{content:"]"}
+.chip:hover,.chip[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.list{margin-top:var(--gap-section)}
+.list li{display:flex;gap:var(--gap);margin:0 0 var(--row)}
+.when{flex:0 0 var(--col-date-s);color:var(--dim)}
+.what b{font-weight:700}.what p{color:var(--dim)}
+.tags{color:var(--dim)}.tags a{border:0}.tags a:before{content:"#"}
+.prose{max-width:var(--read)}.prose p{margin:0 0 var(--row)}
+.meta{color:var(--dim);margin:var(--gap) 0 var(--gap-section);display:flex;gap:0 var(--gap);flex-wrap:wrap}
+blockquote{margin:var(--gap-section) 0;padding-left:2ch;border-left:var(--bw) solid var(--fg);color:var(--dim)}
+:not(pre)>code{background:var(--code-bg);padding:0 .5ch}
+pre{border:var(--bw) solid var(--rule);background:transparent}
+.demo,.pn{border-color:var(--rule)}
+.demo button:hover{background:var(--fg);color:var(--bg)}
+.pn a{border:0}.pn a:hover{background:var(--fg)}
+@media(max-width:640px){.list li{flex-direction:column;gap:0}.when{flex:none}}
+</style></head><body>
+<main><div class="top"><header><div class="name">Dustin Alandzes</div><div class="dim">Software Applications Engineer at HP</div></header><nav class="nav"><a href="type-2.html#work">Work</a><a href="type-2.html#certs">Certifications</a><a href="type-2.html#projects">Projects</a><a href="type-2.html#contact">Contact</a><a href="blog-2.html" aria-current="page">Blog</a></nav></div><h1>Blog</h1><p class="lede">Notes on building this site and the tools around it.</p><div class="chips" role="group" aria-label="Filter by tag"><button class="chip" type="button" aria-pressed="true">all</button><button class="chip" type="button" data-t="design" aria-pressed="false">design</button><button class="chip" type="button" data-t="mdx" aria-pressed="false">mdx</button><button class="chip" type="button" data-t="meta" aria-pressed="false">meta</button><button class="chip" type="button" data-t="tailwind" aria-pressed="false">tailwind</button><button class="chip" type="button" data-t="tooling" aria-pressed="false">tooling</button></div><ul class="list"><li data-tags="tailwind design"><span class="when">2026-11-02</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Rebuilding this site on Tailwind v4 and shadcn</b></a><p>Why I threw out the old stylesheet and started from design tokens.</p><div class="tags"><a href="#" data-t="tailwind">tailwind</a> <a href="#" data-t="design">design</a></div></div></li>
+<li data-tags="mdx tooling"><span class="when">2026-10-19</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Why the blog is MDX</b></a><p>Markdown for the words, React for the parts that need to move.</p><div class="tags"><a href="#" data-t="mdx">mdx</a> <a href="#" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="tooling design"><span class="when">2026-10-05</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Syntax highlighting without a framework</b></a><p>A small theme with five colors does most of the job.</p><div class="tags"><a href="#" data-t="tooling">tooling</a> <a href="#" data-t="design">design</a></div></div></li>
+<li data-tags="meta tooling"><span class="when">2026-09-21</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>Shipping a static export to GitHub Pages</b></a><p>What breaks when a Next.js app has to live under a plain file host.</p><div class="tags"><a href="#" data-t="meta">meta</a> <a href="#" data-t="tooling">tooling</a></div></div></li>
+<li data-tags="design meta"><span class="when">2026-09-08</span><div class="what"><a class="ttl" href="blogpost-2.html"><b>A palette from a single paper tone</b></a><p>Pick one warm background and let everything else follow from it.</p><div class="tags"><a href="#" data-t="design">design</a> <a href="#" data-t="meta">meta</a></div></div></li></ul><p class="rss"><a href="rss.xml">RSS feed</a></p></main><script>
+(function(){var chips=[].slice.call(document.querySelectorAll('.chip')),items=[].slice.call(document.querySelectorAll('.list li'));
+function apply(t){chips.forEach(function(c){c.setAttribute('aria-pressed',String((c.dataset.t||'all')===t))});
+items.forEach(function(li){li.hidden=!(t==='all'||li.dataset.tags.split(' ').indexOf(t)>-1)})}
+chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.t||'all')})});
+document.querySelectorAll('.tags a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();apply(a.dataset.t)})});})();
+</script>
+</body></html>
