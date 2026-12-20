@@ -4,16 +4,15 @@ import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import Pre from "@/components/mdx/Pre";
 import { type HastNode, rehypeHeadings, type Heading } from "@/lib/rehype-headings";
-import { loadPosts, tagsOf } from "@/lib/posts";
+import { loadPosts } from "@/lib/posts";
 import { SITE_URL } from "@/lib/site";
 
 describe('sitemap and robots', () => {
-  it('lists home, blog, every post and every tag as absolute URLs', () => {
+  it('lists home, blog and every post as absolute URLs', () => {
     const urls = sitemap().map(e => e.url)
     const posts = loadPosts()
     expect(urls).toEqual(expect.arrayContaining([`${SITE_URL}/`, `${SITE_URL}/blog`]))
     for (const p of posts) expect(urls).toContain(`${SITE_URL}/blog/${p.slug}`)
-    for (const t of tagsOf(posts)) expect(urls).toContain(`${SITE_URL}/blog/tags/${t}`)
     expect(new Set(urls).size).toBe(urls.length)
   });
 

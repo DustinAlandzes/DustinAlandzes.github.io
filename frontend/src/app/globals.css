@@ -179,20 +179,14 @@
   }
 }
 
-/* Blog index, tag pages and posts (sysa-blog-1 / sysa-post-1). */
+/* Blog index and posts (sysa-blog-1 / sysa-post-1). */
 @layer components {
   .blog, .post { padding-top: var(--sp-5); }
   .blog { padding-top: var(--sp-8); }
   .page-title { font-size: var(--text-h1); font-weight: var(--font-weight-medium); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; }
   .post .page-title { margin: var(--sp-4) 0; }
   .lede { color: var(--color-dim); margin-top: var(--sp-2); }
-  .tag { font-family: var(--font-mono); font-size: var(--text-meta); line-height: var(--leading-snug); color: var(--color-dim); text-decoration: none; }
-  .tag::before { content: "#"; }
-  .tag--plain::before { content: none; }
-  .tag:hover { color: var(--color-ink); }
-  .tag[aria-current="page"] { color: var(--color-accent); }
-  .tags { display: inline-flex; flex-wrap: wrap; gap: 0 var(--sp-3); }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-3); margin: var(--sp-5) 0 var(--sp-6); }
+  .blog .post-list { margin-top: var(--sp-6); }
   .post-row { display: grid; grid-template-columns: 8rem 1fr; column-gap: var(--sp-4); padding-block: var(--sp-4); transition: padding var(--duration-row) var(--ease-out-soft), background var(--duration-row); }
   .post-row:hover { background: var(--color-hover-bg); padding-inline: var(--shift); }
   .post-row .when { grid-column: 1; padding-top: var(--sp-1); white-space: normal; }
@@ -200,8 +194,6 @@
   .post-row:hover .row-title { text-decoration: underline; text-decoration-color: currentColor; }
   .post-row .row-title { text-decoration: none; }
   .dek { color: var(--color-dim); margin-top: var(--sp-1); }
-  .post-row .tags { margin-top: var(--sp-2); }
-  .rss { margin-top: var(--sp-6); font-size: var(--text-small); }
   @media (max-width: 36rem) { .post-row { grid-template-columns: 1fr; } .post-row .when, .post-row .what { grid-column: 1; } .post-row .when { order: -1; padding-top: 0; } }
 
   .back { display: inline-block; font-size: var(--text-small); color: var(--color-dim); text-decoration: none; margin-top: var(--sp-5); }

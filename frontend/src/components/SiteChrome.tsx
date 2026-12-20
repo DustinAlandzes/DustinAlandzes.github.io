@@ -23,7 +23,6 @@ export function Footer(): React.JSX.Element {
                     <a href={`mailto:${EMAIL}`}>{"Email"}</a>
                     <a href={LINKEDIN}>{"LinkedIn"}</a>
                     <a href={GITHUB}>{"GitHub"}</a>
-                    <a href={"/rss.xml"}>{"RSS"}</a>
                 </span>
             </div>
         </div>

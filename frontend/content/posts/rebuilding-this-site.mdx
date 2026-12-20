@@ -2,14 +2,13 @@
 title: "Rebuilding this site"
 description: "How the redesign went: a design exploration, one system picked, Tailwind v4 and shadcn, and a static export."
 date: "2026-12-18"
-tags: ["design", "tailwind", "meta"]
 ---
 
 The old site worked, but it was heavy for what it said. It had a 3D room, a contact form that needed a backend, and a stylesheet I had stopped reading. This is a short log of the rebuild. It is also the first post on the new blog.
 
 ## Look first, then build
 
-Before writing any real code I made static HTML pages to compare directions. A page of plain HTML is fast to change and cheap to throw away. I picked one direction, called System A. It uses a serif for almost everything. Monospace appears only on dates, tags and code.
+Before writing any real code I made static HTML pages to compare directions. A page of plain HTML is fast to change and cheap to throw away. I picked one direction, called System A. It uses a serif for almost everything. Monospace appears only on dates and code.
 
 Then I wrote the choices down as tokens: colors, type sizes, spacing and the reading width. Everything on the site is built from that list.
 
@@ -45,17 +44,17 @@ Most of the work was deleting. Each removal has a replacement, or none was neede
 
 ## Posts are files
 
-Each post is an MDX file with frontmatter: title, description, date and tags. A build step checks them, and a bad date fails the build instead of shipping. Drafts are left out of the pages and the RSS feed. A post can also use React components. This counter is one:
+Each post is an MDX file with frontmatter: title, description and date. A build step checks them, and a bad date fails the build instead of shipping. Drafts are left out of the build. A post can also use React components. This counter is one:
 
 <Counter />
 
 ## Static export
 
-The whole site is a static export, so it can sit on GitHub Pages with no server. The cost is that every page has to be known at build time. Post pages and tag pages come from the files in `content/posts`.
+The whole site is a static export, so it can sit on GitHub Pages with no server. The cost is that every page has to be known at build time. Post pages come from the files in `content/posts`.
 
 One thing broke along the way. CI moved to a newer Ubuntu image that Playwright's WebKit does not support. I pinned the image and moved on.
 
 ## Not done
 
 - No search and no comments.
-- Tag pages are plain links, so there is no in-page tag filter.
+- No tags and no RSS feed.

@@ -62,7 +62,7 @@ jobs:
       - name: Build with Next.js
         run: npm run build
         env:
-          # Origin used for the RSS feed, sitemap, robots.txt and canonical/OpenGraph URLs.
+          # Origin used for the sitemap and robots.txt URLs.
           # Change this if the site moves to a custom domain.
           NEXT_PUBLIC_SITE_URL: https://dustinalandzes.github.io
       - name: Upload artifact

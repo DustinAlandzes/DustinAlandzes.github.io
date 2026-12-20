@@ -9,13 +9,12 @@ export interface Post {
     description: string;
     /** YYYY-MM-DD */
     date: string;
-    tags: string[];
     draft: boolean;
     content: string;
 }
 
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
-/** Tags and slugs: lowercase words joined by single hyphens. */
+/** Slugs: lowercase words joined by single hyphens. */
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** CORE_SCHEMA has no timestamp type, so an unquoted 2026-02-30 stays a string and gets checked, instead of YAML turning it into 2026-03-02. */
 const FRONTMATTER = { engines: { yaml: (s: string) => yaml.load(s, { schema: yaml.CORE_SCHEMA }) as object } };
@@ -41,18 +40,12 @@ export function parsePost(file: string, raw: string): Post {
     const { data, content } = matter(raw, FRONTMATTER);
     const slug = file.replace(/\.mdx?$/, "");
     if (!SLUG.test(slug)) fail(file, "file name", "must be lowercase words joined by hyphens, like \"my-post.mdx\"");
-    const tags: unknown = data.tags;
-    if (!Array.isArray(tags) || !tags.every(t => typeof t === "string" && SLUG.test(t))) {
-        fail(file, "tags", "must be a list of lowercase slugs like \"design\" or \"static-export\"");
-    }
-    if (new Set(tags).size !== tags.length) fail(file, "tags", "must not repeat a tag");
     if (data.draft !== undefined && typeof data.draft !== "boolean") fail(file, "draft", "must be true or false");
     return {
         slug,
         title: text(file, "title", data.title),
         description: text(file, "description", data.description),
         date: isoDate(file, data.date),
-        tags,
         draft: data.draft === true,
         content,
     };
@@ -71,10 +64,6 @@ export function loadPosts(dir: string = POSTS_DIR): Post[] {
     return posts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }
 
-export const tagsOf = (posts: Post[]): string[] => [...new Set(posts.flatMap(p => p.tags))].sort();
-
-export const postsByTag = (posts: Post[], tag: string): Post[] => posts.filter(p => p.tags.includes(tag));
-
 /** `posts` is newest first, so the next index is the older post. */
 export function adjacentPosts(posts: Post[], slug: string): { newer?: Post; older?: Post } {
     const i = posts.findIndex(p => p.slug === slug);
@@ -83,5 +72,3 @@ export function adjacentPosts(posts: Post[], slug: string): { newer?: Post; olde
 
 export const readingMinutes = (content: string): number =>
     Math.max(1, Math.ceil(content.split(/\s+/).filter(Boolean).length / 200));
-
-export const postCount = (n: number): string => `${n} post${n === 1 ? "" : "s"}`;

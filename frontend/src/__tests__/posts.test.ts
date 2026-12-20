@@ -1,28 +1,28 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { adjacentPosts, loadPosts, parsePost, postCount, postsByTag, readingMinutes, tagsOf } from "@/lib/posts";
+import { adjacentPosts, loadPosts, parsePost, readingMinutes } from "@/lib/posts";
 
 const file = (fm: Record<string, unknown>, body = "Hello world.") => {
   const lines = Object.entries(fm).filter(([, v]) => v !== undefined).map(([k, v]) => `${k}: ${JSON.stringify(v)}`);
   return `---\n${lines.join("\n")}\n---\n${body}\n`;
 };
-const ok = { title: "A post", description: "About a post.", date: "2026-01-02", tags: ["design", "meta"] };
+const ok = { title: "A post", description: "About a post.", date: "2026-01-02" };
 
 describe("parsePost", () => {
   it("returns validated frontmatter and the slug from the file name", () => {
     const post = parsePost("my-post.mdx", file(ok, "Body text."));
-    expect(post).toMatchObject({ slug: "my-post", title: "A post", description: "About a post.", date: "2026-01-02", tags: ["design", "meta"], draft: false });
+    expect(post).toMatchObject({ slug: "my-post", title: "A post", description: "About a post.", date: "2026-01-02", draft: false });
     expect(post.content.trim()).toBe("Body text.");
   });
 
   it("accepts an unquoted YAML date", () => {
-    const raw = `---\ntitle: T\ndescription: D\ndate: 2026-03-04\ntags: [a]\n---\nx`;
+    const raw = `---\ntitle: T\ndescription: D\ndate: 2026-03-04\n---\nx`;
     expect(parsePost("p.mdx", raw).date).toBe("2026-03-04");
   });
 
   it("keeps an unquoted date as the text that was written", () => {
-    const raw = (d: string) => `---\ntitle: T\ndescription: D\ndate: ${d}\ntags: [a]\n---\nx`;
+    const raw = (d: string) => `---\ntitle: T\ndescription: D\ndate: ${d}\n---\nx`;
     expect(parsePost("p.mdx", raw("2026-03-04")).date).toBe("2026-03-04");
     expect(() => parsePost("p.mdx", raw("2026-02-30"))).toThrow(/p\.mdx.*date.*real date/);
     expect(() => parsePost("p.mdx", raw("2026-13-01"))).toThrow(/p\.mdx.*date/);
@@ -41,10 +41,7 @@ describe("parsePost", () => {
     ["description", { ...ok, description: undefined }],
     ["date", { ...ok, date: "2026-13-40" }],
     ["date", { ...ok, date: "yesterday" }],
-    ["tags", { ...ok, tags: "design" }],
-    ["tags", { ...ok, tags: ["Not A Slug"] }],
     ["draft", { ...ok, draft: "yes" }],
-    ["tags", { ...ok, tags: ["a", "b", "a"] }],
   ])("rejects a bad %s and names the file", (field, fm) => {
     expect(() => parsePost("bad.mdx", file(fm))).toThrow(new RegExp(`bad\\.mdx.*${field}`));
   });
@@ -53,8 +50,8 @@ describe("parsePost", () => {
 describe("loadPosts", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "posts-"));
   beforeAll(() => {
-    fs.writeFileSync(path.join(dir, "old.mdx"), file({ ...ok, title: "Old", date: "2026-01-01", tags: ["meta"] }));
-    fs.writeFileSync(path.join(dir, "new.mdx"), file({ ...ok, title: "New", date: "2026-02-01", tags: ["design"] }));
+    fs.writeFileSync(path.join(dir, "old.mdx"), file({ ...ok, title: "Old", date: "2026-01-01" }));
+    fs.writeFileSync(path.join(dir, "new.mdx"), file({ ...ok, title: "New", date: "2026-02-01" }));
     fs.writeFileSync(path.join(dir, "wip.mdx"), file({ ...ok, title: "Wip", date: "2026-03-01", draft: true }));
     fs.writeFileSync(path.join(dir, "notes.txt"), "ignored");
   });
@@ -72,18 +69,10 @@ describe("loadPosts", () => {
     fs.rmSync(d2, { recursive: true, force: true });
   });
 
-  it("derives tags, tag pages and neighbours", () => {
+  it("finds the neighbours of a post", () => {
     const posts = loadPosts(dir);
-    expect(tagsOf(posts)).toEqual(["design", "meta"]);
-    expect(postsByTag(posts, "meta").map(p => p.slug)).toEqual(["old"]);
     expect(adjacentPosts(posts, "new")).toEqual({ newer: undefined, older: posts[1] });
     expect(adjacentPosts(posts, "old")).toEqual({ newer: posts[0], older: undefined });
-  });
-});
-
-describe("postCount", () => {
-  it("pluralises", () => {
-    expect([0, 1, 2].map(postCount)).toEqual(["0 posts", "1 post", "2 posts"]);
   });
 });
 
