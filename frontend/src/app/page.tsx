@@ -1,19 +1,20 @@
 import React from "react";
 
-import { Jobs } from "@/app/data";
-import Globe from "@/components/Globe";
-import { ContactSection, WorkSection } from "@/components/Sections";
+import { certifications, Jobs } from "@/app/data";
+import { PostList } from "@/components/Blog";
+import { CertificationsSection, WorkSection } from "@/components/Sections";
+import { loadPosts } from "@/lib/posts";
 
 export default function Home(): React.JSX.Element {
+    const posts = loadPosts().slice(0, 3);
     return <main id={"main"} className={"container-measure"}>
         <div className={"intro"}>
-            <Globe />
-            <div>
-                <h1>{"Software Engineer"}</h1>
-                <p>{"Python, React, AWS, & Kubernetes"}</p>
-            </div>
         </div>
         <WorkSection jobs={Jobs} />
-        <ContactSection />
+        <section>
+            <h2 className={"label"}>{"Blog"}</h2>
+            <PostList posts={posts} />
+        </section>
+        <CertificationsSection certifications={certifications} />
     </main>
 }

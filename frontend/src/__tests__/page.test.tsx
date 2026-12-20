@@ -1,11 +1,15 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import React from "react";
-import { Jobs } from "@/app/data";
+import { certifications, Jobs } from "@/app/data";
 import Home from "@/app/page"
-import { ContactSection, WorkSection } from "@/components/Sections";
+import { WorkSection } from "@/components/Sections";
 import ThemeToggle from "@/components/ThemeToggle";
 import Globe from "@/components/Globe";
 import * as THREE from "three";
+import type { Post } from "@/lib/posts";
+
+const mockLoadPosts = jest.fn<Post[], []>();
+jest.mock("../lib/posts", () => ({ loadPosts: () => mockLoadPosts() }));
 
 const mockRender = jest.fn<void, [THREE.Scene, THREE.Camera]>();
 jest.mock("three", () => {
@@ -22,13 +26,38 @@ jest.mock("three", () => {
 });
 
 describe('Home', () => {
-  it('renders the intro and every section', () => {
+  beforeEach(() => {
+    mockLoadPosts.mockReturnValue([]);
+  });
+
+  it('renders work, recent posts, and certifications', () => {
     render(<Home />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Software Engineer$/)
-    expect(screen.queryByText(/full-stack/i, { selector: 'p' })).toBeNull()
-    for (const label of ["Work", "Contact"]) {
-      expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual(["Work", "Blog", "Certifications"])
+    expect(screen.queryByRole('heading', { level: 2, name: "Contact" })).not.toBeInTheDocument()
+  });
+
+  it('links visible certifications to their credentials and omits hidden ones', () => {
+    render(<Home />)
+    const section = screen.getByRole('heading', { level: 2, name: 'Certifications' }).closest('section')!
+    for (const certification of certifications) {
+      const link = within(section).queryByRole('link', { name: certification.name.trim() })
+      if (certification.hidden) expect(link).toBeNull()
+      else {
+        expect(link).toHaveAttribute('href', certification.url.toString())
+        expect(within(link!).getByRole('img', { name: certification.name.trim() })).toBeInTheDocument()
+      }
     }
+  });
+
+  it('shows only the three most recent posts after work', () => {
+    mockLoadPosts.mockReturnValue(["one", "two", "three", "four"].map(slug => ({
+      slug, title: slug, description: `${slug} description`, date: "2026-01-01", draft: false, content: "",
+    })))
+    render(<Home />)
+    const blog = screen.getByRole('heading', { level: 2, name: 'Blog' }).closest('section')!
+    expect(within(blog).getAllByRole('link').map(link => link.getAttribute('href'))).toEqual([
+      '/blog/one', '/blog/two', '/blog/three',
+    ])
   });
 
   it('renders every job from data.ts', () => {
@@ -46,16 +75,6 @@ describe('Home', () => {
     render(<WorkSection jobs={Jobs} />)
     expect(screen.getByText("Freelance Web Development").closest('a')).toBeNull()
     expect(screen.getByText("HP").closest('a')).toHaveAttribute('href', "https://hp.com/")
-  });
-})
-
-describe('Contact', () => {
-  it('has mailto, LinkedIn and GitHub links and no form', () => {
-    const { container } = render(<ContactSection />)
-    expect(screen.getByRole('link', { name: "dustin@alandzes.com" })).toHaveAttribute('href', "mailto:dustin@alandzes.com")
-    expect(screen.getByRole('link', { name: "LinkedIn" })).toHaveAttribute('href', "https://linkedin.com/in/dustinalandzes")
-    expect(screen.getByRole('link', { name: "GitHub" })).toHaveAttribute('href', "https://github.com/DustinAlandzes")
-    expect(container.querySelector('form')).toBeNull()
   });
 })
 

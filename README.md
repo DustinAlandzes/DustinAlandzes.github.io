@@ -15,6 +15,8 @@ npm run test:e2e   # Playwright
 npm run build      # static export to frontend/out
 ```
 
+Jest's `glob` and `test-exclude` dependencies use temporary security overrides; revisit them when upstream supports patched versions. Native install-script approvals are pinned in `frontend/package.json` and should be reviewed when those packages change.
+
 ## Resources
 - https://nextjs.org/docs
 - https://tailwindcss.com/docs

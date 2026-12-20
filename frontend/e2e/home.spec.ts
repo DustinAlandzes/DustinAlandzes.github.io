@@ -1,37 +1,75 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('Home page', () => {
-    test('shows the intro, sections and contact links, and no form', async ({ page }) => {
+    test('shows work and recent posts, with contact links in the footer', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer');
-        for (const name of ['Work', 'Contact']) {
+        await expect(page.locator('header .brand + .globe')).toBeVisible();
+        await expect(page.locator('main .globe')).toHaveCount(0);
+        for (const name of ['Work', 'Blog', 'Certifications']) {
             await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
         }
-        await expect(page.getByRole('heading', { level: 2, name: /Certifications|Projects/ })).toHaveCount(0);
-        await expect(page.locator('main').getByRole('link', { name: 'dustin@alandzes.com' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
+        await expect(page.locator('main section h2')).toHaveText(['Work', 'Blog', 'Certifications']);
+        await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link')).toHaveText(['Home', 'Work', 'Blog']);
+        await expect(page.getByRole('heading', { level: 2, name: 'Contact' })).toHaveCount(0);
+        await expect(page.getByRole('heading', { level: 2, name: 'Projects' })).toHaveCount(0);
         await expect(page.locator('form')).toHaveCount(0);
         await expect(page.locator('footer')).not.toContainText('©');
-        await expect(page.locator('footer').getByRole('link')).toHaveCount(3);
-        await expect(page.locator('footer').getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
-        // The three drawn shapes: same height (1px), same centre line (1px), even visible gaps (1px).
-        const shapes = await page.locator('footer .icon-link path').evaluateAll(ps => ps.map(p => { const r = p.getBoundingClientRect(); return { left: r.left, right: r.right, cy: r.top + r.height / 2, h: r.height }; }));
-        expect(shapes).toHaveLength(3);
-        for (const s of shapes) {
-            expect(Math.abs(s.h - shapes[1].h)).toBeLessThanOrEqual(1);
-            expect(Math.abs(s.cy - shapes[1].cy)).toBeLessThanOrEqual(1);
+        await expect(page.locator('footer').getByRole('link')).toHaveCount(2);
+        await expect(page.locator('footer').getByRole('link', { name: 'Email' })).toHaveCount(0);
+    });
+
+    test('aligns the footer icon buttons with equal size and spacing', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const buttons = await page.locator('footer .icon-link').evaluateAll(links => links.map(link => {
+            const r = link.getBoundingClientRect();
+            const icon = link.querySelector('svg')!.getBoundingClientRect();
+            return { left: r.left, top: r.top, width: r.width, height: r.height, iconX: icon.left + icon.width / 2, iconY: icon.top + icon.height / 2, border: getComputedStyle(link).borderTopWidth };
+        }));
+        expect(buttons).toHaveLength(2);
+        for (const button of buttons) {
+            expect(button.width).toBeGreaterThanOrEqual(40);
+            expect(button.height).toBeGreaterThanOrEqual(40);
+            expect(button.top).toBe(buttons[0].top);
+            expect(button.width).toBe(buttons[0].width);
+            expect(button.height).toBe(buttons[0].height);
+            expect(button.border).toBe('0px');
+            expect(Math.abs(button.iconX - (button.left + button.width / 2))).toBeLessThanOrEqual(1);
+            expect(Math.abs(button.iconY - (button.top + button.height / 2))).toBeLessThanOrEqual(1);
         }
-        expect(Math.abs((shapes[1].left - shapes[0].right) - (shapes[2].left - shapes[1].right))).toBeLessThanOrEqual(1);
-        for (const name of ['Email', 'LinkedIn', 'GitHub']) {
-            const box = await page.locator('footer').getByRole('link', { name }).boundingBox();
-            expect(box?.width).toBeGreaterThanOrEqual(24);
-            expect(box?.height).toBeGreaterThanOrEqual(24);
+    });
+
+    test('shows certification badges in one row on mobile', async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 700 });
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const badges = await page.locator('#certifications a').evaluateAll(links => links.map(link => {
+            const rect = link.getBoundingClientRect();
+            return { top: rect.top, width: rect.width, height: rect.height };
+        }));
+        expect(badges).toHaveLength(3);
+        for (const badge of badges) {
+            expect(badge.top).toBe(badges[0].top);
+            expect(Math.abs(badge.width - badges[0].width)).toBeLessThan(1);
+            expect(Math.abs(badge.height - badges[0].height)).toBeLessThan(1);
         }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     });
 
     test('has no horizontal overflow on mobile', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
         expect(overflow).toBeLessThanOrEqual(0);
+    });
+
+    test('uses fallback fonts when generated font variables are unavailable', async ({ page }) => {
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        const fonts = await page.evaluate(() => {
+            document.documentElement.className = '';
+            const meta = document.querySelector('.meta');
+            if (!meta) throw new Error('Expected a metadata element');
+            return { body: getComputedStyle(document.body).fontFamily, mono: getComputedStyle(meta).fontFamily };
+        });
+        expect(fonts.body).toContain('Georgia');
+        expect(fonts.mono).toContain('monospace');
     });
 
     test('theme toggle flips light and dark and survives a reload', async ({ page }) => {
@@ -63,7 +101,7 @@ test.describe('Home page', () => {
         const context = await browser.newContext({ javaScriptEnabled: false, colorScheme: 'dark' });
         const page = await context.newPage();
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+        await expect(page.getByRole('heading', { level: 2, name: 'Work' })).toBeVisible();
         await expect(page.locator('.theme-toggle')).toBeHidden();
         await context.close();
     });

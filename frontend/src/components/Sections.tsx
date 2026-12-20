@@ -1,7 +1,7 @@
 import React from "react";
+import Image from "next/image";
 import Row from "@/components/Row";
-import { EMAIL, GITHUB, LINKEDIN } from "@/lib/site";
-import { Job } from "@/app/data";
+import { Certification, Job } from "@/app/data";
 
 const month = (d: Date) => d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
 
@@ -18,13 +18,16 @@ export function WorkSection({ jobs }: { jobs: Job[] }): React.JSX.Element {
     </section>
 }
 
-export function ContactSection(): React.JSX.Element {
-    return <section id={"contact"}>
-        <h2 className={"label"}>{"Contact"}</h2>
-        <div className={"contact"}>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={LINKEDIN}>{"LinkedIn"}</a>
-            <a href={GITHUB}>{"GitHub"}</a>
-        </div>
+export function CertificationsSection({ certifications }: { certifications: Certification[] }): React.JSX.Element {
+    return <section id={"certifications"}>
+        <h2 className={"label"}>{"Certifications"}</h2>
+        <ul className={"certification-list"}>
+            {certifications.filter(certification => !certification.hidden).map(certification =>
+                <li key={certification.url.toString()}>
+                    <a className={"certification"} href={certification.url.toString()} title={certification.name}>
+                        <Image src={certification.image} width={80} height={80} alt={certification.name} />
+                    </a>
+                </li>)}
+        </ul>
     </section>
 }

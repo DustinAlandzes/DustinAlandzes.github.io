@@ -14,6 +14,14 @@ const post = (over: Partial<Post>): Post => ({
 })
 
 describe('Nav', () => {
+  it('places the decorative globe next to the name in the header', () => {
+    const { container } = render(<Header />)
+    const brand = screen.getByRole('link', { name: 'Dustin Alandzes' })
+    expect(brand).toHaveAttribute('href', '/')
+    expect(brand.nextElementSibling).toHaveClass('globe')
+    expect(container.querySelector('.globe')).toHaveAttribute('aria-hidden', 'true')
+  });
+
   it.each([
     ["/", "home"], ["/blog", "blog"], ["/blog/some-post", "blog"], ["/blogging", undefined], ["/nope", undefined],
   ])('currentNav(%s) is %s', (path, expected) => {
@@ -26,7 +34,8 @@ describe('Nav', () => {
     pathname = path
     render(<Header />)
     const nav = screen.getByRole('navigation', { name: 'Primary' })
-    for (const name of ["Home", "Blog", "Work", "Contact"]) {
+    expect(within(nav).getAllByRole('link').map(link => link.textContent)).toEqual(["Home", "Work", "Blog"])
+    for (const name of ["Home", "Work", "Blog"]) {
       const link = within(nav).getByRole('link', { name })
       if (name === current) expect(link).toHaveAttribute('aria-current', 'page')
       else expect(link).not.toHaveAttribute('aria-current')
@@ -35,18 +44,17 @@ describe('Nav', () => {
     expect(within(nav).getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/#work')
   });
 
-  it('footer has the three icon links and no copyright line', () => {
+  it('footer has LinkedIn and GitHub links and no copyright line', () => {
     const { container } = render(<Footer />)
-    expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com')
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://linkedin.com/in/dustinalandzes')
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/DustinAlandzes')
-    expect(screen.getAllByRole('link')).toHaveLength(3)
+    expect(screen.getAllByRole('link')).toHaveLength(2)
     expect(container.textContent).not.toMatch(/©|copyright/i)
   });
 
-  it('Email, LinkedIn and GitHub are icon links: named by aria-label, svg hidden from screen readers, no icon text', () => {
+  it('LinkedIn and GitHub are named icon links with decorative SVGs', () => {
     render(<Footer />)
-    for (const name of ['Email', 'LinkedIn', 'GitHub']) {
+    for (const name of ['LinkedIn', 'GitHub']) {
       const link = screen.getByRole('link', { name })
       expect(link).toHaveAttribute('aria-label', name)
       expect(link.textContent).toBe('')
