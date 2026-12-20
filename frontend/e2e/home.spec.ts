@@ -13,7 +13,8 @@ test.describe('Home page', () => {
         await expect(page.locator('form')).toHaveCount(0);
         await expect(page.locator('footer')).not.toContainText('©');
         await expect(page.locator('footer').getByRole('link')).toHaveCount(3);
-        for (const name of ['LinkedIn', 'GitHub']) {
+        await expect(page.locator('footer').getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
+        for (const name of ['Email', 'LinkedIn', 'GitHub']) {
             const box = await page.locator('footer').getByRole('link', { name }).boundingBox();
             expect(box?.width).toBeGreaterThanOrEqual(24);
             expect(box?.height).toBeGreaterThanOrEqual(24);
