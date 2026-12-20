@@ -21,6 +21,19 @@ describe("parsePost", () => {
     expect(parsePost("p.mdx", raw).date).toBe("2026-03-04");
   });
 
+  it("rejects a file with no frontmatter block, or one that is not key: value lines", () => {
+    expect(() => parsePost("p.mdx", "Just text.")).toThrow(/p\.mdx.*frontmatter/);
+    expect(() => parsePost("p.mdx", "---\n- a\n- b\n---\nx")).toThrow(/p\.mdx.*frontmatter/);
+    expect(() => parsePost("p.mdx", "---\n---\nx")).toThrow(/p\.mdx.*title/);
+  });
+
+  it("reads Windows line endings and keeps the body after the block", () => {
+    const raw = "---\r\ntitle: T\r\ndescription: D\r\ndate: 2026-03-04\r\n---\r\nBody --- here\r\n";
+    const post = parsePost("p.mdx", raw);
+    expect(post.title).toBe("T");
+    expect(post.content).toBe("Body --- here\r\n");
+  });
+
   it("keeps an unquoted date as the text that was written", () => {
     const raw = (d: string) => `---\ntitle: T\ndescription: D\ndate: ${d}\n---\nx`;
     expect(parsePost("p.mdx", raw("2026-03-04")).date).toBe("2026-03-04");

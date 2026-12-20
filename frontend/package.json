@@ -13,7 +13,6 @@
     "test:e2e:headed": "playwright test --headed"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
     "js-yaml": "^4.3.3",
     "next": "^16.2.9",
     "next-mdx-remote": "^6.0.0",

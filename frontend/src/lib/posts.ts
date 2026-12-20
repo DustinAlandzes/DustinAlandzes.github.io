@@ -1,6 +1,5 @@
 import fs from "node:fs";
 import path from "node:path";
-import matter from "gray-matter";
 import yaml from "js-yaml";
 
 export interface Post {
@@ -17,7 +16,7 @@ const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 /** Slugs: lowercase words joined by single hyphens. */
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 /** CORE_SCHEMA has no timestamp type, so an unquoted 2026-02-30 stays a string and gets checked, instead of YAML turning it into 2026-03-02. */
-const FRONTMATTER = { engines: { yaml: (s: string) => yaml.load(s, { schema: yaml.CORE_SCHEMA }) as object } };
+const FRONTMATTER = /^---\r?\n(?:([\s\S]*?)\r?\n)?---[ \t]*(?:\r?\n|$)/;
 
 function fail(file: string, field: string, why: string): never {
     throw new Error(`${file}: invalid frontmatter "${field}": ${why}`);
@@ -37,7 +36,12 @@ function isoDate(file: string, s: unknown): string {
 
 /** Parse one post file. Throws, naming the file and field, on bad frontmatter. */
 export function parsePost(file: string, raw: string): Post {
-    const { data, content } = matter(raw, FRONTMATTER);
+    const block = FRONTMATTER.exec(raw);
+    if (!block) fail(file, "frontmatter", "the file must start with a --- block");
+    const parsed = yaml.load(block[1] ?? "", { schema: yaml.CORE_SCHEMA });
+    if (parsed !== undefined && (typeof parsed !== "object" || parsed === null || Array.isArray(parsed))) fail(file, "frontmatter", "must be key: value lines");
+    const data = (parsed ?? {}) as Record<string, unknown>;
+    const content = raw.slice(block[0].length);
     const slug = file.replace(/\.mdx?$/, "");
     if (!SLUG.test(slug)) fail(file, "file name", "must be lowercase words joined by hyphens, like \"my-post.mdx\"");
     if (data.draft !== undefined && typeof data.draft !== "boolean") fail(file, "draft", "must be true or false");
