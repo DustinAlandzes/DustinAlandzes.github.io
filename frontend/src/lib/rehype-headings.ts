@@ -14,7 +14,8 @@ export const slugify = (text: string): string =>
  *  its text and id into `sink`, so the table of contents always matches the page. */
 export function rehypeHeadings(sink: Heading[]) {
     return () => (tree: HastNode) => {
-        const used = new Set<string>();
+        // "main" is taken by the page's <main id="main"> (the skip-link target).
+        const used = new Set<string>(["main"]);
         const visit = (node: HastNode) => {
             if (node.type === "element" && node.tagName === "h2") {
                 const text = textOf(node).trim();

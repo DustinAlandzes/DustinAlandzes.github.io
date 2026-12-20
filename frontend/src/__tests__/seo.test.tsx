@@ -54,6 +54,13 @@ describe('rehypeHeadings', () => {
     expect(new Set(sink.map(h => h.id)).size).toBe(4)
   });
 
+  it('never gives a heading the id "main", which the page uses for <main>', () => {
+    const tree: HastNode = { type: "root", children: [el("h2", [text("Main")]), el("h2", [text("Main")])] }
+    const sink: Heading[] = []
+    rehypeHeadings(sink)()(tree)
+    expect(sink.map(h => h.id)).toEqual(["main-1", "main-2"])
+  });
+
   it.each([
     ["Tailwind v4", "tailwind-v4"],
     ["What I removed", "what-i-removed"],
