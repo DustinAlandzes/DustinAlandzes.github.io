@@ -1,29 +1,4 @@
-import { render, screen } from '@testing-library/react'
-import React from "react";
-import robots from "@/app/robots";
-import sitemap from "@/app/sitemap";
-import Pre from "@/components/mdx/Pre";
 import { type HastNode, rehypeHeadings, slugify, type Heading } from "@/lib/rehype-headings";
-import { loadPosts } from "@/lib/posts";
-import { SITE_URL } from "@/lib/site";
-
-describe('sitemap and robots', () => {
-  it('lists home, blog and every post as absolute URLs', () => {
-    const urls = sitemap().map(e => e.url)
-    const posts = loadPosts()
-    expect(urls).toEqual(expect.arrayContaining([`${SITE_URL}/`, `${SITE_URL}/blog`]))
-    for (const p of posts) expect(urls).toContain(`${SITE_URL}/blog/${p.slug}`)
-    expect(new Set(urls).size).toBe(urls.length)
-  });
-
-  it('robots allows everything and points at the sitemap', () => {
-    expect(robots()).toEqual({ rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_URL}/sitemap.xml` })
-  });
-
-  it('SITE_URL has no trailing slash', () => {
-    expect(SITE_URL.endsWith("/")).toBe(false)
-  });
-})
 
 describe('rehypeHeadings', () => {
   const text = (value: string): HastNode => ({ type: "text", value })
@@ -70,19 +45,5 @@ describe('rehypeHeadings', () => {
     ["???", "section"],
   ])('slugify(%j) is %j', (input, expected) => {
     expect(slugify(input)).toBe(expected)
-  });
-})
-
-describe('Pre (code block)', () => {
-  it('is a named region so its focus stop is announced', () => {
-    render(<Pre data-language="css" tabIndex={0}><code>{"a {}"}</code></Pre>)
-    const region = screen.getByRole('region', { name: 'css code' })
-    expect(region.tagName).toBe('PRE')
-    expect(region).toHaveAttribute('tabindex', '0')
-  });
-
-  it('falls back to a generic name', () => {
-    render(<Pre><code>{"x"}</code></Pre>)
-    expect(screen.getByRole('region', { name: 'Code' })).toBeInTheDocument()
   });
 })

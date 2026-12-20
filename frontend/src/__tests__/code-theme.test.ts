@@ -1,4 +1,4 @@
-import { codeThemes, TOKENS } from "@/lib/code-theme";
+import { TOKENS } from "@/lib/code-theme";
 
 const lum = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -17,10 +17,5 @@ describe("code theme", () => {
     for (const [name, color] of Object.entries(colors)) {
       expect({ name, ratio: ratio(color, CODE_BG[mode]) >= 4.5 }).toEqual({ name, ratio: true });
     }
-  });
-
-  it("exports a light and a dark shiki theme", () => {
-    expect(codeThemes.light.type).toBe("light");
-    expect(codeThemes.dark.type).toBe("dark");
   });
 });

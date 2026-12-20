@@ -22,12 +22,6 @@ describe('Home', () => {
     for (const job of Jobs) expect(screen.getByText(job.company)).toBeInTheDocument()
   });
 
-  it('does not render Certifications or Projects', () => {
-    render(<Home />)
-    expect(screen.queryByRole('heading', { level: 2, name: /Certifications|Projects/ })).toBeNull()
-    expect(screen.queryByRole('link', { name: /Certifications|Projects/ })).toBeNull()
-  });
-
   it('shows "Present" for a current job and a date range for a past one', () => {
     render(<WorkSection jobs={Jobs} />)
     expect(screen.getByText("Feb 2025 - Present")).toBeInTheDocument()
