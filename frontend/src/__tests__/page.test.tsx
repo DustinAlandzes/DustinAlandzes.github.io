@@ -5,12 +5,26 @@ import Home from "@/app/page"
 import { ContactSection, WorkSection } from "@/components/Sections";
 import ThemeToggle from "@/components/ThemeToggle";
 import Globe from "@/components/Globe";
+import * as THREE from "three";
+
+const mockRender = jest.fn<void, [THREE.Scene, THREE.Camera]>();
+jest.mock("three", () => {
+  const actual = jest.requireActual("three");
+  return {
+    ...actual,
+    WebGLRenderer: class {
+      setPixelRatio() {}
+      setSize() {}
+      render = mockRender;
+      dispose() {}
+    },
+  };
+});
 
 describe('Home', () => {
   it('renders the intro and every section', () => {
     render(<Home />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Software Engineer$/)
-    expect(screen.getByText("I build and run web services.")).toBeInTheDocument()
     expect(screen.queryByText(/full-stack/i, { selector: 'p' })).toBeNull()
     for (const label of ["Work", "Contact"]) {
       expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
@@ -79,5 +93,52 @@ describe('Globe', () => {
     const { container } = render(<Globe />)
     expect(container.querySelector('.globe svg')).not.toBeNull()
     expect(container.querySelector('.globe canvas')).toBeNull()
+  });
+
+  it('tilts toward the cursor and eases back on pointer leave', async () => {
+    const originalObserver = window.IntersectionObserver;
+    let intersect: IntersectionObserverCallback;
+    class TestObserver implements IntersectionObserver {
+      root = null; rootMargin = ''; scrollMargin = ''; thresholds = [];
+      constructor(callback: IntersectionObserverCallback) { intersect = callback; }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords(): IntersectionObserverEntry[] { return []; }
+    }
+    window.IntersectionObserver = TestObserver;
+    let frame: FrameRequestCallback = () => {};
+    const raf = jest.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => { frame = callback; return 1; });
+    const cancel = jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    mockRender.mockClear();
+    const { container, unmount } = render(<Globe />);
+    const globe = container.querySelector('.globe')!;
+    (globe as HTMLElement).style.color = 'black';
+    jest.spyOn(globe, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 0, 100, 100));
+    intersect!([{ isIntersecting: true } as IntersectionObserverEntry], new TestObserver(() => {}));
+    await waitFor(() => expect(globe).toHaveClass('live'));
+    frame(100);
+    const group = mockRender.mock.calls[0][0].children[0];
+    const move = new MouseEvent('pointermove', { clientX: 100, clientY: 100, bubbles: true });
+    Object.defineProperty(move, 'pointerType', { value: 'mouse' });
+    fireEvent(globe, move);
+    frame(200);
+    expect(group.rotation.x).toBeGreaterThan(0);
+    expect(group.rotation.y).toBeGreaterThan(0);
+    const tilted = group.rotation.x;
+    fireEvent.pointerLeave(globe);
+    frame(300);
+    expect(group.rotation.x).toBeGreaterThan(0);
+    expect(group.rotation.x).toBeLessThan(tilted);
+    const returning = group.rotation.x;
+    const touch = new MouseEvent('pointermove', { clientX: 100, clientY: 100, bubbles: true });
+    Object.defineProperty(touch, 'pointerType', { value: 'touch' });
+    fireEvent(globe, touch);
+    frame(400);
+    expect(group.rotation.x).toBeLessThan(returning);
+    unmount();
+    raf.mockRestore();
+    cancel.mockRestore();
+    window.IntersectionObserver = originalObserver;
   });
 })

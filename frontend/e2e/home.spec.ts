@@ -4,7 +4,6 @@ test.describe('Home page', () => {
     test('shows the intro, sections and contact links, and no form', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer');
-        await expect(page.getByText('I build and run web services.')).toBeVisible();
         for (const name of ['Work', 'Contact']) {
             await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
         }

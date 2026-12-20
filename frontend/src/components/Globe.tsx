@@ -43,7 +43,9 @@ export default function Globe(): React.JSX.Element {
                     return new THREE.Vector3(Math.cos(a) * 1.5, 0, Math.sin(a) * 1.5);
                 });
                 const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), new THREE.LineBasicMaterial({ color: color(), transparent: true, opacity: .55 }));
-                scene.add(dots, ring);
+                const globe = new THREE.Group();
+                globe.add(dots, ring);
+                scene.add(globe);
 
                 const resize = () => {
                     renderer.setSize(cv.clientWidth, cv.clientHeight, false);
@@ -53,21 +55,37 @@ export default function Globe(): React.JSX.Element {
                 resize();
                 window.addEventListener("resize", resize);
 
+                let targetX = 0, targetY = 0;
+                const onPointerMove = (event: PointerEvent) => {
+                    if (event.pointerType === "touch") return;
+                    const rect = el.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    targetY = ((event.clientX - rect.left) / rect.width - .5) * .5;
+                    targetX = ((event.clientY - rect.top) / rect.height - .5) * .5;
+                };
+                const onPointerLeave = () => { targetX = 0; targetY = 0; };
+                el.addEventListener("pointermove", onPointerMove);
+                el.addEventListener("pointerleave", onPointerLeave);
+
                 // Follow theme changes (data-theme attribute set by the toggle or the system scheme).
                 const recolor = () => { dots.material.color = color(); ring.material.color = color(); };
                 const mo = new MutationObserver(() => setTimeout(recolor, 60));
                 mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-                let visible = true, raf = 0;
+                let visible = true, raf = 0, lastFrame = 0;
                 const onVis = () => { visible = !document.hidden };
                 document.addEventListener("visibilitychange", onVis);
                 const frame = (t: number) => {
                     if (visible) {
                         const s = t / 1000, spin = .12;
+                        const ease = 1 - Math.exp(-Math.min((t - lastFrame) / 1000, .1) * 7);
+                        globe.rotation.x += (targetX - globe.rotation.x) * ease;
+                        globe.rotation.y += (targetY - globe.rotation.y) * ease;
                         dots.rotation.y = s * spin; dots.rotation.x = s * spin * .4;
                         ring.rotation.x = .5; ring.rotation.z = s * .1;
                         renderer.render(scene, cam);
                     }
+                    lastFrame = t;
                     raf = requestAnimationFrame(frame);
                 };
                 raf = requestAnimationFrame(frame);
@@ -76,6 +94,8 @@ export default function Globe(): React.JSX.Element {
                 stop = () => {
                     cancelAnimationFrame(raf);
                     window.removeEventListener("resize", resize);
+                    el.removeEventListener("pointermove", onPointerMove);
+                    el.removeEventListener("pointerleave", onPointerLeave);
                     document.removeEventListener("visibilitychange", onVis);
                     mo.disconnect();
                     renderer.dispose(); pg.dispose();

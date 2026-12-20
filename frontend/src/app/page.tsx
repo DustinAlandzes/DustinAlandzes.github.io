@@ -10,7 +10,7 @@ export default function Home(): React.JSX.Element {
             <Globe />
             <div>
                 <h1>{"Software Engineer"}</h1>
-                <p>{"I build and run web services."}</p>
+                <p>{"Python, React, AWS, & Kubernetes"}</p>
             </div>
         </div>
         <WorkSection jobs={Jobs} />
