@@ -8,6 +8,8 @@ const newsreader = Newsreader({
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-newsreader",
+  // Italic is used only in some post text, so do not preload the fonts on every page; they load when used.
+  preload: false,
 });
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
