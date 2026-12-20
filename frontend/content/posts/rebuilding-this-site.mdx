@@ -1,6 +1,6 @@
 ---
 title: "Rebuilding this site"
-description: "How the redesign went: a design exploration, one system picked, Tailwind v4 and shadcn, and a static export."
+description: "How the redesign went: a design exploration, one system picked, Tailwind v4, and a static export."
 date: "2026-12-18"
 ---
 
@@ -14,9 +14,9 @@ Then I wrote the choices down as tokens: colors, type sizes, spacing and the rea
 
 > If you cannot describe a page in a dozen variables, it probably has too many ideas.
 
-## Tailwind v4 and shadcn
+## Tailwind v4
 
-Tailwind v4 reads its theme from CSS, so the tokens went straight into one `@theme` block. shadcn/ui gave me the project layout and a `Button`. That is all I use of it so far. The two color schemes are the same variables with different values.
+Tailwind v4 reads its theme from CSS, so the tokens went straight into one `@theme` block. I started with shadcn/ui for a `Button`, then removed it: a plain `<button>` and two inline icons needed none of it. The two color schemes are the same variables with different values.
 
 ```css
 @theme {

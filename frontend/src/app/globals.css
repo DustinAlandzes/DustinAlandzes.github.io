@@ -125,6 +125,8 @@
   .nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-ink); text-underline-offset: var(--ul-off-nav); }
   .nav a, .foot-links a, .contact a { padding-block: .5rem; margin-block: -.5rem; }
   /* Hidden until the inline script has set data-theme: without JS the button would do nothing. */
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; cursor: pointer; color: var(--color-dim); transition: color var(--duration-fast); }
+  .theme-toggle:hover { color: var(--color-ink); }
   .theme-toggle { align-self: center; position: relative; visibility: hidden; margin-left: calc(var(--sp-4) - var(--sp-5)); }
   :root[data-theme] .theme-toggle { visibility: visible; }
   .theme-toggle::after { content: ""; position: absolute; inset: -.625rem; }

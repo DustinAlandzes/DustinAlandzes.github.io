@@ -1,6 +1,6 @@
 # dustinalandzes.github.io
 
-My personal website. Next.js static export in `frontend/`, Tailwind CSS v4 + shadcn/ui, hosted on GitHub Pages.
+My personal website. Next.js static export in `frontend/`, Tailwind CSS v4, hosted on GitHub Pages.
 
 Content lives in `frontend/src/app/data.ts`. Set `hidden: true` on a certification to keep it in the data but not show it.
 
@@ -18,5 +18,4 @@ npm run build      # static export to frontend/out
 ## Resources
 - https://nextjs.org/docs
 - https://tailwindcss.com/docs
-- https://ui.shadcn.com/
 - https://threejs.org/

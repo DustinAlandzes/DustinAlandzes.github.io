@@ -43,7 +43,7 @@ test.describe('Blog', () => {
         }
         await expect(page.locator('.prose pre').first()).toHaveAttribute('aria-label', 'css code');
         await expect(page.getByRole('region', { name: 'css code' })).toBeVisible();
-        await expect(page.locator('.prose h2#tailwind-v4-and-shadcn')).toBeVisible();
+        await expect(page.locator('.prose h2#tailwind-v4')).toBeVisible();
         await expect(page.locator('.prose pre code')).toBeVisible();
         await expect(page.locator('.prose table')).toBeVisible();
 
