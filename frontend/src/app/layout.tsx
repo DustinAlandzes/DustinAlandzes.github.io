@@ -25,7 +25,8 @@ export const metadata: Metadata = {
 };
 
 // Runs before first paint: stored choice, else the system scheme (and follows it until a choice is stored).
-const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function a(){var s=localStorage.getItem('theme');d.dataset.theme=s==='light'||s==='dark'?s:(m.matches?'dark':'light')}a();m.addEventListener('change',a)}catch(e){}})()`;
+// Reading storage has its own try, so blocked storage still sets the theme and shows the toggle.
+const themeScript = `(function(){try{var d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)');function a(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}d.dataset.theme=s==='light'||s==='dark'?s:(m.matches?'dark':'light')}a();m.addEventListener('change',a)}catch(e){}})()`;
 
 export default function RootLayout({
   children,

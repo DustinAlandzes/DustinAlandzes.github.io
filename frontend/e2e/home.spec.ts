@@ -52,6 +52,16 @@ test.describe('Home page', () => {
         await context.close();
     });
 
+    test('still sets the theme and shows the toggle when storage is blocked', async ({ page }) => {
+        await page.addInitScript(() => {
+            Storage.prototype.getItem = () => { throw new Error('blocked'); };
+        });
+        await page.emulateMedia({ colorScheme: 'dark' });
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+        await expect(page.getByRole('button', { name: /theme/i })).toBeVisible();
+    });
+
     test('defaults to the system dark scheme', async ({ page }) => {
         await page.emulateMedia({ colorScheme: 'dark' });
         await page.goto('/', { waitUntil: 'domcontentloaded' });
