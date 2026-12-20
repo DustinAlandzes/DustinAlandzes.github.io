@@ -1,7 +1,6 @@
 import React from "react";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import rehypeSlug from "rehype-slug";
 import rehypePrettyCode from "rehype-pretty-code";
 import Counter from "@/components/mdx/Counter";
 import Pre from "@/components/mdx/Pre";
@@ -20,7 +19,7 @@ export async function renderMdx(source: string): Promise<{ body: React.ReactElem
         options: {
             mdxOptions: {
                 remarkPlugins: [remarkGfm],
-                rehypePlugins: [rehypeSlug, rehypeHeadings(headings), [rehypePrettyCode, { theme: codeThemes, keepBackground: false }]],
+                rehypePlugins: [rehypeHeadings(headings), [rehypePrettyCode, { theme: codeThemes, keepBackground: false }]],
             },
         },
     });
