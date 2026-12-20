@@ -3,13 +3,21 @@ import { expect, test } from '@playwright/test';
 test.describe('Home page', () => {
     test('shows the intro, sections and contact links, and no form', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        await expect(page.getByRole('heading', { level: 1 })).toContainText('Software Applications Engineer');
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText('Software Engineer');
+        await expect(page.getByText('I build and run web services.')).toBeVisible();
         for (const name of ['Work', 'Contact']) {
             await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
         }
         await expect(page.getByRole('heading', { level: 2, name: /Certifications|Projects/ })).toHaveCount(0);
         await expect(page.locator('main').getByRole('link', { name: 'dustin@alandzes.com' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
         await expect(page.locator('form')).toHaveCount(0);
+        await expect(page.locator('footer')).not.toContainText('©');
+        await expect(page.locator('footer').getByRole('link')).toHaveCount(3);
+        for (const name of ['LinkedIn', 'GitHub']) {
+            const box = await page.locator('footer').getByRole('link', { name }).boundingBox();
+            expect(box?.width).toBeGreaterThanOrEqual(24);
+            expect(box?.height).toBeGreaterThanOrEqual(24);
+        }
     });
 
     test('has no horizontal overflow on mobile', async ({ page }) => {

@@ -9,7 +9,9 @@ import Globe from "@/components/Globe";
 describe('Home', () => {
   it('renders the intro and every section', () => {
     render(<Home />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent("Software Applications Engineer at HP")
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/^Software Engineer$/)
+    expect(screen.getByText("I build and run web services.")).toBeInTheDocument()
+    expect(screen.queryByText(/full-stack/i, { selector: 'p' })).toBeNull()
     for (const label of ["Work", "Contact"]) {
       expect(screen.getByRole('heading', { level: 2, name: label })).toBeInTheDocument()
     }
