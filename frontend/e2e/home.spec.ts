@@ -12,7 +12,16 @@ test.describe('Home page', () => {
         await expect(page.locator('form')).toHaveCount(0);
         await expect(page.locator('footer')).not.toContainText('©');
         await expect(page.locator('footer').getByRole('link')).toHaveCount(3);
-        for (const name of ['LinkedIn', 'GitHub']) {
+        await expect(page.locator('footer').getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com');
+        // The three drawn shapes: same height (1px), same centre line (1px), even visible gaps (1px).
+        const shapes = await page.locator('footer .icon-link path').evaluateAll(ps => ps.map(p => { const r = p.getBoundingClientRect(); return { left: r.left, right: r.right, cy: r.top + r.height / 2, h: r.height }; }));
+        expect(shapes).toHaveLength(3);
+        for (const s of shapes) {
+            expect(Math.abs(s.h - shapes[1].h)).toBeLessThanOrEqual(1);
+            expect(Math.abs(s.cy - shapes[1].cy)).toBeLessThanOrEqual(1);
+        }
+        expect(Math.abs((shapes[1].left - shapes[0].right) - (shapes[2].left - shapes[1].right))).toBeLessThanOrEqual(1);
+        for (const name of ['Email', 'LinkedIn', 'GitHub']) {
             const box = await page.locator('footer').getByRole('link', { name }).boundingBox();
             expect(box?.width).toBeGreaterThanOrEqual(24);
             expect(box?.height).toBeGreaterThanOrEqual(24);

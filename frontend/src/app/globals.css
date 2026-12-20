@@ -131,6 +131,7 @@
   .foot-links a:hover { color: var(--color-ink); }
   /* 24px icon links with a larger invisible hit area (40px). */
   .foot-links .icon-link { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; padding: 0; margin: 0; }
+  .foot-links .icon-link--wide { margin-right: 2px; }
   .icon-link::after { content: ""; position: absolute; inset: -.5rem; }
 
   .label { font-size: var(--text-meta); font-weight: var(--font-weight-medium); line-height: var(--leading-tight); letter-spacing: var(--tracking-label); color: var(--color-dim); margin-bottom: var(--sp-4); }

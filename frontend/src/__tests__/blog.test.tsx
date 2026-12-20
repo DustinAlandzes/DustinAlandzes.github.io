@@ -35,7 +35,7 @@ describe('Nav', () => {
     expect(within(nav).getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/#work')
   });
 
-  it('footer has the three contact links and no copyright line', () => {
+  it('footer has the three icon links and no copyright line', () => {
     const { container } = render(<Footer />)
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:dustin@alandzes.com')
     expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://linkedin.com/in/dustinalandzes')
@@ -44,16 +44,15 @@ describe('Nav', () => {
     expect(container.textContent).not.toMatch(/©|copyright/i)
   });
 
-  it('LinkedIn and GitHub are icon links: named by aria-label, svg hidden from screen readers, no icon text', () => {
+  it('Email, LinkedIn and GitHub are icon links: named by aria-label, svg hidden from screen readers, no icon text', () => {
     render(<Footer />)
-    for (const name of ['LinkedIn', 'GitHub']) {
+    for (const name of ['Email', 'LinkedIn', 'GitHub']) {
       const link = screen.getByRole('link', { name })
       expect(link).toHaveAttribute('aria-label', name)
       expect(link.textContent).toBe('')
       const svg = link.querySelector('svg')
       expect(svg).toHaveAttribute('aria-hidden', 'true')
     }
-    expect(screen.getByRole('link', { name: 'Email' }).querySelector('svg')).toBeNull()
   });
 })
 
