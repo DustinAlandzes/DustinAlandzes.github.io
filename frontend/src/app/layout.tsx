@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   title: "Dustin Alandzes",
   description: "Dustin Alandzes",
   authors: { name: "Dustin Alandzes" },
-  keywords: ["Dustin", "Alandzes", "AWS", "Terraform", "Python", "React"]
 };
 
 // Runs before first paint: stored choice, else the system scheme (and follows it until a choice is stored).

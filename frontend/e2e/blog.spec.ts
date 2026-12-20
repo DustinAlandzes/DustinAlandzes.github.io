@@ -83,7 +83,7 @@ test.describe('Blog', () => {
         for (const url of ['/', '/blog', SLUG]) {
             await page.goto(url, { waitUntil: 'domcontentloaded' });
             await expect(page.locator('a[href*="rss"], a[href*="/tags/"], .tag, .tags')).toHaveCount(0);
-            await expect(page.locator('meta[property^="og:"], meta[name^="twitter:"], link[rel="alternate"], link[rel="canonical"]')).toHaveCount(0);
+            await expect(page.locator('meta[property^="og:"], meta[name^="twitter:"], link[rel="alternate"], link[rel="canonical"], meta[name="keywords"]')).toHaveCount(0);
         }
         expect((await request.get('/rss.xml')).status()).toBe(404);
         expect((await request.get('/blog/tags/design')).status()).toBe(404);
