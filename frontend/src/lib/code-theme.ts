@@ -1,7 +1,7 @@
 import type { ThemeRegistrationRaw } from "shiki";
 
-/** Code colors. Literal copies of the --color-tok-* tokens in globals.css (a Jest test keeps them equal),
- *  because shiki writes them into the HTML as --shiki-light / --shiki-dark. */
+/** The only copy of the code colors. shiki writes them into the HTML as --shiki-light / --shiki-dark,
+ *  and globals.css picks one by the site theme. A Jest test checks their contrast on the code background. */
 export const TOKENS = {
     light: { bg: "#FFFCF0", k: "#66645e", s: "#7a5a2f", c: "#66645e", f: "#232220", t: "#4b5f6b" },
     dark: { bg: "#261412", k: "#B5A9A0", s: "#d1a96b", c: "#9d9087", f: "#F3EEE2", t: "#8fb0c2" },

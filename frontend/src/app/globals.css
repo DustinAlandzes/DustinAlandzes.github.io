@@ -12,11 +12,6 @@
   --color-code-bg: rgba(35, 34, 32, .06);
   --color-accent: #0366d6;
   --color-on-accent: #FFFCF0;
-  --color-tok-k: #66645e;
-  --color-tok-s: #7a5a2f;
-  --color-tok-c: #66645e;
-  --color-tok-f: #232220;
-  --color-tok-t: #4b5f6b;
 
   --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -72,8 +67,6 @@
     --color-rule: rgba(243, 238, 226, .16); --color-hover-bg: rgba(243, 238, 226, .07);
     --color-code-bg: rgba(243, 238, 226, .08);
     --color-accent: #7aceff; --color-on-accent: #261412;
-    --color-tok-k: #B5A9A0; --color-tok-s: #d1a96b; --color-tok-c: #9d9087;
-    --color-tok-f: #F3EEE2; --color-tok-t: #8fb0c2;
   }
 }
 :root[data-theme="dark"] {
@@ -82,8 +75,6 @@
   --color-rule: rgba(243, 238, 226, .16); --color-hover-bg: rgba(243, 238, 226, .07);
   --color-code-bg: rgba(243, 238, 226, .08);
   --color-accent: #7aceff; --color-on-accent: #261412;
-  --color-tok-k: #B5A9A0; --color-tok-s: #d1a96b; --color-tok-c: #9d9087;
-  --color-tok-f: #F3EEE2; --color-tok-t: #8fb0c2;
 }
 
 @layer base {
