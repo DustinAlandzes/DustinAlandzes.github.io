@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import React from "react";
 import { PostList } from "@/components/Blog";
+import NotFound from "@/app/not-found";
 import Counter from "@/components/mdx/Counter";
 import { currentNav } from "@/components/Nav";
 import { Footer, Header } from "@/components/SiteChrome";
@@ -65,5 +66,14 @@ describe('Counter (embeddable MDX component)', () => {
     expect(out).toHaveTextContent("7")
     fireEvent.click(screen.getByRole('button', { name: 'Reset' }))
     expect(out).toHaveTextContent("5")
+  });
+})
+
+describe('404 page', () => {
+  it('has the #main target the skip link points at, and a way home', () => {
+    const { container } = render(<NotFound />)
+    expect(container.querySelector('main#main')).not.toBeNull()
+    expect(screen.getByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/')
   });
 })

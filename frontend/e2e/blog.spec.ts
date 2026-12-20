@@ -65,6 +65,14 @@ test.describe('Blog', () => {
         await expect(keyword).toHaveCSS('color', 'rgb(181, 169, 160)');
     });
 
+    test('the 404 page has the skip-link target', async ({ page }) => {
+        const res = await page.goto('/blog/nope', { waitUntil: 'domcontentloaded' });
+        expect(res?.status()).toBe(404);
+        await expect(page.locator('a.skip')).toHaveAttribute('href', '#main');
+        await expect(page.locator('main#main')).toHaveCount(1);
+        await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    });
+
     test('a post has no horizontal overflow on mobile', async ({ page }) => {
         await page.goto(SLUG, { waitUntil: 'domcontentloaded' });
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
