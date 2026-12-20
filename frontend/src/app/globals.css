@@ -115,9 +115,9 @@
   .nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--color-ink); text-underline-offset: var(--ul-off-nav); }
   .nav a, .foot-links a, .contact a { padding-block: .5rem; margin-block: -.5rem; }
   /* Hidden until the inline script has set data-theme: without JS the button would do nothing. */
-  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; cursor: pointer; color: var(--color-dim); transition: color var(--duration-fast); }
+  /* Hidden until the inline script has set data-theme: without JS the button would do nothing. */
+  .theme-toggle { display: inline-flex; align-items: center; justify-content: center; align-self: center; position: relative; width: 1.5rem; height: 1.5rem; margin-left: calc(var(--sp-4) - var(--sp-5)); cursor: pointer; color: var(--color-dim); transition: color var(--duration-fast); visibility: hidden; }
   .theme-toggle:hover { color: var(--color-ink); }
-  .theme-toggle { align-self: center; position: relative; visibility: hidden; margin-left: calc(var(--sp-4) - var(--sp-5)); }
   :root[data-theme] .theme-toggle { visibility: visible; }
   .theme-toggle::after { content: ""; position: absolute; inset: -.625rem; }
   .theme-toggle .icon-sun { display: none; }
@@ -176,7 +176,7 @@
 
 /* Blog index and posts (sysa-blog-1 / sysa-post-1). */
 @layer components {
-  .blog, .post { padding-top: var(--sp-5); }
+  .post { padding-top: var(--sp-5); }
   .blog { padding-top: var(--sp-8); }
   .page-title { font-size: var(--text-h1); font-weight: var(--font-weight-medium); line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); text-wrap: balance; }
   .post .page-title { margin: var(--sp-4) 0; }
