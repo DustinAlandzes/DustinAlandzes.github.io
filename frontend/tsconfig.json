@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "lib": [
-      "esnext.array",
       "dom",
       "dom.iterable",
       "esnext"
@@ -38,10 +37,5 @@
   ],
   "exclude": [
     "node_modules"
-  ],
-  "types": [
-    "node",
-    "jest",
-    "@testing-library/jest-dom"
   ]
 }
