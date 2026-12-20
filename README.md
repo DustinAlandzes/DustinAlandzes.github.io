@@ -2,7 +2,7 @@
 
 My personal website. Next.js static export in `frontend/`, Tailwind CSS v4, hosted on GitHub Pages.
 
-Content lives in `frontend/src/app/data.ts`. Set `hidden: true` on a certification to keep it in the data but not show it.
+Content lives in `frontend/src/app/data.ts`.
 
 ## Develop
 
