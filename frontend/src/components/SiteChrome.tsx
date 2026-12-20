@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import ThemeToggle from "@/components/ThemeToggle";
-import { EMAIL, GITHUB, LINKEDIN } from "@/components/Sections";
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/site";
 
 export function Header(): React.JSX.Element {
     return <header className={"site-header"}>

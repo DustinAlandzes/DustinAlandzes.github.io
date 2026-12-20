@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { cache } from "react";
 import yaml from "js-yaml";
 
 export interface Post {
@@ -55,8 +56,9 @@ export function parsePost(file: string, raw: string): Post {
     };
 }
 
-/** Published posts (drafts never leave this function), newest first. */
-export function loadPosts(dir: string = POSTS_DIR): Post[] {
+/** Published posts (drafts never leave this function), newest first.
+ *  cache(): a post page calls this 3 times per render; read and validate the files once. */
+export const loadPosts = cache((dir: string = POSTS_DIR): Post[] => {
     const posts = fs.readdirSync(dir)
         .filter(f => /\.mdx?$/.test(f))
         .map(f => parsePost(f, fs.readFileSync(path.join(dir, f), "utf8")));
@@ -66,7 +68,7 @@ export function loadPosts(dir: string = POSTS_DIR): Post[] {
         seen.add(p.slug);
     }
     return posts.filter(p => !p.draft).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
-}
+});
 
 /** `posts` is newest first, so the next index is the older post. */
 export function adjacentPosts(posts: Post[], slug: string): { newer?: Post; older?: Post } {

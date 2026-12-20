@@ -1,5 +1,6 @@
 import React from "react";
 import Row from "@/components/Row";
+import { EMAIL, GITHUB, LINKEDIN } from "@/lib/site";
 import { Job } from "@/app/data";
 
 const month = (d: Date) => d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
@@ -16,10 +17,6 @@ export function WorkSection({ jobs }: { jobs: Job[] }): React.JSX.Element {
         </ul>
     </section>
 }
-
-export const EMAIL = "dustin@alandzes.com";
-export const LINKEDIN = "https://linkedin.com/in/dustinalandzes";
-export const GITHUB = "https://github.com/DustinAlandzes";
 
 export function ContactSection(): React.JSX.Element {
     return <section id={"contact"}>

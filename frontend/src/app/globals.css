@@ -44,7 +44,6 @@
   --container-measure: 40rem;
   --container-prose: 65ch;
   --radius-s: 3px;
-  --radius-pill: 999px;
   --ease-out-soft: cubic-bezier(.2, .6, .2, 1);
   --duration-fast: .2s;
   --duration-row: .25s;
