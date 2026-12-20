@@ -23,8 +23,11 @@ test.describe('Home page', () => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const html = page.locator('html');
         await expect(html).toHaveAttribute('data-theme', 'light');
-        await page.getByRole('button', { name: /theme/i }).click();
-        await expect(html).toHaveAttribute('data-theme', 'dark');
+        // A click before React hydrates does nothing, so click again until it takes effect.
+        await expect(async () => {
+            await page.getByRole('button', { name: /theme/i }).click();
+            await expect(html).toHaveAttribute('data-theme', 'dark', { timeout: 1000 });
+        }).toPass();
         await page.reload({ waitUntil: 'domcontentloaded' });
         await expect(html).toHaveAttribute('data-theme', 'dark');
     });
@@ -34,8 +37,10 @@ test.describe('Home page', () => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         const toggle = page.getByRole('button', { name: /theme/i });
         await expect(toggle).toHaveAttribute('aria-pressed', 'false');
-        await toggle.click();
-        await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+        await expect(async () => {
+            await toggle.click();
+            await expect(toggle).toHaveAttribute('aria-pressed', 'true', { timeout: 1000 });
+        }).toPass();
     });
 
     test('toggle is hidden and page still renders without JavaScript', async ({ browser }) => {
