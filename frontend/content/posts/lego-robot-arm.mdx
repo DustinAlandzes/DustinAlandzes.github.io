@@ -4,4 +4,53 @@ description: "LeRobot + Lego Mindstorms Robot Inventor"
 date: "2026-12-18"
 ---
 
-TODO
+<video src="/brick-demo.mp4" controls muted playsInline />
+
+This is a [LEGO Mindstorms Robot Inventor](https://www.lego.com/en-us/product/robot-inventor-51515) arm, built from the [One Kit 4 Motor Arm](https://www.onekitprojects.com/51515/4-motor-arm) design. I type "Put the block on the left stand." into a terminal app. A vision-language-action model on my MacBook Air looks through the webcam and moves the arm there. Each move takes about 14 seconds.
+
+![How it works: the webcam frame, the instruction and the joint angles go into SmolVLA on the laptop, which sends joint targets to the LEGO hub over Bluetooth](/how-it-works.svg)
+
+## The hardware
+
+- The 51515 hub and four motors: turntable, shoulder, wrist and claw.
+- [Pybricks](https://pybricks.com) firmware. The hub runs a short MicroPython program that takes joint targets over Bluetooth and sends back the motor angles.
+- The laptop's webcam, tilted down at the robot.
+- Three teal stands and one block with a yellow top.
+
+## Make the robot boring first
+
+My first try was an ACT policy trained on 10 teleoperated demos with [LeRobot](https://github.com/huggingface/lerobot). It didn't work, and it couldn't have: too few demos, less than one pass over the data, and different frame rates for recording, the hub and playback.
+
+So before training anything else, I made the robot boring: it connects every time, goes where it's told, and returns to the same home position. None of the problems were machine learning:
+
+- **The hub kept disappearing.** A Pybricks hub only shows up over Bluetooth when no program is running, and my program kept running after the laptop disconnected. Now it exits when the laptop goes away.
+- **The hub turned itself off** after 3 minutes. I built Pybricks with a 30-minute timeout.
+- **The claw only opened a third of the way** because the code used the wrong range.
+- **The turntable stops 3 to 6 degrees short** of where you send it.
+
+## A script that does it by hand
+
+Next I wrote a scripted pick and place. It raises the arm, opens the claw, turns over the block and eases down. Then it closes the claw. If the claw stalls around +10 degrees it's holding the block; if it closes to +15 it missed. Before letting go, it finds the yellow top in the webcam image and nudges the turntable until the block is centered over the stand. Without that last step the short turntable left the block on the edge, and it fell.
+
+<video src="/scripted-pick-place.mp4" controls muted playsInline />
+
+It moved the block 45 times in a row without a miss, which made it the data source. While the script moves the block around, LeRobot records the camera, the joint angles and the commands.
+
+## Telling the model where to go
+
+ACT trained on 45 scripted episodes picked the block up perfectly, then put it back where it found it. Lifting the block off the right stand and lowering it onto the right stand look the same in a single frame, so the policy couldn't tell which one it was doing.
+
+The fix was an instruction. I recorded episodes with a random destination, each labeled like "Put the block on the left stand.", and fine-tuned [SmolVLA](https://huggingface.co/lerobot/smolvla_base) on 108 of them on a Colab A100. On the M1, one prediction takes about 2 seconds.
+
+## Takeaways
+
+- **Make the robot boring before you train anything.** Most early problems were firmware, Bluetooth and calibration.
+- **A scripted controller is the best data source you'll have.** It records 60 episodes in 10 minutes, and its failures are easy to throw out.
+- **Look for ambiguity in your data.** If two situations look the same to the policy but need different actions, more training won't help.
+- **Upload checkpoints as they're written.** Colab runtimes disappear.
+
+## What's next
+
+A better arm. I'm thinking about 3D printing an [SO-101](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/01-overview.html) on a friend's printer.
+
+Code: [GitHub](https://github.com/DustinAlandzes/mindstorms-robot-inventor-4-motor-arm-deep-learning) · Model: [f0000/lego_pick_place_smolvla](https://huggingface.co/f0000/lego_pick_place_smolvla) · Dataset: [f0000/lego_pick_place_instruct_v2](https://huggingface.co/datasets/f0000/lego_pick_place_instruct_v2)
