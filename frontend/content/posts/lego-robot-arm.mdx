@@ -1,0 +1,82 @@
+---
+title: "Fine-tuning SmolVLA to control a LEGO robot arm"
+description: "LeRobot + LEGO Mindstorms Robot Inventor"
+date: "2026-12-18"
+---
+
+<video src="/lego-robot-demo.mp4" controls muted playsInline />
+
+
+This is a [LEGO Mindstorms Robot Inventor](https://www.lego.com/en-us/product/robot-inventor-51515) arm built from this [4-Motor Arm](https://www.onekitprojects.com/51515/4-motor-arm) design.
+
+You can ask it "Put the block on the left stand" and a [vision-language-action (VLA)](https://huggingface.co/blog/smolvla) model on my laptop looks through the webcam and moves the arm there.
+
+Moving the block from one platform to another takes about 14 seconds.
+
+![What the model sees and what it outputs](/inputs-and-outputs.png)
+
+## Pybricks
+
+The hub runs a MicroPython program with [Pybricks](https://pybricks.com) firmware. The program receives joint targets over Bluetooth and sends back the motor angles.
+
+## Making it work manually
+
+Before training anything, I made the robot boring: it connects every time, goes where it's told, and returns to the same home position.
+
+None of these problems involved machine learning:
+- **Leftover state.** After the laptop disconnected, the program on the robot kept running, and the hub could not be found until I restarted it. Now the program shuts down when it loses the connection.
+- **Power saving.** The robot turned itself off when idle, partway through a session. I raised the timeout in the firmware.
+- **Wrong calibration.** The code assumed the claw had a third of its real range, so it never opened wide enough to grab anything.
+
+## Having the LLM do it "by hand"
+
+Next, I worked with Kiro to write a scripted pick-and-place routine using the webcam and the hub's joint angles.
+
+It raises the arm, opens the claw, rotates the turntable to position the block beneath the claw, and eases the arm down.
+
+Then it closes the claw. If the claw doesn't close all the way, it's holding the block.
+
+Before letting go, it finds the block's yellow top in the webcam image and nudges the turntable until the block is centered above the stand.
+
+<video src="/scripted-pick-place.mp4" controls muted playsInline />
+
+While the script moved the block around, LeRobot recorded the camera, the joint angles and the commands.
+
+I recorded episodes with random destinations, each labeled with instructions such as "Put the block on the left stand," and fine-tuned [SmolVLA](https://huggingface.co/lerobot/smolvla_base) on 100 of them using a Colab A100.
+
+On the M1, one prediction takes about 2 seconds.
+
+
+## What didn't work
+
+**Teleoperation:** I originally thought I would record myself moving the blocks and use those demonstrations to train the model. It did not work, perhaps because of software issues or for the same reason ACT did not work. I still think this is a viable path, though.
+
+**ACT (Action Chunking with Transformers) on the scripted demos.** On 45 demos going around the three stands, ACT picked the block up perfectly and put it right back down.
+
+ACT would probably work for one fixed move, such as always moving right to left. For moves between any two stands, the model needs to be told where to go, which is what SmolVLA's instruction does.
+
+**The model needed training wheels.** The goal was end to end: camera image and sentence in, motion out.
+
+However, the end result is that the model is in charge for the middle part, the grab and the carry.
+
+Before this phase, the script finds the block. Afterward, the script places it.
+
+## What's next
+
+This project, along with LEGO Mindstorms Robot Inventor, shows that robotics projects like this are becoming accessible to the average hobbyist. I’m excited to see what the next generation of LEGO Mindstorms makes possible.
+
+- A better arm. I'm thinking about 3D printing an [SO-101](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/01-overview.html).
+- A better camera setup, including a second wrist camera.
+- A more ambitious and useful task.
+- A stability model for my [Flybrix](https://flybrix.com/) drone, which never worked very well.
+- A teleoperation plugin for LeRobot. This could streamline the training process in the same vein as [the machine learning tools included with Robot Inventor](https://www.youtube.com/watch?v=xnxv1vuKoSs).
+
+
+
+## Artifacts
+
+Code: [GitHub](https://github.com/DustinAlandzes/mindstorms-robot-inventor-4-motor-arm-deep-learning)
+
+Model: [f0000/lego_pick_place_smolvla](https://huggingface.co/f0000/lego_pick_place_smolvla)
+
+Dataset: [f0000/lego_pick_place_instruct_v2](https://huggingface.co/datasets/f0000/lego_pick_place_instruct_v2)

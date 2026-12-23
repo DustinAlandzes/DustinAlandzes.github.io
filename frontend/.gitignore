@@ -7,7 +7,6 @@
 .yarn/install-state.gz
 
 # testing
-/coverage
 /playwright-report
 /test-results
 
@@ -36,3 +35,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# written by `next dev` / `next build`
+AGENTS.md
