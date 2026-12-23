@@ -209,6 +209,7 @@
 
   .prose { max-width: var(--container-prose); font-size: var(--text-prose); line-height: var(--leading-prose); }
   .prose p { margin: 0 0 var(--sp-5); }
+  .prose video { display: block; margin: 0 0 var(--sp-5); }
   .prose h2 { font-size: var(--text-h2); font-weight: var(--font-weight-medium); line-height: var(--leading-snug); letter-spacing: var(--tracking-tight); margin: var(--sp-7) 0 var(--sp-3); scroll-margin-top: var(--sp-6); }
   .prose h3 { font-size: var(--text-h3); font-weight: var(--font-weight-medium); font-style: italic; margin: var(--sp-6) 0 var(--sp-2); scroll-margin-top: var(--sp-6); }
   .prose ul, .prose ol { margin: 0 0 var(--sp-5); padding-left: var(--sp-5); }
