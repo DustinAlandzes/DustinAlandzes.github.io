@@ -37,20 +37,37 @@ test.describe('Home page', () => {
         }
     });
 
-    test('shows certification badges in one row on mobile', async ({ page }) => {
-        await page.setViewportSize({ width: 320, height: 700 });
+    test('shows larger, evenly spaced certification badges across screen sizes', async ({ page }) => {
         await page.goto('/', { waitUntil: 'domcontentloaded' });
-        const badges = await page.locator('#certifications a').evaluateAll(links => links.map(link => {
-            const rect = link.getBoundingClientRect();
-            return { top: rect.top, width: rect.width, height: rect.height };
-        }));
-        expect(badges).toHaveLength(3);
-        for (const badge of badges) {
-            expect(badge.top).toBe(badges[0].top);
-            expect(Math.abs(badge.width - badges[0].width)).toBeLessThan(1);
-            expect(Math.abs(badge.height - badges[0].height)).toBeLessThan(1);
+        for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 700 }]) {
+            await page.setViewportSize(viewport);
+            const badges = await page.locator('#certifications a').evaluateAll(links => links.map(link => {
+                const rect = link.getBoundingClientRect();
+                return { left: rect.left, top: rect.top, width: rect.width, height: rect.height, fit: getComputedStyle(link.querySelector('img')!).objectFit };
+            }));
+            expect(badges).toHaveLength(3);
+            for (const badge of badges) {
+                expect(badge.width).toBeGreaterThan(120);
+                expect(Math.abs(badge.width - badges[0].width)).toBeLessThan(1);
+                expect(Math.abs(badge.height - badges[0].height)).toBeLessThan(1);
+                expect(badge.fit).toBe('contain');
+            }
+            expect(badges[1].top).toBe(badges[0].top);
+            if (viewport.width === 1280) {
+                expect(badges[2].top).toBe(badges[0].top);
+                expect(Math.abs((badges[1].left - badges[0].left) - (badges[2].left - badges[1].left))).toBeLessThan(1);
+            } else {
+                expect(badges[2].top).toBeGreaterThan(badges[0].top);
+                expect(badges[2].left).toBe(badges[0].left);
+            }
+            expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
         }
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+        const kubernetesBadge = page.getByRole('img', { name: 'CKA: Certified Kubernetes Administrator' });
+        await kubernetesBadge.scrollIntoViewIfNeeded();
+        await expect.poll(() => kubernetesBadge.evaluate(img => {
+            const image = img as HTMLImageElement;
+            return image.naturalWidth / image.naturalHeight;
+        })).toBe(1);
     });
 
     test('has no horizontal overflow on mobile', async ({ page }) => {
