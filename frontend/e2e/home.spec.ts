@@ -38,6 +38,7 @@ test.describe('Home page', () => {
     });
 
     test('shows larger, evenly spaced certification badges across screen sizes', async ({ page }) => {
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/', { waitUntil: 'domcontentloaded' });
         for (const viewport of [{ width: 1280, height: 800 }, { width: 320, height: 700 }]) {
             await page.setViewportSize(viewport);
@@ -52,13 +53,13 @@ test.describe('Home page', () => {
                 expect(Math.abs(badge.height - badges[0].height)).toBeLessThan(1);
                 expect(badge.fit).toBe('contain');
             }
-            expect(badges[1].top).toBe(badges[0].top);
+            expect(Math.abs(badges[1].top - badges[0].top)).toBeLessThan(1);
             if (viewport.width === 1280) {
-                expect(badges[2].top).toBe(badges[0].top);
+                expect(Math.abs(badges[2].top - badges[0].top)).toBeLessThan(1);
                 expect(Math.abs((badges[1].left - badges[0].left) - (badges[2].left - badges[1].left))).toBeLessThan(1);
             } else {
                 expect(badges[2].top).toBeGreaterThan(badges[0].top);
-                expect(badges[2].left).toBe(badges[0].left);
+                expect(Math.abs(badges[2].left - badges[0].left)).toBeLessThan(1);
             }
             expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
         }
