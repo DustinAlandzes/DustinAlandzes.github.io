@@ -55,6 +55,32 @@ test.describe('Blog', () => {
         }
     });
 
+    test('shows the robot image wider than the text without an enlargement control', async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.goto('/blog/lego-robot-arm', { waitUntil: 'domcontentloaded' });
+        const image = page.getByRole('img', { name: 'What the model sees and what it outputs' });
+        await image.scrollIntoViewIfNeeded();
+        const before = (await image.boundingBox())!;
+        const prose = (await page.locator('.prose').boundingBox())!;
+        const heading = (await page.getByRole('heading', { name: 'Pybricks' }).boundingBox())!;
+        expect(before.width).toBeGreaterThan(prose.width * 1.5);
+        expect(Math.abs((before.x + before.width / 2) - (prose.x + prose.width / 2))).toBeLessThan(1);
+        expect(heading.y).toBeGreaterThanOrEqual(before.y + before.height);
+        await image.click();
+        expect((await image.boundingBox())!.width).toBe(before.width);
+        await expect(page.getByRole('button', { name: /enlarge|reduce image/i })).toHaveCount(0);
+        await expect(page.getByRole('dialog')).toHaveCount(0);
+    });
+
+    test('fits the wide image on a mobile screen', async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 700 });
+        await page.goto('/blog/lego-robot-arm', { waitUntil: 'domcontentloaded' });
+        const image = (await page.getByRole('img', { name: 'What the model sees and what it outputs' }).boundingBox())!;
+        expect(image.x).toBeGreaterThanOrEqual(0);
+        expect(image.x + image.width).toBeLessThanOrEqual(320);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+    });
+
     test('code blocks and theme-aware code colors render when a post includes code', async ({ page }) => {
         const slug = await firstPost(page);
         await page.goto(slug, { waitUntil: 'domcontentloaded' });

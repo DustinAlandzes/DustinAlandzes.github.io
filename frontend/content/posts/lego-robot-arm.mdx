@@ -9,11 +9,11 @@ date: "2026-12-18"
 
 This is a [LEGO Mindstorms Robot Inventor](https://www.lego.com/en-us/product/robot-inventor-51515) arm built from this [4-Motor Arm](https://www.onekitprojects.com/51515/4-motor-arm) design.
 
-You can ask it "Put the block on the left stand" and a [vision-language-action (VLA)](https://huggingface.co/blog/smolvla) model on my laptop looks through the webcam and moves the arm there.
+You can ask it "Put the block on the left stand" and a [vision-language-action (VLA)](https://huggingface.co/blog/smolvla) model on my laptop looks through the webcam to move the arm.
 
 Moving the block from one platform to another takes about 14 seconds.
 
-![What the model sees and what it outputs](/inputs-and-outputs.png)
+<img className="wide-image" src="/inputs-and-outputs.png" alt="What the model sees and what it outputs" width="2400" height="1260" />
 
 ## Pybricks
 
@@ -21,12 +21,10 @@ The hub runs a MicroPython program with [Pybricks](https://pybricks.com) firmwar
 
 ## Making it work manually
 
-Before training anything, I made the robot boring: it connects every time, goes where it's told, and returns to the same home position.
-
-None of these problems involved machine learning:
-- **Leftover state.** After the laptop disconnected, the program on the robot kept running, and the hub could not be found until I restarted it. Now the program shuts down when it loses the connection.
-- **Power saving.** The robot turned itself off when idle, partway through a session. I raised the timeout in the firmware.
-- **Wrong calibration.** The code assumed the claw had a third of its real range, so it never opened wide enough to grab anything.
+First, I had to make it move at all. This was more of a barrier than training the model:
+- The robot turned itself off when idle
+- Everytime the laptop disconnected, I had to restart the Mindstorms Hub.
+- Figuring out what the numbers from the sensor mean
 
 ## Having the LLM do it "by hand"
 
@@ -44,8 +42,6 @@ While the script moved the block around, LeRobot recorded the camera, the joint 
 
 I recorded episodes with random destinations, each labeled with instructions such as "Put the block on the left stand," and fine-tuned [SmolVLA](https://huggingface.co/lerobot/smolvla_base) on 100 of them using a Colab A100.
 
-On the M1, one prediction takes about 2 seconds.
-
 
 ## What didn't work
 
@@ -53,7 +49,7 @@ On the M1, one prediction takes about 2 seconds.
 
 **ACT (Action Chunking with Transformers) on the scripted demos.** On 45 demos going around the three stands, ACT picked the block up perfectly and put it right back down.
 
-ACT would probably work for one fixed move, such as always moving right to left. For moves between any two stands, the model needs to be told where to go, which is what SmolVLA's instruction does.
+ACT would probably would of worked if I recorded one looping moving the block back and forth between two platforms.
 
 **The model needed training wheels.** The goal was end to end: camera image and sentence in, motion out.
 
@@ -63,12 +59,14 @@ Before this phase, the script finds the block. Afterward, the script places it.
 
 ## What's next
 
-This project, along with LEGO Mindstorms Robot Inventor, shows that robotics projects like this are becoming accessible to the average hobbyist. I’m excited to see what the next generation of LEGO Mindstorms makes possible.
+Robotics projects like this are becoming accessible, would love to see what the next iteration of Mindstorms looks like.
+
+For next projects:
 
 - A better arm. I'm thinking about 3D printing an [SO-101](https://docs.nvidia.com/learning/physical-ai/sim-to-real-so-101/latest/01-overview.html).
 - A better camera setup, including a second wrist camera.
 - A more ambitious and useful task.
-- A stability model for my [Flybrix](https://flybrix.com/) drone, which never worked very well.
+- A training a model for my [Flybrix](https://flybrix.com/) drone, which never worked very well.
 - A teleoperation plugin for LeRobot. This could streamline the training process in the same vein as [the machine learning tools included with Robot Inventor](https://www.youtube.com/watch?v=xnxv1vuKoSs).
 
 

@@ -50,7 +50,7 @@ export const Jobs: Job[] = [
         position: "Full-stack Web Developer",
         startDate: new Date(2018, 0),
         endDate: new Date(2019, 2),
-        description: "Took customer requirements and used Python, Django and React to implement them for a social media website.",
+        description: "Took customer requirements and used Python, Django, React to implement them for a social media website.",
     },
     {
         company: "N-Compass TV/Evergreen Digital",

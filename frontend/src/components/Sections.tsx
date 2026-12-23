@@ -25,7 +25,7 @@ export function CertificationsSection({ certifications }: { certifications: Cert
             {certifications.filter(certification => !certification.hidden).map(certification =>
                 <li key={certification.url.toString()}>
                     <a className={"certification"} href={certification.url.toString()} title={certification.name}>
-                        <Image src={certification.image} width={80} height={80} alt={certification.name} />
+                        <Image src={certification.image} alt={certification.name} />
                     </a>
                 </li>)}
         </ul>
