@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -34,11 +34,26 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-nextjs-${{ hashFiles('frontend/package-lock.json') }}-
       - run: npm ci
-      - run: npx playwright install --with-deps webkit
       - run: npm run build --if-present
       - run: npx tsc --noEmit
       - run: npm test
       - run: npm run lint
+
+  e2e:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ./frontend
+    steps:
+      - uses: actions/checkout@v5
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.x"
+          cache: "npm"
+          cache-dependency-path: "./frontend/package-lock.json"
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit
       - run: npm run test:e2e
       - name: Upload Playwright report
         if: failure()
@@ -49,3 +64,14 @@ jobs:
             frontend/playwright-report
             frontend/test-results
           if-no-files-found: ignore
+
+  build:
+    if: ${{ always() }}
+    needs: [checks, e2e]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all checks to pass
+        env:
+          CHECKS_RESULT: ${{ needs.checks.result }}
+          E2E_RESULT: ${{ needs.e2e.result }}
+        run: test "$CHECKS_RESULT" = success && test "$E2E_RESULT" = success
